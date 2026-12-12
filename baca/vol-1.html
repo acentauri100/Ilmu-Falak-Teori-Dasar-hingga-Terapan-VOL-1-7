@@ -1,0 +1,940 @@
+<title>SamawatLab Volume 1: Fondasi Ilmu Falak</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Plus+Jakarta+Sans:wght@500;700;800&family=Amiri:wght@400;700&display=swap">
+<style>
+/* Tata letak: satu kolom baca ±40rem, daftar isi di sisi kiri pada layar lebar.
+   Teks utama rata kiri-kanan; ayat Arab rata kanan (RTL). Dipakai ulang untuk semua bab. */
+:root{
+  --bg:#f7f7fb; --paper:#ffffff; --fg:#1d1b2e; --muted:#5d5a73; --line:#dcdaea;
+  --head:#2b2478; --accent:#b3263e; --link:#3a4bb8; --soft:#eeedf8; --quote:#f1effc; --fig:#ffffff;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --arab:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f0e1a; --paper:#17162a; --fg:#e8e6f6; --muted:#a6a3c0; --line:#322f52;
+  --head:#b9b2ff; --accent:#ff7a8e; --link:#9fb0ff; --soft:#1f1d38; --quote:#1c1a36; --fig:#ffffff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f0e1a; --paper:#17162a; --fg:#e8e6f6; --muted:#a6a3c0; --line:#322f52;
+  --head:#b9b2ff; --accent:#ff7a8e; --link:#9fb0ff; --soft:#1f1d38; --quote:#1c1a36; --fig:#ffffff; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:1.0625rem;line-height:1.75;margin:0;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:62rem;margin:0 auto;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:2.5rem;padding-block:2rem 4rem}
+header.judul{grid-column:1/-1;padding:1.5rem 0 1.25rem;border-bottom:1px solid var(--line)}
+.eyebrow{font:700 .75rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .5rem}
+h1{font:800 clamp(1.9rem,5vw,2.8rem)/1.15 var(--sans);color:var(--head);margin:0 0 .75rem;text-wrap:balance}
+.meta{font:500 .8125rem var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:0}
+nav.toc{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto;font:500 .8125rem/1.4 var(--sans)}
+nav.toc h2{font:700 .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
+nav.toc ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+nav.toc li a{display:block;padding:.3rem .8rem;color:var(--fg);text-decoration:none}
+nav.toc li.sub a{padding-left:1.6rem;color:var(--muted);font-size:.78rem}
+nav.toc a:hover{color:var(--link)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(1.25rem,4vw,3rem);min-width:0}
+article p,article li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+article p{margin:0 0 1.1em}
+h2{font:800 1.55rem/1.25 var(--sans);color:var(--head);margin:3rem 0 1rem;padding-top:1.25rem;border-top:3px solid var(--accent);text-wrap:balance}
+section:first-of-type h2{margin-top:0;border-top:0;padding-top:0}
+h3{font:700 1.15rem/1.3 var(--sans);color:var(--head);margin:2rem 0 .6rem;text-wrap:balance}
+a{color:var(--link)} a.cite{text-decoration:none;font:600 .78em var(--sans);vertical-align:baseline;white-space:nowrap}
+ul,ol{padding-left:1.4rem;margin:0 0 1.2em} li{margin:.3em 0}
+em{font-style:italic}
+article img{max-width:100%;height:auto}
+figure{margin:1.75rem 0;text-align:center}
+figure img{width:100%;max-width:100%;height:auto;background:var(--fig);border:1px solid var(--line);border-radius:4px}
+figcaption{font:500 .8125rem/1.5 var(--sans);color:var(--muted);margin-top:.6rem;text-align:center}
+.tabel{overflow-x:auto;margin:1.4rem 0}
+table{border-collapse:collapse;width:100%;font:500 .875rem/1.5 var(--sans);min-width:30rem}
+th{background:var(--soft);color:var(--head);text-align:left}
+th,td{border:1px solid var(--line);padding:.55rem .75rem;vertical-align:top}
+td{text-align:left}
+.kutipan{background:var(--quote);border-inline-start:4px solid var(--head);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:0 4px 4px 0}
+.kutipan p{margin:.4em 0;font-size:.95rem}
+.kutipan p.label{font:700 .8rem var(--sans);color:var(--head);margin:0 0 .2rem;text-align:left}
+.kutipan.catatan{border-inline-start-color:var(--accent)}
+.ayat{direction:rtl;unicode-bidi:isolate;text-align:right;font:400 1.75rem/2.3 var(--arab);color:var(--fg);margin:.2rem 0 .5rem}
+pre,code{font:.85rem/1.6 ui-monospace,Menlo,Consolas,monospace}
+pre{background:var(--soft);padding:1rem;overflow-x:auto;border-radius:4px;margin:1.2rem 0}
+ol.pustaka{list-style:none;padding:0}
+ol.pustaka li{padding-left:2.6rem;text-indent:-2.6rem;font:400 .9rem/1.6 var(--serif);text-align:left;hyphens:manual;overflow-wrap:anywhere}
+.no{font:700 .8rem var(--sans);color:var(--head);display:inline-block;width:2.2rem;text-indent:0}
+p.ket{color:var(--muted);font:500 .85rem var(--sans)}
+h2:target,h3:target,li:target{scroll-margin-top:1rem}
+li:target{background:var(--soft)}
+@media (max-width:52rem){.wrap{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  nav.toc{position:static;max-height:none}nav.toc ul{columns:1}
+  article p,article li{hyphens:auto}.ayat{font-size:1.5rem}}
+
+.cover{padding:2rem 0 1.5rem;border-bottom:1px solid var(--line);grid-column:1/-1}
+.cover p{max-width:46rem}
+section.vol{margin:3.5rem 0 1rem;padding:2rem 0 .5rem;border-top:6px solid var(--head)}
+section.vol h1{margin:0}
+section.vol:first-of-type{margin-top:0;border-top:0;padding-top:0}
+section.bab{margin-top:3rem}
+section.bab>header.bab-h{padding-bottom:.8rem;border-bottom:3px solid var(--accent);margin-bottom:1.5rem}
+section.bab>header.bab-h h2{border:0;margin:0 0 .5rem;padding:0;font-size:2rem}
+section.bab h3{font:800 1.4rem/1.25 var(--sans);color:var(--head);margin:2.4rem 0 .8rem;padding-top:1rem;border-top:1px solid var(--line)}
+section.bab h4{font:700 1.08rem/1.3 var(--sans);color:var(--head);margin:1.6rem 0 .5rem}
+nav.toc li.v a{font-weight:800;color:var(--head);margin-top:.6rem;border-top:1px solid var(--line)}
+nav.toc{max-height:calc(100vh - 2rem)}
+.topnav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem .9rem;font:600 .9rem var(--sans);padding:.2rem 0 .8rem}
+.topnav a{color:var(--accent);text-decoration:none}.topnav a.on{font-weight:800;border-bottom:2px solid var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;grid-column:1/-1;margin:1rem 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:1rem;background:#fff}
+.card h3{margin:.2rem 0 .4rem;border:0;padding:0;font-size:1.1rem}.card a{color:var(--accent)}
+.card ul{margin:.4rem 0 0 1rem;padding:0;font-size:.9rem}
+</style>
+<div class="wrap">
+<nav class="topnav" aria-label="Navigasi"><a href="index.html">Beranda</a><a href="vol-1.html" class=on>Vol 1</a><a href="vol-2.html">Vol 2</a><a href="vol-3.html">Vol 3</a><a href="vol-4.html">Vol 4</a><a href="vol-5.html">Vol 5</a><a href="vol-6.html">Vol 6</a><a href="vol-7.html">Vol 7</a><a href="../index.html">Atlas Ilmu</a></nav><header class="cover"><p class="eyebrow">SamawatLab</p><h1>Volume 1: Fondasi Ilmu Falak</h1><p class="meta"><span>3 bab</span><span>Dibuat 2026-12-12</span><span>Status: draft; wajib ditinjau pakar</span></p></header>
+<nav class="toc"><h2>Isi</h2><ul><li><a href="#bab-1">Bab 1. Pengantar Astronomi Islam</a></li><li><a href="#bab-2">Bab 2. Sejarah Astronomi</a></li><li><a href="#bab-3">Bab 3. Dasar Syariat dan Astronomi</a></li></ul></nav>
+<article lang="id">
+<section class="bab" id="bab-1"><header class="bab-h"><p class="eyebrow">Volume 1 · Bab 1</p><h2>Pengantar Astronomi Islam</h2><p class="meta"><span>Status: draft</span><span>Tingkat: pemula</span><span>Diperbarui 2026-11-23</span></p></header>
+<div class="kutipan catatan"><p><strong>Jenis bab:</strong> Pengantar · <strong>Volume 1:</strong> Fondasi Ilmu Falak</p><p>Angka dalam kurung siku, misalnya <a class="cite" href="#b1-ref-4">[4]</a>, merujuk ke <strong>Daftar Pustaka</strong> di akhir bab.</p></div>
+<section id="b1-ringkasan"><h3>Ringkasan</h3><p>Setiap hari, tanpa sadar, kita memakai hasil ilmu langit: jadwal salat di masjid, arah saf, tanggal awal Ramadan, bahkan kabar gerhana di berita. Semua itu bertumpu pada dua hal yang berkerabat tetapi tidak sama: <strong>astronomi</strong> dan <strong>ilmu falak</strong>.</p>
+<p><strong>Astronomi</strong> adalah ilmu yang mempelajari objek-objek di luar Bumi dan bagaimana objek-objek itu saling berinteraksi <a class="cite" href="#b1-ref-1">[1]</a>. Kata ini berasal dari bahasa Yunani <em>astron</em> (bintang) dan <em>nomos</em> (hukum) <a class="cite" href="#b1-ref-3">[3]</a>. <strong>Ilmu falak</strong> (astronomi Islam) mempelajari lintasan benda langit, terutama Matahari, Bulan, dan Bumi, untuk menentukan posisi dan kedudukannya dalam kaitan dengan ibadah <a class="cite" href="#b1-ref-4">[4]</a>. Kata <em>falak</em> sendiri secara bahasa berarti garis atau orbit <a class="cite" href="#b1-ref-4">[4]</a>.</p>
+<p>Ada lima gagasan kunci di bab ini:</p>
+<ol>
+<li>Astronomi dan falak memakai <strong>objek yang sama</strong>, tetapi <strong>tujuannya berbeda</strong>: astronomi menjelaskan alam semesta, falak menerapkan perhitungan untuk keperluan ibadah.</li>
+<li>Falak bekerja dengan dua cara yang saling menguji: <strong>hisab</strong> (perhitungan) dan <strong>rukyat</strong> (pengamatan).</li>
+<li>Astronomi adalah ilmu yang dapat diuji; <strong>astrologi</strong> bukan.</li>
+<li>Hasil hitung astronomis dan <strong>keputusan fikih</strong> harus dibedakan dengan jelas.</li>
+<li>Falak berkaitan erat dengan fikih, matematika, geografi, fisika, dan teknologi.</li>
+</ol>
+<figure><img loading="lazy" alt="Dua lingkaran beririsan: astronomi modern di kiri, ilmu falak di kanan, dan irisannya berisi posisi dan gerak Matahari, Bulan, Bumi, matematika, serta pengamatan. Di bawahnya, hasil hitung astronomis dibedakan dari keputusan fikih." src="../assets/img/bab01/01-astronomi-falak-fikih.svg" /><figcaption>Gambar 1.1. Astronomi modern dan ilmu falak berbagi objek dan alat yang sama, tetapi berbeda tujuan. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p><strong>Yang akan Anda pelajari:</strong> pengertian kedua ilmu (sub-bab 1–2), perbedaannya dengan astrologi (3), hubungan astronomi modern dengan falak (4), ruang lingkup dan objek kajian (5–6), serta kaitannya dengan Islam, fikih, matematika, geografi, fisika, teknologi, dan kehidupan sehari-hari (7–13).</p></section>
+<section id="b1-sejarah"><h3>Sejarah</h3><figure><img loading="lazy" alt="Garis waktu delapan tonggak: era Khalifah Umar, abad ke-9, tahun 964, 1259, 1371–72, 1449, 1896, dan 2022." src="../assets/img/bab01/05-linimasa-falak.svg" /><figcaption>Gambar 1.2. Beberapa tonggak yang disebut dalam sumber bab ini. Ini bukan daftar lengkap.</figcaption></figure>
+<p><strong>Akar yang luas.</strong> Pengetahuan tentang langit tidak lahir dari satu bangsa. Peradaban Mesopotamia, Mesir kuno, Yunani, Cina, Persia, India, dan Arab sama-sama menyumbang, lalu para ilmuwan Muslim mengembangkannya, antara lain al-Khwarizmi dan al-Biruni <a class="cite" href="#b1-ref-6">[6]</a>.</p>
+<p><strong>Awal Islam.</strong> Pada masa Nabi, praktik hisab dan rukyat masih sederhana dan terkait langsung dengan ibadah. Pada masa Khalifah Umar bin Khattab, sistem kalender Islam mulai dirumuskan <a class="cite" href="#b1-ref-7">[7]</a>.</p>
+<p><strong>Masa keemasan.</strong> Hisab dan rukyat mencapai puncaknya pada masa Abbasiyah, terutama di bawah Khalifah al-Ma'mun <a class="cite" href="#b1-ref-7">[7]</a>. Beberapa contoh karya dan tokoh:</p>
+<ul>
+<li>Al-Battani (w. 929) menyusun <em>al-Zij al-Sabi</em>, tabel astronomi yang berpengaruh selama berabad-abad <a class="cite" href="#b1-ref-9">[9]</a>.</li>
+<li>Al-Sufi menulis <em>Kitab Bintang Tetap</em> pada 964 M dan mencatat bercak cahaya di Andromeda, yang disebut sebagai catatan tertulis pertama tentang galaksi di luar Bimasakti <a class="cite" href="#b1-ref-8">[8]</a>.</li>
+<li>Al-Biruni (973–1050) menghitung keliling Bumi dan menentukan arah kiblat secara ilmiah <a class="cite" href="#b1-ref-9">[9]</a>.</li>
+<li>Karya al-Khwarizmi di bidang matematika diterjemahkan ke bahasa Latin oleh Gerard dari Cremona dan dipakai sebagai buku ajar di universitas-universitas Eropa pada abad ke-16 <a class="cite" href="#b1-ref-6">[6]</a>.</li>
+<li>Observatorium besar berdiri, di antaranya Maragha (1259) dan Samarkand. Pengamatan di Samarkand terhenti setelah Ulugh Beg dibunuh pada 1449 <a class="cite" href="#b1-ref-8">[8]</a>.</li>
+<li>Di masjid-masjid, profesi <em>muwaqqit</em> (penjaga waktu) bertugas menentukan waktu salat, misalnya dengan jam matahari Ibn al-Shatir di Damaskus (1371–72) <a class="cite" href="#b1-ref-8">[8]</a>.</li>
+</ul>
+<p><strong>Kemunduran dan kebangkitan.</strong> Kekacauan politik, termasuk serangan bangsa Mongol, menyebabkan banyak karya musnah, sebelum kajian ini pulih kembali <a class="cite" href="#b1-ref-7">[7]</a>. Sumber lain mengaitkan kemunduran dengan fragmentasi politik, pergeseran ekonomi, serta lambatnya penerimaan percetakan dan teleskop <a class="cite" href="#b1-ref-8">[8]</a>.</p>
+<p><strong>Di Nusantara.</strong> Perkembangan ilmu falak di Indonesia dikaitkan dengan ulama dari Timur Tengah yang datang ke Nusantara. Salah satunya Syeikh Abdurrahman bin Ahmad, yang membawa <em>Zij Sulthany</em> ke Betawi pada 1896 dan mengajarkannya kepada ulama setempat. Penulisan karya falak dilatari tiga kebutuhan utama: <strong>waktu salat, awal bulan Qamariyah, dan arah kiblat</strong> <a class="cite" href="#b1-ref-6">[6]</a>.</p>
+<p><strong>Masa kini.</strong> Kriteria visibilitas hilal masih terus diperbarui. Pada 2022, menteri agama Brunei, Indonesia, Malaysia, dan Singapura (MABIMS) menetapkan kriteria baru: tinggi hilal minimal 3° dan elongasi minimal 6,4°, menggantikan kriteria lama (2° dan 3°) <a class="cite" href="#b1-ref-12">[12]</a>.</p>
+<div class="kutipan catatan"><p><strong>Catatan kehati-hatian.</strong> Sumber <a class="cite" href="#b1-ref-8">[8]</a> adalah <em>preprint</em> (belum melalui telaah sejawat) dan beberapa angkanya tidak konsisten di dalam naskahnya sendiri, misalnya radius sekstan Samarkand dan rentang tahun observatorium Taqi al-Din. Angka-angka itu sengaja tidak dipakai di sini. Untuk kutipan akademik, cocokkan dengan sumber primer (lihat Bab <a class="cite" href="#b1-ref-2">[2]</a>(#bab-2)).</p></div></section>
+<section id="b1-fondasi"><h3>Fondasi</h3><p>Falak tidak berdiri sendiri. Ia menumpang pada beberapa bidang lain:</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Bidang</th>
+<th>Mengapa diperlukan</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Matematika</td>
+<td>Mengubah posisi benda langit menjadi angka dan arah</td>
+<td>Trigonometri bola untuk azimut kiblat</td>
+</tr>
+<tr>
+<td>Astronomi</td>
+<td>Memberi model posisi dan gerak Matahari, Bulan, Bumi</td>
+<td>Deklinasi Matahari, elongasi Bulan</td>
+</tr>
+<tr>
+<td>Fisika</td>
+<td>Menjelaskan mengapa benda langit bergerak seperti itu</td>
+<td>Hukum gerak planet Kepler</td>
+</tr>
+<tr>
+<td>Geografi</td>
+<td>Menetapkan lokasi pengamat di permukaan Bumi</td>
+<td>Lintang, bujur, peta</td>
+</tr>
+<tr>
+<td>Fikih</td>
+<td>Menentukan apa yang dibutuhkan ibadah dan batasnya</td>
+<td>Syarat menghadap kiblat</td>
+</tr>
+<tr>
+<td>Teknologi</td>
+<td>Menghitung cepat dan mengukur teliti</td>
+<td>Ephemeris, GNSS, kamera, aplikasi</td>
+</tr>
+</tbody>
+</table></div>
+<figure><img loading="lazy" alt="Ilmu falak di tengah, dengan lima cabang hubungan: fikih, matematika, geografi, fisika, dan teknologi." src="../assets/img/bab01/06-falak-dan-ilmu-lain.svg" /><figcaption>Gambar 1.3. Falak sebagai simpul pertemuan lima bidang.</figcaption></figure>
+<p><strong>Bab prasyarat.</strong> Bab ini adalah pintu masuk dan tidak membutuhkan prasyarat khusus. Bidang-bidang di atas dibahas lebih dalam pada Volume 2 (matematika dan fisika) dan Volume 3 (bola langit dan koordinat).</p></section>
+<section id="b1-batas-astronomi-dan-fikih"><h3>Batas astronomi dan fikih</h3><p>Ini bagian paling penting untuk dipahami sejak awal. Setiap persoalan falak biasanya punya <strong>dua lapis jawaban</strong>:</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Lapis</th>
+<th>Pertanyaan</th>
+<th>Jenis jawaban</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astronomis</td>
+<td>"Di mana benda langit itu? Berapa sudutnya?"</td>
+<td>Hasil hitung atau pengamatan; dapat diperiksa ulang</td>
+<td>Azimut kiblat Semarang ≈ 294,50° dari utara</td>
+</tr>
+<tr>
+<td>Fikih/otoritas</td>
+<td>"Apa ketentuan hukumnya? Bagaimana ambangnya?"</td>
+<td>Keputusan ulama atau otoritas</td>
+<td>Kiblat Indonesia menghadap barat laut <a class="cite" href="#b1-ref-10">[10]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Contoh 1: arah kiblat.</strong> Dengan trigonometri bola, azimut kiblat dari Semarang dihitung ≈ 294,50° (≈ 24,5° dari arah barat ke utara). Itu adalah hasil astronomis. Adapun apa yang wajib dilakukan orang yang salat adalah keputusan hukum. Fatwa MUI Nomor 5 Tahun 2010 (ditetapkan 1 Juli 2010) menetapkan bahwa orang yang dapat melihat Ka'bah wajib menghadap bangunannya (<em>'ainul Ka'bah</em>), sedangkan yang tidak dapat melihatnya cukup menghadap arahnya (<em>jihat al-Ka'bah</em>), dan kiblat umat Islam Indonesia adalah "menghadap ke barat laut dengan posisi bervariasi sesuai dengan letak kawasan masing-masing" <a class="cite" href="#b1-ref-10">[10]</a>. Menurut pemberitaan NU Online, komisi fatwa waktu itu juga menegaskan bahwa penentuan arah harus berdasarkan ilmu, sehingga metode falak tidak ditolak <a class="cite" href="#b1-ref-11">[11]</a>.</p>
+<p><strong>Contoh 2: awal bulan Hijriah.</strong> Tinggi dan elongasi hilal dapat dihitung secara astronomis. Namun <em>berapa</em> tinggi minimum yang dianggap cukup adalah <strong>kesepakatan</strong>, bukan hukum alam. Angka 3° dan 6,4° ditetapkan oleh para menteri agama MABIMS, menggantikan angka lama 2° dan 3° <a class="cite" href="#b1-ref-12">[12]</a>. Artinya, kriteria bisa berubah ketika data pengamatan dan kesepakatan berubah.</p>
+<figure><img loading="lazy" alt="Hisab (deduktif, perhitungan) dan rukyat (empiris, pengamatan) bertemu pada verifikasi silang." src="../assets/img/bab01/04-hisab-dan-rukyat.svg" /><figcaption>Gambar 1.4. Hisab dan rukyat berbeda cara kerjanya, tetapi saling menguji.</figcaption></figure>
+<p>Alwi dkk. (2025) merumuskan perbedaannya begini: hisab adalah pengetahuan <strong>deduktif-matematis</strong>, rukyat adalah pengetahuan <strong>empiris-induktif</strong>, dan keduanya perlu ditempatkan dalam satu kerangka verifikasi <a class="cite" href="#b1-ref-5">[5]</a>. Mereka juga menekankan bahwa hilal sekaligus merupakan <strong>fenomena astronomis dan entitas hukum</strong> yang berimplikasi pada ibadah <a class="cite" href="#b1-ref-5">[5]</a>.</p>
+<p><strong>Aturan penulisan di atlas ini.</strong> (1) Bedakan hasil hitung dari keputusan hukum. (2) Sebutkan asal-usul tiap kriteria dan siapa yang menetapkannya. (3) Jangan menyajikan kriteria yang diperdebatkan sebagai kesepakatan universal.</p></section>
+<section id="b1-penerapan"><h3>Penerapan</h3><p><strong>Di masjid dan masyarakat.</strong> Jadwal salat, arah saf, penentuan awal Ramadan dan Idulfitri, serta pengumuman gerhana semuanya memakai hitungan falak. Di Indonesia, penetapan awal bulan juga melibatkan sidang isbat Kementerian Agama.</p>
+<p><strong>Dengan teknologi modern.</strong> Falak kini bekerja dengan data dan perangkat yang dahulu tidak terbayangkan. Contoh yang terbuka untuk umum: <em>Horizons System</em> milik Jet Propulsion Laboratory (JPL) NASA, yang menyediakan efemeris akurat untuk Matahari, planet, asteroid, komet, dan wahana antariksa <a class="cite" href="#b1-ref-14">[14]</a>; serta Astronomical Applications Department di U.S. Naval Observatory, yang menyediakan waktu terbit dan terbenam Matahari dan Bulan, fase Bulan, gerhana, dan musim <a class="cite" href="#b1-ref-15">[15]</a>.</p>
+<figure><img loading="lazy" alt="Alur lima langkah: data dan model, algoritma, keluaran, verifikasi, dan penggunaan, dengan umpan balik dari verifikasi ke data." src="../assets/img/bab01/09-alur-teknologi.svg" /><figcaption>Gambar 1.5. Dari data langit hingga keputusan yang bisa diperiksa.</figcaption></figure>
+<p><strong>Dalam pendidikan dan penelitian.</strong> Falak diajarkan di perguruan tinggi keagamaan dan diteliti di berbagai jurnal ilmu falak. Beberapa jurnal yang dipakai bab ini terbuka diakses (lihat Daftar Pustaka).</p></section>
+<section id="b1-topik-lanjutan"><h3>Topik lanjutan</h3><p><strong>1. Falak tidak "bebas nilai".</strong> Alwi dkk. (2025) berpendapat bahwa ilmu falak berkembang dengan kerangka nilai dan tujuan keagamaan, serta tidak sepatutnya dipandang hanya sebagai ilmu terapan yang teknis <a class="cite" href="#b1-ref-5">[5]</a>. Falak klasik bertumpu pada kosmologi Ptolemaik dan filsafat Aristotelian, sedangkan kosmologi modern bertumpu pada fisika Newton dan Einstein; kedua kerangka ini berbeda secara ontologis <a class="cite" href="#b1-ref-5">[5]</a>.</p>
+<p><strong>2. Hukum Kepler sebagai jembatan fisika.</strong> Hukum gerak planet menjelaskan mengapa Bumi dan Bulan bergerak sebagaimana adanya, dan dengan demikian menjadi dasar ephemeris. Lihat sub-bab "Hubungan falak dengan fisika" dan Bab <a href="vol-2.html#bab-8">8</a>.</p>
+<p><strong>3. Ambang yang diperdebatkan.</strong> Pertanyaan terbuka seperti "berapa batas minimal agar hilal dapat dilihat?" akan dibahas tuntas di Bab <a href="vol-6.html#bab-46">46</a> (kriteria visibilitas hilal).</p></section>
+<section id="b1-cek-pemahaman"><h3>Cek pemahaman</h3><p><strong>Soal</strong></p>
+<ol>
+<li>Jelaskan perbedaan hisab dan rukyat dalam satu kalimat masing-masing.</li>
+<li>Mengapa astrologi tidak dikategorikan sebagai sains, sedangkan astronomi dikategorikan sebagai sains?</li>
+<li>Dari Semarang (lintang −6,9666°), seseorang berjalan lurus ke barat menyusuri paralel yang sama hingga mencapai bujur Mekah (39,8262° BT). Seberapa jauh ia berada di selatan Ka'bah (lintang 21,4225°)? Gunakan 1° lintang ≈ 111,2 km.</li>
+<li>Mana yang termasuk falak ilmi dan mana falak amali: (a) menyusun teori tentang asal-usul tata surya; (b) menghitung azimut kiblat suatu masjid?</li>
+<li>Sebuah hilal tingginya 2,5° dan elongasinya 7°. Apakah ia memenuhi kriteria MABIMS 2022? Apakah ini menjawab pertanyaan "apakah besok awal bulan"?</li>
+</ol>
+<p><strong>Kunci jawaban</strong></p>
+<ol>
+<li>Hisab adalah penentuan posisi benda langit dengan perhitungan matematis. Rukyat adalah pengamatan langsung hilal atau benda langit lain <a class="cite" href="#b1-ref-5">[5]</a>.</li>
+<li>Astronomi memakai fisika dan matematika, lalu mengujinya dengan pengamatan. Astrologi tidak memiliki mekanisme fisika yang diketahui dan tidak memiliki bukti daya prediksi <a class="cite" href="#b1-ref-2">[2]</a><a class="cite" href="#b1-ref-3">[3]</a>.</li>
+<li>Selisih lintang = 21,4225 − (−6,9666) = 28,3891°. Jarak ≈ 28,3891 × 111,2 ≈ <strong>3.157 km</strong> (≈ 3.150 km). Ia berada jauh di selatan Ka'bah. Ini sebabnya "lurus ke barat" bukan kiblat.</li>
+<li>(a) falak ilmi; (b) falak amali <a class="cite" href="#b1-ref-4">[4]</a>.</li>
+<li>Tinggi 2,5° kurang dari 3°, sehingga <strong>tidak memenuhi</strong> kriteria (elongasi 7° sudah memenuhi 6,4°, tetapi kedua syarat harus terpenuhi) <a class="cite" href="#b1-ref-12">[12]</a>. Hasil ini hanya menjawab pertanyaan astronomis; keputusan awal bulan tetap mengikuti ketetapan otoritas dan mekanisme isbat yang berlaku.</li>
+</ol>
+<p><strong>Topik berikutnya:</strong> Bab <a href="#bab-2">2</a>, <em>Sejarah Astronomi</em>.</p></section>
+<section id="b1-konsep"><h3>Konsep</h3><h4>Pengertian astronomi</h4>
+<p>Astronomi adalah ilmu yang mempelajari objek-objek di luar planet Bumi beserta proses-proses yang terjadi pada dan di antara objek itu <a class="cite" href="#b1-ref-1">[1]</a>. Cakupannya sangat luas, dari Bulan dan Matahari, planet, bintang, hingga galaksi dan alam semesta secara keseluruhan.</p>
+<p>Yang membuat astronomi menjadi <em>sains</em> adalah caranya bekerja: mengamati, mengukur, menyusun model memakai fisika dan matematika, lalu menguji prediksi model itu dengan pengamatan baru <a class="cite" href="#b1-ref-3">[3]</a>. Buku teks OpenStax menggambarkan sains sebagai "laporan kemajuan" yang terus diperbarui ketika alat dan teknik pengamatan makin baik <a class="cite" href="#b1-ref-1">[1]</a>.</p>
+<p>Kata <em>astronomi</em> berasal dari <em>astron</em> (bintang) dan <em>nomos</em> (hukum) <a class="cite" href="#b1-ref-3">[3]</a>. Di Bab <a href="vol-3.html#bab-10">10</a> dan seterusnya, Anda akan melihat bagaimana "hukum bintang" ini dipakai untuk menentukan posisi di langit.</p>
+<h4>Pengertian ilmu falak</h4>
+<p>Ilmu falak adalah disiplin yang mempelajari lintasan benda-benda langit untuk mengetahui posisi dan kedudukannya, terutama dalam kaitan dengan hukum Islam <a class="cite" href="#b1-ref-4">[4]</a>. Dalam <em>Ensiklopedi Hukum Islam</em>, ia dirumuskan sebagai disiplin yang berfokus mempelajari benda-benda langit, dan dalam <em>Ensiklopedi Hisab Rukyah</em> (Susiknan Azhari) sebagai disiplin yang mempelajari lintasan benda-benda langit; keduanya dikutip dalam <a class="cite" href="#b1-ref-4">[4]</a>.</p>
+<p>Ilmu ini juga dikenal dengan beberapa nama: ilmu hisab, ilmu rukyah, ilmu al-hai'ah, ilmu rasd, ilmu miqat, dan astronomi <a class="cite" href="#b1-ref-4">[4]</a>. Perhatikan bahwa dua di antaranya, <em>hisab</em> dan <em>rukyat</em>, sebenarnya adalah <strong>metode</strong>, tetapi dalam percakapan sehari-hari sering dipakai sebagai nama bagi seluruh bidangnya.</p>
+<h4>Astronomi vs astrologi</h4>
+<figure><img loading="lazy" alt="Perbandingan siklus kerja astronomi (amati, modelkan, uji, revisi) dengan astrologi (keyakinan tanpa mekanisme fisika dan tanpa bukti prediksi)." src="../assets/img/bab01/02-astronomi-vs-astrologi.svg" /><figcaption>Gambar 1.6. Perbedaan utama terletak pada pengujian dan revisi.</figcaption></figure>
+<p>Keduanya sama-sama memandang langit, tetapi cara kerjanya berlawanan.</p>
+<p><strong>Astronomi</strong> adalah ilmu yang memakai fisika dan matematika untuk menjelaskan benda langit, dan teorinya terus diuji dengan pengamatan <a class="cite" href="#b1-ref-3">[3]</a>. <strong>Astrologi</strong> adalah keyakinan bahwa posisi Matahari, Bulan, dan planet memengaruhi manusia dan peristiwa; ia tidak memiliki dasar ilmiah dan tidak memiliki dukungan empiris <a class="cite" href="#b1-ref-3">[3]</a>.</p>
+<p>Beberapa fakta yang menunjukkan masalahnya:</p>
+<ul>
+<li>Zodiak dikembangkan bangsa Babilonia sekitar 3.000 tahun lalu, dengan 12 tanda. Dalam setahun, Matahari sebenarnya melintasi <strong>13</strong> rasi bintang, termasuk Ophiuchus <a class="cite" href="#b1-ref-3">[3]</a>.</li>
+<li>Karena goyangan sumbu Bumi (presesi), tanda-tanda zodiak tidak lagi sejajar dengan rasi aslinya. Misalnya, tanda Aries kini berada di rasi Pisces <a class="cite" href="#b1-ref-2">[2]</a>.</li>
+<li>Tidak ada gaya fisik yang diketahui yang dapat menghubungkan posisi planet dengan kepribadian; tarikan gravitasi dokter kandungan pada bayi yang baru lahir lebih besar daripada tarikan Mars <a class="cite" href="#b1-ref-2">[2]</a>.</li>
+<li>Uji statistik tidak menemukan pola zodiak pada pekerjaan atau jabatan tokoh, dan buku teks OpenStax menyimpulkan tidak ada bukti bahwa astrologi natal memiliki daya prediksi <a class="cite" href="#b1-ref-2">[2]</a>.</li>
+</ul>
+<p>Perlu diakui sisi sejarahnya: ketertarikan pada "pesan langit" turut mendorong orang mengamati langit secara teliti, dan dari situ astronomi modern berkembang <a class="cite" href="#b1-ref-2">[2]</a>. Dalam falak, bagian yang dipelajari adalah perhitungan posisi dan waktu, bukan ramalan nasib.</p>
+<h4>Astronomi modern vs falak syar'i</h4>
+<div class="kutipan"><p><strong>Catatan istilah.</strong> "Falak syar'i" dipakai di atlas ini sebagai sebutan praktis untuk <em>pendekatan falak yang tujuan dan batasnya ditentukan oleh kebutuhan syariat</em>. Saya tidak menemukan definisi baku istilah ini pada sumber yang saya buka. Jika Anda punya rujukan definisi, silakan ganti penjelasan ini.</p></div>
+
+<p>Kedua bidang sering dianggap mencakup wilayah yang sama, tetapi Alwi dkk. (2025) menegaskan bahwa falak memiliki <strong>karakter sendiri</strong> <a class="cite" href="#b1-ref-5">[5]</a>. Beberapa perbedaan yang dapat dilihat:</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Astronomi modern</th>
+<th>Falak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pertanyaan utama</td>
+<td>Bagaimana alam semesta bekerja?</td>
+<td>Bagaimana posisi benda langit dipakai untuk ibadah?</td>
+</tr>
+<tr>
+<td>Kerangka kosmologi</td>
+<td>Fisika Newton dan Einstein; benda langit tunduk pada hukum fisika yang sama dengan benda di Bumi <a class="cite" href="#b1-ref-5">[5]</a></td>
+<td>Falak klasik: kosmologi Ptolemaik dan Aristotelian; falak kini memakai data astronomi modern <a class="cite" href="#b1-ref-5">[5]</a></td>
+</tr>
+<tr>
+<td>Hasil</td>
+<td>Pengetahuan tentang alam</td>
+<td>Perhitungan yang bermuara pada ketentuan ibadah</td>
+</tr>
+<tr>
+<td>Penilaian</td>
+<td>Diuji secara empiris</td>
+<td>Diuji secara empiris <strong>dan</strong> ditempatkan dalam kerangka hukum</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keduanya bukan lawan. Falak masa kini memakai data dan metode astronomi modern, sementara tujuan dan batas penerapannya ditentukan oleh syariat. Pembedaan inilah yang dijelaskan pada bagian "Batas astronomi dan fikih" di atas.</p>
+<h4>Ruang lingkup ilmu falak</h4>
+<figure><img loading="lazy" alt="Bagan pohon: ilmu falak terbagi menjadi falak ilmi (kosmogoni, kosmologi, kosmografi, astromekanika, astrometrik, astrofisika) dan falak amali, yang dipakai untuk kiblat, waktu salat, awal bulan, dan gerhana." src="../assets/img/bab01/03-ruang-lingkup-falak.svg" /><figcaption>Gambar 1.7. Pembagian ruang lingkup falak menurut Chotban (2020).</figcaption></figure>
+<p>Chotban (2020) membagi ruang lingkup ilmu falak menjadi dua <a class="cite" href="#b1-ref-4">[4]</a>:</p>
+<ul>
+<li><strong>Falak ilmi:</strong> membahas teori dan konsep benda langit, meliputi kosmogoni (asal-usul), kosmologi, kosmografi, astromekanika, astrometrik, dan astrofisika.</li>
+<li><strong>Falak amali:</strong> melakukan perhitungan untuk menentukan posisi, kedudukan, dan hubungan antarbenda langit.</li>
+</ul>
+<p>Fungsi praktisnya dalam hukum Islam mencakup <strong>empat hal</strong>: penetapan arah kiblat, waktu salat, awal bulan (misalnya Ramadan dan Syawal), serta waktu gerhana Bulan dan Matahari <a class="cite" href="#b1-ref-4">[4]</a>. Empat hal ini menjadi Volume 4 sampai 7 atlas ini.</p>
+<h4>Objek kajian</h4>
+<p>Alwi dkk. (2025) membedakan dua jenis objek <a class="cite" href="#b1-ref-5">[5]</a>:</p>
+<ul>
+<li><strong>Objek material:</strong> benda yang dikaji, yaitu benda langit seperti Matahari, Bulan, dan bintang.</li>
+<li><strong>Objek formal:</strong> sudut pandang yang dipakai, yaitu keteraturan gerak benda-benda itu dan kaitannya dengan penghitungan waktu ibadah.</li>
+</ul>
+<p>Contohnya hilal. Sebagai <strong>fenomena astronomis</strong>, ia adalah sabit Bulan yang tampak sesaat setelah Matahari terbenam. Sebagai <strong>entitas hukum</strong>, ia menjadi tanda dimulainya bulan baru yang berimplikasi pada puasa dan hari raya <a class="cite" href="#b1-ref-5">[5]</a>. Ini sebabnya satu objek yang sama bisa melahirkan dua jenis pertanyaan: astronomis dan fikih.</p>
+<h4>Hubungan astronomi dan Islam</h4>
+<p>Dua ayat sering dirujuk untuk menunjukkan kaitan langit dan perhitungan waktu. Berikut teks Arab dan penjelasan makna dengan kata-kata saya; untuk kutipan resmi, cocokkan dengan terjemahan Kementerian Agama RI.</p>
+<div class="kutipan"><p class="label"><strong>QS. Yunus (10): 5.</strong></p><div class="ayat" dir="rtl" lang="ar">… هُوَ الَّذِيْ جَعَلَ الشَّمْسَ ضِيَاۤءً وَّالْقَمَرَ نُوْرًا وَّقَدَّرَهٗ مَنَازِلَ لِتَعْلَمُوْا عَدَدَ السِّنِيْنَ وَالْحِسَابَ …</div><p>Makna ringkas: Allah menjadikan Matahari bersinar dan Bulan bercahaya, serta menetapkan tempat-tempat peredarannya agar manusia mengetahui bilangan tahun dan perhitungan waktu <a class="cite" href="#b1-ref-16">[16]</a>.</p></div>
+
+<div class="kutipan"><p class="label"><strong>QS. Ar-Rahman (55): 5.</strong></p><div class="ayat" dir="rtl" lang="ar">اَلشَّمْسُ وَالْقَمَرُ بِحُسْبَانٍ</div><p>Makna ringkas: Matahari dan Bulan beredar menurut perhitungan <a class="cite" href="#b1-ref-16">[16]</a>.</p></div>
+
+<p>Ayat-ayat ini bukan buku teks astronomi, dan bab ini tidak memakainya untuk "membuktikan" teori ilmiah tertentu. Hal yang dapat dikatakan dengan aman adalah bahwa teks tersebut menyebut adanya ketetapan peredaran dan perhitungan waktu, dan dalam sejarah, kebutuhan ibadah memang menjadi penggerak kajian langit: waktu salat, awal bulan, dan arah kiblat <a class="cite" href="#b1-ref-6">[6]</a>. Bagian ayat, hadis, dan penafsirannya akan dibahas lebih lengkap di Bab <a href="#bab-3">3</a> oleh penulis yang berwenang di bidang tafsir.</p>
+<h4>Hubungan falak dengan fikih</h4>
+<p>Fikih membutuhkan falak untuk menjawab pertanyaan "kapan" dan "ke mana": kapan salat dimulai, kapan puasa dimulai, ke mana arah menghadap. Alwi dkk. (2025) menggambarkan falak sebagai disiplin yang berada dalam struktur epistemologi hukum Islam, dengan nilai praktis menentukan waktu salat, kiblat, dan awal bulan Hijriah <a class="cite" href="#b1-ref-5">[5]</a>. Mereka juga mencatat adanya ketegangan yang belum selesai antara data empiris dan norma fikih, yang berdampak pada kalender Hijriah <a class="cite" href="#b1-ref-5">[5]</a>.</p>
+<p>Contoh interaksinya: dalam Fatwa MUI Nomor 5 Tahun 2010, ketentuan hukum (wajib <em>'ainul Ka'bah</em> bagi yang melihat Ka'bah, cukup <em>jihat al-Ka'bah</em> bagi yang tidak melihatnya) dipadukan dengan hasil astronomis (barat laut dengan posisi bervariasi menurut kawasan) <a class="cite" href="#b1-ref-10">[10]</a>. Falak memberi angka, fikih memberi status hukumnya.</p>
+<h4>Hubungan falak dengan matematika</h4>
+<p>Hisab adalah pengetahuan deduktif-matematis <a class="cite" href="#b1-ref-5">[5]</a>: dari rumus dan data awal, kita menarik kesimpulan tentang posisi benda langit. Alatnya adalah geometri dan <strong>trigonometri</strong>, terutama trigonometri pada permukaan bola (Bab <a href="vol-2.html#bab-7">7</a>).</p>
+<p>Contoh nyata: azimut kiblat dari lintang φₓ dan bujur λₓ dapat dihitung dengan</p>
+<pre><code>Q = atan2( sin C , cos φx · tan φk − sin φx · cos C )
+C = λk − λx     (φk = 21,4225°, λk = 39,8262° untuk Ka'bah)
+</code></pre>
+<p>Untuk Semarang (φₓ = −6,9666°, λₓ = 110,4203° BT) hasilnya <strong>Q ≈ 294,50°</strong> dari utara. Rumus ini dijelaskan lengkap di Bab <a href="vol-4.html#bab-20">20</a>.</p>
+<p>Secara historis, kontribusi matematis ilmuwan Muslim cukup besar. Karya al-Khwarizmi diterjemahkan ke bahasa Latin dan dipakai di universitas Eropa <a class="cite" href="#b1-ref-6">[6]</a>, sedangkan al-Battani disebut ikut memopulerkan rasio trigonometri dasar menurut satu tinjauan populer <a class="cite" href="#b1-ref-9">[9]</a>. Pernyataan terakhir ini bersumber dari artikel pengantar, bukan karya primer, sehingga sebaiknya diperiksa lagi pada Bab <a href="#bab-2">2</a> dan 78.</p>
+<h4>Hubungan falak dengan geografi</h4>
+<p>Hitungan falak selalu bertanya: <em>pengamat berada di mana?</em> Jawabannya berupa <strong>lintang</strong> dan <strong>bujur</strong>. Perubahan sedikit pada koordinat mengubah jadwal salat dan arah kiblat.</p>
+<figure><img loading="lazy" alt="Globe yang menunjukkan lingkaran besar dari Semarang ke Ka'bah (garis merah) dan lintasan lurus ke barat yang berhenti di bujur Mekah, sekitar 3.150 km di selatan Ka'bah (garis emas putus-putus)." src="../assets/img/bab01/07-globe-kiblat.svg" /><figcaption>Gambar 1.8. Mengapa "lurus ke barat" bukan arah kiblat dari Indonesia. Skema orthografis; Bumi digambar sebagai bola.</figcaption></figure>
+<p>Pada globe, jalur terpendek antara dua tempat adalah busur <strong>lingkaran besar</strong> (garis merah). Jika seseorang di Semarang terus berjalan lurus ke barat menyusuri paralel yang sama, pada bujur Mekah ia berada ±3.150 km di selatan Ka'bah (hitungan sederhana: 28,39° × 111,2 km/derajat). Ketua Lajnah Falakiyah PBNU, KH Ghazalie Masroeri, dalam pemberitaan NU Online memberi contoh serupa: menghadap tepat ke barat dari Indonesia akan jatuh sekitar 2.775 km di selatan Mekah <a class="cite" href="#b1-ref-11">[11]</a>; angkanya berbeda dari hitungan saya karena artikel itu tidak menyebut lokasi yang dipakai sebagai contoh.</p>
+<p>Dalam sejarah, al-Biruni dikenal menghitung keliling Bumi dan menentukan arah kiblat secara ilmiah <a class="cite" href="#b1-ref-9">[9]</a>. Wawasan geografi dan geodesi dibahas lebih lanjut pada Bab <a href="vol-3.html#bab-12">12</a> dan 70.</p>
+<h4>Hubungan falak dengan fisika</h4>
+<p>Gerak Matahari, Bulan, dan planet mengikuti hukum fisika. Tiga hukum Kepler menyatakan <a class="cite" href="#b1-ref-13">[13]</a>: (I) planet bergerak dalam orbit elips dengan Matahari di salah satu fokus; (II) garis yang menghubungkan planet dan Matahari menyapu luas yang sama dalam selang waktu yang sama; (III) kuadrat periode orbit sebanding dengan pangkat tiga sumbu semimayor (T² ∝ a³).</p>
+<figure><img loading="lazy" alt="Orbit elips dengan Matahari di satu fokus; dua juring berluas sama, satu dekat Matahari (pendek dan lebar), satu jauh dari Matahari (panjang dan sempit)." src="../assets/img/bab01/08-hukum-kepler.svg" /><figcaption>Gambar 1.9. Hukum luas Kepler: planet bergerak lebih cepat saat dekat Matahari. Eksentrisitas digambar berlebihan.</figcaption></figure>
+<p>Mengapa penting bagi falak? Karena posisi Bulan dan Matahari yang kita hitung untuk gerhana dan hilal berasal dari model gerak berbasis fisika. Alwi dkk. juga mencatat bahwa dalam fisika modern, benda langit tunduk pada hukum yang sama dengan benda di Bumi <a class="cite" href="#b1-ref-5">[5]</a>. Fisika cahaya dan atmosfer (misalnya refraksi) akan dipelajari di Bab <a href="vol-2.html#bab-8">8</a>.</p>
+<h4>Hubungan falak dengan teknologi</h4>
+<p>Teknologi berperan dalam tiga hal: <strong>menghitung</strong>, <strong>mengukur</strong>, dan <strong>menyebarkan</strong>. Perangkat lunak dan basis data efemeris, seperti Horizons System milik JPL <a class="cite" href="#b1-ref-14">[14]</a> dan layanan data U.S. Naval Observatory <a class="cite" href="#b1-ref-15">[15]</a>, memberi posisi benda langit yang akurat untuk dipakai sebagai pembanding. Alat ukur modern seperti kompas digital, teodolit, GNSS, dan kamera membantu verifikasi lapangan. Aplikasi dan jam digital menyebarkan hasilnya ke masyarakat.</p>
+<p>Teknologi bukan hal baru dalam falak: sejak lama dikenal astrolab, kuadran, dan jam matahari. Para <em>muwaqqit</em> di masjid-masjid besar memakai jam matahari untuk menentukan waktu salat <a class="cite" href="#b1-ref-8">[8]</a>. Yang berubah adalah kecepatan dan ketelitiannya, bukan kebutuhan akan verifikasi.</p>
+<h4>Peran ilmu falak dalam kehidupan</h4>
+<p>Peran falak dapat diringkas pada empat kebutuhan harian dan tahunan:</p>
+<ol>
+<li><strong>Kiblat:</strong> menentukan arah saf di masjid, musala, rumah, dan pemakaman.</li>
+<li><strong>Waktu salat:</strong> jadwal lima waktu yang berlaku di suatu tempat.</li>
+<li><strong>Awal bulan Qamariyah:</strong> awal Ramadan, Syawal, dan Zulhijah.</li>
+<li><strong>Gerhana:</strong> waktu dan lokasi gerhana serta pelaksanaan salat gerhana.</li>
+</ol>
+<p>Dari sisi sejarah, tiga kebutuhan pertama tadi, yaitu waktu salat, awal bulan, dan arah kiblat, juga yang dicatat sebagai pendorong utama penulisan karya falak di Nusantara <a class="cite" href="#b1-ref-6">[6]</a>. Jadi falak bukan sekadar teori: ia berfungsi sebagai pelayanan ilmiah bagi ibadah masyarakat.</p>
+<p>Karena dampaknya langsung dirasakan banyak orang, ketelitian dan kejujuran dalam menyebut asumsi menjadi sangat penting. Itulah sebabnya atlas ini selalu menyebutkan siapa yang menetapkan suatu kriteria dan dari mana angkanya berasal.</p></section>
+<section id="b1-topik-terkait"><h3>Topik terkait</h3><p>Bab dan topik yang paling dekat dengan pembahasan ini. Yang bertaut dapat dibuka langsung; yang tanpa tautan belum ditulis atau belum punya bab tersendiri.</p>
+<ul>
+<li><strong>Sebaiknya dibaca lebih dulu:</strong> <a href="#bab-2">Bab 2: Sejarah Astronomi</a></li>
+<li><strong>Dasar matematika:</strong> <a href="vol-2.html#bab-7">Bab 7: Trigonometri Bola</a></li>
+<li><strong>Dasar astronomi:</strong> <a href="vol-3.html#bab-10">Bab 10: Bola Langit</a></li>
+<li><strong>Metode yang dipakai:</strong> Hisab; Rukyat</li>
+<li><strong>Alat yang dipakai:</strong> Ephemeris (Bab 63, belum ditulis)</li>
+<li><strong>Topik yang berkaitan:</strong> <a href="#bab-3">Bab 3: Dasar Syariat dan Astronomi</a></li>
+<li><strong>Dipakai untuk:</strong> Arah Kiblat</li>
+<li><strong>Untuk pendalaman:</strong> Hukum Kepler</li>
+</ul></section>
+<section id="b1-referensi"><h3>Referensi</h3><ol class="pustaka"><li id="b1-ref-1"><span class="no">[1]</span> Fraknoi, A., Morrison, D., &amp; Wolff, S. (2022). <em>Astronomy 2e</em>, bab 1.1 &quot;The Nature of Astronomy&quot;. OpenStax. <a href="https://openstax.org/books/astronomy-2e/pages/1-1-the-nature-of-astronomy" rel="noopener">https://openstax.org/books/astronomy-2e/pages/1-1-the-nature-of-astronomy</a></li><li id="b1-ref-2"><span class="no">[2]</span> OpenStax. <em>Astronomy 1e</em>, bab 2.3 &quot;Astrology vs. Astronomy&quot; (dimuat di Physics LibreTexts). <a href="https://phys.libretexts.org/Under_Construction/Purgatory/Astronomy_1e_(OpenStax" rel="noopener">https://phys.libretexts.org/Under_Construction/Purgatory/Astronomy_1e_(OpenStax</a>)/02%3A_Observing_the_Sky_-_The_Birth_of_Astronomy/2.03%3A_Astrology_vs._Astronomy</li><li id="b1-ref-3"><span class="no">[3]</span> Howells, K. (2024, 1 Mei). <em>What is the difference between astronomy and astrology?</em> The Planetary Society. <a href="https://www.planetary.org/articles/what-is-the-difference-between-astronomy-and-astrology" rel="noopener">https://www.planetary.org/articles/what-is-the-difference-between-astronomy-and-astrology</a></li><li id="b1-ref-4"><span class="no">[4]</span> Chotban, S. (2020). Membaca Ulang Relasi Sains dan Agama dalam Perspektif Nalar Ilmu Falak. <em>ELFALAKY: Jurnal Ilmu Falak</em>, 4(2), 222–232. UIN Alauddin Makassar. <a href="https://journal3.uin-alauddin.ac.id/index.php/elfalaky/article/view/18091/9963" rel="noopener">https://journal3.uin-alauddin.ac.id/index.php/elfalaky/article/view/18091/9963</a></li><li id="b1-ref-5"><span class="no">[5]</span> Alwi, B., Muslifah, S., &amp; Zainuri, M. (2025). Ilmu Falak dalam Perspektif Filsafat Ilmu. <em>Borneo: Journal of Islamic Studies</em>, 6(1), 223–236. <a href="https://doi.org/10.37567/borneo.v6i1.4544" rel="noopener">https://doi.org/10.37567/borneo.v6i1.4544</a> (berkas: <a href="https://risbang.unuja.ac.id/media/arsip/berkas_penelitian/2025_5_Ilmu_Falak_dalam_perspektif_filsafat_ilmu.pdf" rel="noopener">https://risbang.unuja.ac.id/media/arsip/berkas_penelitian/2025_5_Ilmu_Falak_dalam_perspektif_filsafat_ilmu.pdf</a>)</li><li id="b1-ref-6"><span class="no">[6]</span> Muslim, P. P., Hakim, T. F., &amp; Jassin, S. (2023). Dinamika dan Perkembangan Ilmu Falak dari Era Pra Islam hingga Era Kontemporer. <em>Al-Tsaqafa: Jurnal Ilmiah Peradaban Islam</em>, 20(1), 14–28. <a href="https://doi.org/10.15575/al-tsaqafa.v20i1.27243" rel="noopener">https://doi.org/10.15575/al-tsaqafa.v20i1.27243</a> (halaman: <a href="https://journal.uinsgd.ac.id/index.php/jat/article/view/27243" rel="noopener">https://journal.uinsgd.ac.id/index.php/jat/article/view/27243</a>)</li><li id="b1-ref-7"><span class="no">[7]</span> Fitra, T. R. (2022). Historiografi Hisab Rukyah. <em>ISTORIA: Jurnal Pendidikan dan Ilmu Sejarah</em>, 18(2). <a href="https://doi.org/10.21831/istoria.v18i2.52420" rel="noopener">https://doi.org/10.21831/istoria.v18i2.52420</a> (halaman: <a href="https://jurnal.uny.ac.id/index.php/istoria/article/view/52420" rel="noopener">https://jurnal.uny.ac.id/index.php/istoria/article/view/52420</a>)</li><li id="b1-ref-8"><span class="no">[8]</span> Maghami Asl, A., &amp; Almleaky, Y. (2025). <em>Astronomical Methods and Instrumentation in the Islamic World: Past, Present, Future</em>. arXiv:2511.19559 (preprint, belum ditelaah sejawat). <a href="https://arxiv.org/abs/2511.19559" rel="noopener">https://arxiv.org/abs/2511.19559</a></li><li id="b1-ref-9"><span class="no">[9]</span> Zaimeche, S. (2001, diperbarui 2019). <em>An overview of Muslim Astronomers</em>. Muslim Heritage. <a href="https://muslimheritage.com/an-overview-of-muslim-astronomers/" rel="noopener">https://muslimheritage.com/an-overview-of-muslim-astronomers/</a> (artikel pengantar; periksa ulang ke sumber primer)</li><li id="b1-ref-10"><span class="no">[10]</span> Majelis Ulama Indonesia. (2010). <em>Fatwa Nomor 5 Tahun 2010 tentang Arah Kiblat</em> (ditetapkan di Jakarta, 18 Rajab 1431 H / 1 Juli 2010 M). <a href="https://fatwamui.com/storage/63/5.-Fatwa-Arah-Kiblatttt.pdf" rel="noopener">https://fatwamui.com/storage/63/5.-Fatwa-Arah-Kiblatttt.pdf</a></li><li id="b1-ref-11"><span class="no">[11]</span> NU Online. (2010, 3 Juli). <em>MUI Akhirnya Ubah Pandangan Soal Arah Kiblat</em>. <a href="https://nu.or.id/warta/mui-akhirnya-ubah-pandangan-soal-arah-kiblat-sKRQZ" rel="noopener">https://nu.or.id/warta/mui-akhirnya-ubah-pandangan-soal-arah-kiblat-sKRQZ</a></li><li id="b1-ref-12"><span class="no">[12]</span> NU Online. (2022, 25 April). <em>Hilal Awal Syawal di Indonesia Penuhi Kriteria Baru MABIMS</em>. <a href="https://nu.or.id/nasional/hilal-awal-syawal-di-indonesia-penuhi-kriteria-baru-mabims-hGq7f" rel="noopener">https://nu.or.id/nasional/hilal-awal-syawal-di-indonesia-penuhi-kriteria-baru-mabims-hGq7f</a></li><li id="b1-ref-13"><span class="no">[13]</span> Nave, R. <em>Kepler&#x27;s Laws</em>. HyperPhysics, Georgia State University. <a href="https://hyperphysics.gsu.edu/hbase/kepler.html" rel="noopener">https://hyperphysics.gsu.edu/hbase/kepler.html</a></li><li id="b1-ref-14"><span class="no">[14]</span> NASA Jet Propulsion Laboratory, Solar System Dynamics Group. <em>Horizons System</em>. <a href="https://ssd.jpl.nasa.gov/horizons/" rel="noopener">https://ssd.jpl.nasa.gov/horizons/</a></li><li id="b1-ref-15"><span class="no">[15]</span> U.S. Naval Observatory. <em>Astronomical Applications Department</em>. <a href="https://aa.usno.navy.mil/" rel="noopener">https://aa.usno.navy.mil/</a></li><li id="b1-ref-16"><span class="no">[16]</span> Teks ayat: QS. Yunus (10): 5, <a href="https://quran.nu.or.id/yunus/5" rel="noopener">https://quran.nu.or.id/yunus/5</a> ; QS. Ar-Rahman (55): 5, <a href="https://www.liputan6.com/quran/ar-rahman/5." rel="noopener">https://www.liputan6.com/quran/ar-rahman/5.</a> Penjelasan makna di bab ini adalah parafrase penulis; rujuk terjemahan resmi Kementerian Agama RI untuk kutipan.</li></ol><p><strong>Daftar Pustaka</strong> (diakses 23 November 2026)
+<strong>Bacaan lanjut (buku; keberadaan judul dikenal, ketersediaan daring belum saya periksa)</strong>
+- Azhari, S. <em>Ensiklopedi Hisab Rukyah</em> (dikutip dalam <a class="cite" href="#b1-ref-4">[4]</a>); dan <em>Ilmu Falak: Perjumpaan Khazanah Islam dan Sains Modern</em> (Suara Muhammadiyah).
+- Khazin, M. <em>Ilmu Falak dalam Teori dan Praktik</em> (Buana Pustaka).
+- Saliba, G. (1994). <em>A History of Arabic Astronomy: Planetary Theories during the Golden Age of Islam</em>. NYU Press.
+- King, D. A. (1993). <em>Astronomy in the Service of Islam</em>. Variorum.</p></section>
+<section id="b1-media-belajar"><h3>Media belajar</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Media</th>
+<th>Jenis</th>
+<th>Untuk memahami</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://svs.gsfc.nasa.gov/4310/">Moon Phases Loop</a>, NASA Scientific Visualization Studio</td>
+<td>Animasi</td>
+<td>Fase Bulan, dasar memahami hilal</td>
+</tr>
+<tr>
+<td><a href="https://www.britannica.com/video/186505/discussion-astrology-astronomy">Understand the difference in concept between astronomy and astrology</a>, Britannica</td>
+<td>Video</td>
+<td>Subbab 3</td>
+</tr>
+<tr>
+<td><a href="https://sites.hampshire.edu/scienceandislamvideoportal/video/the-story-of-islamic-science/">The Story of Islamic Science</a>, Hampshire College</td>
+<td>Video</td>
+<td>Sejarah (Bab <a href="#bab-2">2</a>)</td>
+</tr>
+<tr>
+<td><a href="https://ssd.jpl.nasa.gov/horizons/">Horizons System</a>, NASA JPL</td>
+<td>Alat daring</td>
+<td>Mencoba efemeris</td>
+</tr>
+<tr>
+<td><a href="https://aa.usno.navy.mil/">Astronomical Applications</a>, U.S. Naval Observatory</td>
+<td>Alat daring</td>
+<td>Fase Bulan, gerhana</td>
+</tr>
+<tr>
+<td><a href="https://hyperphysics.gsu.edu/hbase/kepler.html">Kepler's Laws</a>, HyperPhysics</td>
+<td>Halaman interaktif</td>
+<td>Subbab 11</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tautan ditemukan lewat pencarian dan judulnya sesuai; isi video belum ditonton penuh.</p></section>
+</section>
+<section class="bab" id="bab-2"><header class="bab-h"><p class="eyebrow">Volume 1 · Bab 2</p><h2>Sejarah Astronomi</h2><p class="meta"><span>Status: draft</span><span>Tingkat: pemula</span><span>Diperbarui 2026-11-23</span></p></header>
+<div class="kutipan catatan"><p><strong>Jenis bab:</strong> Sejarah & tokoh · <strong>Volume 1:</strong> Fondasi Ilmu Falak</p><p><strong>Disarankan sudah dibaca:</strong> [Bab 1](#bab-1) (Pengantar Astronomi Islam)</p><p>Angka dalam kurung siku, misalnya <a class="cite" href="#b2-ref-9">[9]</a>, merujuk ke <strong>Daftar Pustaka</strong> di akhir bab.</p></div>
+<section id="b2-ringkasan"><h3>Ringkasan</h3><p>Langit adalah laboratorium tertua manusia. Sebelum ada teleskop, orang sudah mencatat kapan Bulan muncul, kapan bintang tertentu terbit sebelum fajar, dan kapan Matahari terbit di titik yang paling utara. Catatan itu menjadi kalender, penanda musim tanam, dan penanda waktu ibadah.</p>
+<p>Bab ini menelusuri perjalanan itu dalam enam babak: <strong>Mesopotamia dan Mesir</strong> yang mencatat dan menghitung; <strong>Yunani</strong> yang menyusun model geometris; <strong>India dan Persia</strong> yang menyumbang tabel serta metode hitung; <strong>peradaban Islam</strong> yang menerjemahkan, memeriksa, mengoreksi, dan membangun observatorium; <strong>Nusantara dan Indonesia</strong> yang menautkan falak dengan kalender dan ibadah; lalu <strong>astronomi modern</strong> yang beralih ke teleskop dan hukum gravitasi.</p>
+<p>Ada tiga pesan utama. Pertama, ilmu bergerak seperti estafet: setiap peradaban mewarisi, memeriksa, lalu menambah. Kedua, kebutuhan praktis, termasuk kebutuhan ibadah, ikut mendorong pengamatan dan perhitungan yang makin teliti. Ketiga, sejarah perlu dibaca dengan hati-hati: banyak ringkasan populer lebih besar daripada bukti yang tersedia, dan bab ini menandai bagian yang demikian.</p>
+<figure><img loading="lazy" alt="Linimasa dari astronomi Babilonia sekitar 500 SM, Yunani, India, dunia Islam, hingga Copernicus, Galileo, dan kalender Jawa-Islam 1633. Jarak antartitik tidak berskala." src="../assets/img/bab02/01-linimasa-astronomi.svg" /><figcaption>Gambar 2.1. Linimasa ringkas (urutan waktu, tidak berskala). Tanggal diambil dari sumber di Daftar Pustaka.</figcaption></figure></section>
+<section id="b2-sejarah"><h3>Sejarah</h3><h4>Babak 1. Mencatat langit: Mesopotamia dan Mesir</h4>
+<p>Di Mesopotamia, pengamatan langit dicatat pada lempeng tanah liat. Hermann Hunger, pakar sejarah astronomi Babilonia, menyebut tiga kelompok teks penting <a class="cite" href="#b2-ref-2">[2]</a>. <em>MUL.APIN</em> ("Bintang Bajak") memuat daftar bintang, masa tampak planet, aturan penyisipan bulan, dan tabel bayangan; naskahnya berasal dari abad ke-7 SM, tetapi isinya kemungkinan disusun sekitar abad ke-13 SM. <em>Enuma Anu Enlil</em> adalah kumpulan sekitar 70 lempeng tentang pertanda langit. <em>Astronomical Diaries</em> adalah catatan pengamatan rutin sejak abad ke-7 SM, memuat fenomena Bulan, planet, gerhana, juga harga komoditas dan ketinggian sungai. Astronomi matematis (perhitungan yang meramal posisi) muncul sekitar 500 SM; siklus penyisipan 19 tahun sudah dipakai paling lambat sekitar saat itu; dan zodiak dirumuskan pada abad ke-5 SM <a class="cite" href="#b2-ref-2">[2]</a>.</p>
+<p>Di Mesir, kalender sipil memiliki 12 bulan masing-masing 30 hari ditambah 5 hari di akhir tahun, jadi 365 hari <a class="cite" href="#b2-ref-20">[20]</a><a class="cite" href="#b2-ref-21">[21]</a>. Karena tidak ada hari kabisat, kalender ini bergeser sekitar satu hari setiap empat tahun dan baru kembali sejajar dengan musim setelah 1.460 tahun <a class="cite" href="#b2-ref-20">[20]</a>. Malam dibagi menjadi 12 jam dengan bantuan kelompok bintang yang disebut dekan, dan sejak Kerajaan Baru (sekitar 1500 SM) jam dibaca dengan jam matahari, jam bayangan, dan jam air <a class="cite" href="#b2-ref-21">[21]</a>.</p>
+<h4>Babak 2. Menyusun model: Yunani</h4>
+<p>Yunani mengubah catatan menjadi <strong>model geometris</strong>. Aristoteles (sekitar 350 SM) memberi argumen tertulis tertua yang masih ada bahwa Bumi bulat, antara lain dari bentuk bayangan Bumi saat gerhana bulan <a class="cite" href="#b2-ref-1">[1]</a>. Eratosthenes (abad ke-3 SM) mengukur ukuran Bumi dari selisih sudut Matahari di dua kota <a class="cite" href="#b2-ref-1">[1]</a>. Hipparchus (abad ke-2 SM) menemukan presesi dan memasukkan parameter Babilonia ke dalam astronomi Yunani <a class="cite" href="#b2-ref-1">[1]</a>. Puncaknya adalah <em>Almagest</em> karya Ptolemeus (abad ke-2 M), yang memuat tabel trigonometri, katalog sekitar 1.000 bintang, dan titik <em>equant</em> untuk memperbaiki ramalan planet; buku itu mendominasi astronomi sekitar 1.400 tahun <a class="cite" href="#b2-ref-1">[1]</a>.</p>
+<figure><img loading="lazy" alt="Dua panel: model geosentris Ptolemeus dengan deferen dan episiklus mengitari Bumi, dan model heliosentris Copernicus dengan planet mengitari Matahari." src="../assets/img/bab02/02-geosentris-heliosentris.svg" /><figcaption>Gambar 2.2. Dua cara menjelaskan gerak planet. Keduanya dapat meniru pengamatan; yang berbeda adalah pusat geraknya.</figcaption></figure>
+<h4>Babak 3. Bertemunya tradisi: India dan Persia</h4>
+<p>India menyumbang pengetahuan hitung. Aryabhata (lahir 476, <em>Aryabhatiya</em> sekitar 499) menjelaskan gerak harian bintang sebagai akibat rotasi Bumi dan memakai π ≈ 3,1416 <a class="cite" href="#b2-ref-4">[4]</a>. Sebuah teks astronomi Sanskerta yang dibawa seorang astronom India ke Baghdad pada awal 770-an diterjemahkan atas permintaan khalifah dan menjadi dasar <em>Zij al-Sindhind</em> karya al-Fazari <a class="cite" href="#b2-ref-5">[5]</a>. Dari Persia masa Sasanian, menurut ringkasan Heydari-Malayeri, ada <em>zij</em> yang disusun sekitar tahun 550 untuk Khosrow I; <em>zij</em> ini kemudian diterjemahkan ke bahasa Arab dan memengaruhi astronom berikutnya <a class="cite" href="#b2-ref-8">[8]</a>.</p>
+<h4>Babak 4. Estafet dalam peradaban Islam</h4>
+<p>Di Baghdad, ketiga arus itu bertemu: teks Yunani, tabel India, dan tradisi Persia. Al-Khwarizmi menyusun <em>zij</em> berbasis model India yang memadukan unsur India, Sasanian, dan Yunani, ditambah nilai dari pengamatan masa al-Ma'mun <a class="cite" href="#b2-ref-6">[6]</a>. Observasi dilakukan di Baghdad (828) dan di dekat Damaskus (831–833) <a class="cite" href="#b2-ref-9">[9]</a>. Al-Battani mengamati di Raqqa selama sekitar 40 tahun (877–918) <a class="cite" href="#b2-ref-11">[11]</a>. Al-Biruni (973–sekitar 1050) menulis karya besar tentang kalender, koordinat kota, dan astronomi <a class="cite" href="#b2-ref-12">[12]</a>. Observatorium Maragha dipimpin al-Tusi, dan di Samarkand Ulugh Beg mendirikan observatorium pada 1420 <a class="cite" href="#b2-ref-13">[13]</a><a class="cite" href="#b2-ref-15">[15]</a>.</p>
+<figure><img loading="lazy" alt="Tiga sumber, yaitu Yunani, India, dan Sasanian-Persia, bertemu di Baghdad, berkembang di pusat-pusat observasi, lalu sampai ke Eropa." src="../assets/img/bab02/05-alur-transmisi.svg" /><figcaption>Gambar 2.3. Alur pengetahuan, disederhanakan. Panah ke Eropa menggambarkan pengaruh yang diteliti sejarawan; rantai persisnya untuk Copernicus belum dipastikan <a class="cite" href="#b2-ref-8">[8]</a><a class="cite" href="#b2-ref-13">[13]</a><a class="cite" href="#b2-ref-14">[14]</a>.</figcaption></figure>
+<p>Dua catatan jujur diperlukan. Pertama, citra "Rumah Kebijaksanaan" sebagai akademi besar adalah penyederhanaan (lihat konsep <em>Baitul Hikmah</em>) <a class="cite" href="#b2-ref-10">[10]</a>. Kedua, para astronom ini bukan sekadar "penyalur": Al-Tusi dan Ibn al-Shatir menyusun model planet baru yang menyingkirkan bagian-bagian model Ptolemeus yang dianggap janggal <a class="cite" href="#b2-ref-13">[13]</a><a class="cite" href="#b2-ref-14">[14]</a>.</p>
+<h4>Babak 5. Nusantara dan Indonesia</h4>
+<p>Sebelum Islam, kalender Jawa memakai hitungan tahun Saka yang berbasis Matahari dan digunakan di Jawa hingga abad ke-17; sistem <em>pranatamangsa</em> dan <em>candrasengkala</em> juga disebut berkembang sebelum Islam <a class="cite" href="#b2-ref-17">[17]</a>. Pada 1633, Sultan Agung dari Mataram menggabungkan hitungan tahun Saka dengan bulan-bulan Hijriah sehingga lahirlah kalender Jawa-Islam <a class="cite" href="#b2-ref-17">[17]</a>. Ulama Nusantara kemudian menulis kitab hisab, dan pada abad ke-20 falak dilembagakan, misalnya melalui Badan Hisab Rukyah di Kementerian Agama <a class="cite" href="#b2-ref-18">[18]</a>.</p>
+<h4>Babak 6. Astronomi modern</h4>
+<p>Pada 1543 Copernicus menerbitkan <em>De Revolutionibus</em>, model dengan Matahari di pusat; gagasan itu baru diterima luas lebih dari seabad kemudian <a class="cite" href="#b2-ref-16">[16]</a>. Pada Agustus 1609 Galileo memperagakan teleskop dan sejak akhir 1609 memakainya untuk mengamati langit: bintang-bintang redup, Bimasakti yang tersusun dari banyak bintang, empat bulan Jupiter, dan fase Venus yang tidak dapat dijelaskan model Ptolemeus <a class="cite" href="#b2-ref-16">[16]</a>. Penjelasan gravitasi Newton pada 1687 menutup celah yang tidak dimiliki model-model kuno <a class="cite" href="#b2-ref-3">[3]</a>.</p></section>
+<section id="b2-tokoh-dan-karya"><h3>Tokoh dan karya</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Tokoh</th>
+<th>Masa dan tempat</th>
+<th>Sumbangan</th>
+<th>Karya yang disebut sumber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eratosthenes</td>
+<td>abad ke-3 SM</td>
+<td>Mengukur ukuran Bumi dari selisih sudut Matahari <a class="cite" href="#b2-ref-1">[1]</a></td>
+<td>(pengukuran)</td>
+</tr>
+<tr>
+<td>Hipparchus</td>
+<td>abad ke-2 SM</td>
+<td>Presesi; menggunakan parameter Babilonia <a class="cite" href="#b2-ref-1">[1]</a></td>
+<td>(hasil)</td>
+</tr>
+<tr>
+<td>Ptolemeus</td>
+<td>abad ke-2 M</td>
+<td>Model planet dengan equant, katalog bintang <a class="cite" href="#b2-ref-1">[1]</a></td>
+<td><em>Almagest</em></td>
+</tr>
+<tr>
+<td>Aryabhata I</td>
+<td>lahir 476; <em>Aryabhatiya</em> ± 499</td>
+<td>Rotasi Bumi sebagai penyebab gerak harian bintang <a class="cite" href="#b2-ref-4">[4]</a></td>
+<td><em>Aryabhatiya</em></td>
+</tr>
+<tr>
+<td>Al-Fazari</td>
+<td>abad ke-8 hingga awal ke-9, Baghdad</td>
+<td>Menerjemahkan teks Sindhind; astrolab <a class="cite" href="#b2-ref-5">[5]</a></td>
+<td><em>Zij al-Sindhind al-kabir</em></td>
+</tr>
+<tr>
+<td>Al-Khwarizmi</td>
+<td>± 780–± 850, Baghdad</td>
+<td><em>Zij</em> berbasis India; aljabar; geografi <a class="cite" href="#b2-ref-6">[6]</a></td>
+<td><em>Zij al-Sindhind</em>; <em>Kitab Surat al-Ard</em></td>
+</tr>
+<tr>
+<td>Al-Battani</td>
+<td>sebelum 858–929; Raqqa</td>
+<td>Pengamatan 877–918; <em>zij</em> gaya Ptolemeus <a class="cite" href="#b2-ref-11">[11]</a></td>
+<td><em>Zij al-Sabi'</em></td>
+</tr>
+<tr>
+<td>Al-Biruni</td>
+<td>973–± 1050</td>
+<td>Kalender, koordinat kota, astronomi <a class="cite" href="#b2-ref-12">[12]</a></td>
+<td><em>Tahdid al-Amakin</em> (1018); <em>al-Qanun al-Mas'udi</em></td>
+</tr>
+<tr>
+<td>Nasiruddin al-Tusi</td>
+<td>1201–1274</td>
+<td>Pasangan Tusi; pimpinan Maragha <a class="cite" href="#b2-ref-13">[13]</a></td>
+<td><em>Zij-i Ilkhani</em>; <em>al-Tadhkira</em></td>
+</tr>
+<tr>
+<td>Ibn al-Shatir</td>
+<td>± 1305–± 1375, Damaskus</td>
+<td>Model planet tanpa equant; muwaqqit <a class="cite" href="#b2-ref-14">[14]</a></td>
+<td><em>Sandūq al-yawāqīt</em> (instrumen)</td>
+</tr>
+<tr>
+<td>Ulugh Beg</td>
+<td>1394–1449, Samarkand</td>
+<td>Observatorium 1420; katalog bintang 1437 <a class="cite" href="#b2-ref-15">[15]</a></td>
+<td><em>Zij-i Sultani</em></td>
+</tr>
+<tr>
+<td>Muhammad Mansur al-Batawi</td>
+<td>Nusantara</td>
+<td>Kitab hisab <a class="cite" href="#b2-ref-18">[18]</a></td>
+<td><em>Sullam al-Nayyirain</em></td>
+</tr>
+<tr>
+<td>Sa'adoeddin Djambek</td>
+<td>1911–1977</td>
+<td>Disebut pembaru falak di Indonesia <a class="cite" href="#b2-ref-18">[18]</a></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b2-studi-kasus"><h3>Studi kasus</h3><p><strong>Kasus 1. Ketika hasil observasi ditolak (Baghdad, 828).</strong> Pada 828 para astronom al-Ma'mun mengamati titik balik dan ekuinoks di Baghdad. Menurut al-Biruni dalam <em>Tahdid</em>, al-Ma'mun menolak hasil itu karena ketinggian Matahari pada titik balik berbeda terlalu jauh dari pengamatan berikutnya. Observasi lalu diulang di dekat Damaskus pada 831–833 dengan instrumen baru dan dipimpin al-Marwarrudhi selama lebih dari setahun, dan hasilnya dipakai menyusun tabel <a class="cite" href="#b2-ref-9">[9]</a>. <em>Pelajaran:</em> kritik terhadap data dan pengulangan pengukuran adalah inti metode ilmiah, dan itu sudah dilakukan lebih dari seribu tahun lalu.</p>
+<p><strong>Kasus 2. Menyatukan dua kalender (Mataram, 1633).</strong> Menurut telaah Nisa', Sultan Agung menggabungkan hitungan tahun Saka dengan bulan Hijriah. Tanggal awalnya disebut 1 Muharam 1043 H = 1 Suro 1555 J, hari Jumat Legi, 8 Juli 1633 <a class="cite" href="#b2-ref-17">[17]</a>. Hitungan saya menunjukkan 8 Juli 1633 pada kalender Julian memang jatuh pada hari Jumat (setara 18 Juli 1633 pada kalender Gregorian), sehingga hari yang disebut cocok bila tanggal itu dibaca sebagai tanggal Julian. Satu <em>windu</em> terdiri dari 8 tahun dengan tahun panjang pada tahun ke-2, ke-5, dan ke-8, dan rata-rata tahunnya 354 3/8 hari <a class="cite" href="#b2-ref-17">[17]</a>. <em>Catatan kehati-hatian:</em> artikel sumber memuat angka masa pemerintahan Sultan Agung yang tidak konsisten (1635 dan 1645), jadi detail sejarah politiknya perlu diperiksa pada sumber utama.</p>
+<figure><img loading="lazy" alt="Tahun Saka dan bulan Hijriah digabung menjadi kalender Jawa-Islam pada 1633; satu windu delapan tahun dengan tahun panjang pada tahun ke-2, ke-5, dan ke-8." src="../assets/img/bab02/06-kalender-jawa-islam.svg" /><figcaption>Gambar 2.4. Kalender Jawa-Islam dan siklus windu <a class="cite" href="#b2-ref-17">[17]</a>.</figcaption></figure></section>
+<section id="b2-penerapan"><h3>Penerapan</h3><p>Sejarah astronomi bukan sekadar nostalgia; metodenya masih dipakai.</p>
+<ul>
+<li><strong>Penentuan waktu ibadah.</strong> Ibn al-Shatir menjabat <em>muwaqqit</em> (pengatur waktu) kepala di Masjid Umayyah, Damaskus, dan membuat jam matahari serta instrumen waktu <a class="cite" href="#b2-ref-14">[14]</a>. Peran serupa hari ini dijalankan lembaga falak dan jadwal salat digital.</li>
+<li><strong>Koordinat kota dan arah kiblat.</strong> Al-Biruni mengatur pengamatan serentak gerhana bulan tahun 997 dengan Abu al-Wafa' di Baghdad untuk memperoleh selisih bujur antara Khwarizm dan Baghdad <a class="cite" href="#b2-ref-12">[12]</a>. Selisih bujur adalah salah satu masukan utama perhitungan kiblat modern.</li>
+<li><strong>Tabel dan efemeris.</strong> <em>Zij</em> adalah leluhur efemeris modern: kumpulan tabel posisi benda langit untuk dipakai menghitung. Zij al-Battani dipakai kemudian oleh astronom Eropa <a class="cite" href="#b2-ref-11">[11]</a>.</li>
+<li><strong>Kalender.</strong> Kalender Jawa-Islam masih digunakan dalam tradisi Jawa, dan pemahaman sejarahnya membantu membedakan kalender tradisi dengan kalender hisab modern <a class="cite" href="#b2-ref-17">[17]</a>.</li>
+</ul></section>
+<section id="b2-cek-pemahaman"><h3>Cek pemahaman</h3><p><strong>Soal</strong></p>
+<ol>
+<li>Eratosthenes mendapati selisih sudut Matahari antara Syene dan Iskandariah sebesar 7,2°, dengan jarak kedua kota ≈ 5.000 stadia. Hitung keliling Bumi menurut metodenya.</li>
+<li>Satu windu Jawa-Islam berisi 8 tahun dengan 3 tahun panjang (355 hari) dan 5 tahun biasa (354 hari). Berapa total hari dan rata-rata hari per tahun?</li>
+<li>Al-Battani mengukur presesi sama dengan gerak apogee Matahari, yaitu 1° dalam 66 tahun Julian. Berapa tahun yang dibutuhkan untuk satu putaran penuh (360°) menurut angka itu? Bandingkan dengan nilai modern sekitar 25.800 tahun.</li>
+<li>Mengapa menyebut Baitul Hikmah sebagai "akademi besar tempat terjemahan Yunani" perlu hati-hati?</li>
+<li>Apa keistimewaan pasangan Tusi, dan mengapa model itu menarik bagi astronom?</li>
+</ol>
+<p><strong>Kunci jawaban</strong></p>
+<ol>
+<li>360° ÷ 7,2° = 50. Keliling = 50 × 5.000 = <strong>250.000 stadia</strong>, setara ≈ 45.000 km menurut Britannica <a class="cite" href="#b2-ref-1">[1]</a>. Panjang stadion tidak pasti, sehingga ketepatan hasil ini tidak dapat dinilai hanya dari angka stadia.</li>
+<li>(5 × 354) + (3 × 355) = 1.770 + 1.065 = <strong>2.835 hari</strong>; rata-rata 2.835 ÷ 8 = <strong>354,375</strong> (354 3/8) hari <a class="cite" href="#b2-ref-17">[17]</a>.</li>
+<li>360 × 66 = <strong>23.760 tahun</strong>. Nilai modern sekitar 25.800 tahun (hitungan saya dari kira-kira 50,3 detik busur per tahun), jadi angka al-Battani mendekati tetapi sedikit terlalu cepat <a class="cite" href="#b2-ref-11">[11]</a>.</li>
+<li>Britannica menyebut belum jelas berapa banyak kegiatan keilmuan yang benar-benar terjadi di perpustakaan itu, bahwa terjemahan Yunani utama berlangsung di tempat lain, dan bahwa penggambarannya sebagai akademi atau pusat terjemahan melampaui bukti yang ada <a class="cite" href="#b2-ref-10">[10]</a>.</li>
+<li>Pasangan Tusi mengubah dua gerak melingkar seragam menjadi gerak bolak-balik pada garis lurus. Dengan itu al-Tusi dapat mencapai ketelitian model Ptolemeus sambil tetap memakai gerak melingkar seragam <a class="cite" href="#b2-ref-13">[13]</a>.</li>
+</ol>
+<p><strong>Topik berikutnya:</strong> Bab <a href="#bab-3">3</a>, <em>Dasar Syariat dan Astronomi</em>.</p></section>
+<section id="b2-konsep"><h3>Konsep</h3><h4>Babilonia</h4>
+<p>Astronomi Babilonia adalah tradisi pencatatan dan perhitungan langit di Mesopotamia selama ribuan tahun, berbasis tulisan paku pada lempeng tanah liat. Hermann Hunger menyebut korpus utamanya: <em>MUL.APIN</em>, <em>Enuma Anu Enlil</em> (sekitar 70 lempeng pertanda), dan <em>Astronomical Diaries</em> sejak abad ke-7 SM <a class="cite" href="#b2-ref-2">[2]</a>. Astronomi matematis dimulai sekitar 500 SM, zodiak dirumuskan pada abad ke-5 SM, dan horoskop tertua bertanggal 410 SM <a class="cite" href="#b2-ref-2">[2]</a>.</p>
+<figure><img loading="lazy" alt="Ziggurat, bulan sabit, dan lempeng tanah liat bertulisan paku, dengan garis waktu korpus astronomi Babilonia." src="../assets/img/bab02/07-babilonia.svg" /><figcaption>Gambar 2.5. Astronomi Babilonia: ziggurat, lempeng paku, dan garis waktu korpus <a class="cite" href="#b2-ref-2">[2]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Mengapa ini ada di Bab 2? Karena sejarah astronomi bermula dari catatan yang sistematis, dan karena Hipparchus kemudian memasukkan parameter Babilonia ke dalam astronomi Yunani <a class="cite" href="#b2-ref-1">[1]</a>. Perhatikan bahwa horoskop dan pertanda termasuk astrologi (Bab <a href="#bab-1">1</a>), sedangkan pencatatan dan perhitungan posisi termasuk astronomi.</p>
+<h4>Mesir kuno</h4>
+<p>Mesir kuno memiliki kalender sipil 365 hari: 12 bulan × 30 hari ditambah 5 hari tambahan, tanpa hari kabisat, sehingga bergeser sekitar satu hari setiap empat tahun dan sejajar kembali dengan musim setelah 1.460 tahun <a class="cite" href="#b2-ref-20">[20]</a>. Hari dibagi menjadi 12 jam siang dan 12 jam malam; jam malam tampaknya dilacak lewat dekan, kelompok bintang yang melintas pada malam hari <a class="cite" href="#b2-ref-21">[21]</a>. Sopdet (Sirius) yang terbit dekat tahun baru, yaitu sekitar awal banjir Sungai Nil, kemungkinan memengaruhi kalender awal <a class="cite" href="#b2-ref-21">[21]</a>.</p>
+<figure><img loading="lazy" alt="Dua belas bulan tiga puluh hari ditambah lima hari, dua belas jam siang dan malam, serta bintang Sopdet dan Sungai Nil." src="../assets/img/bab02/08-mesir-kalender.svg" /><figcaption>Gambar 2.6. Kalender sipil Mesir kuno dan pembagian hari <a class="cite" href="#b2-ref-20">[20]</a><a class="cite" href="#b2-ref-21">[21]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Warisannya terasa sampai kini: pembagian hari menjadi jam dan ide tahun tetap. Sumber yang saya buka tidak memuat angka-angka matematis astronomi Mesir yang rinci, jadi bagian ini sengaja dibatasi pada kalender dan pembagian waktu.</p>
+<h4>Yunani</h4>
+<p>Yunani kuno mengubah pengamatan menjadi model geometris dan mengukur dunia. Aristoteles memberi argumen tertulis tertua yang masih ada bahwa Bumi bulat; Eratosthenes mengukur ukuran Bumi; Aristarchus memakai geometri untuk memperkirakan ukuran dan jarak Matahari dan Bulan (metodenya benar tetapi data masukan keliru: rasio jarak Matahari terhadap Bulan diperkirakan sekitar 19, padahal sekitar 389); Hipparchus menemukan presesi dan menyempurnakan model Matahari serta Bulan <a class="cite" href="#b2-ref-1">[1]</a>.</p>
+<figure><img loading="lazy" alt="Kartu lambang lima tokoh Yunani: Aristoteles, Aristarchus, Eratosthenes, Hipparchus, dan Ptolemeus." src="../assets/img/bab02/09-yunani-tokoh.svg" /><figcaption>Gambar 2.7. Lima tokoh astronomi Yunani dan sumbangannya <a class="cite" href="#b2-ref-1">[1]</a><a class="cite" href="#b2-ref-3">[3]</a>. Lambang karya, bukan potret. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<figure><img loading="lazy" alt="Sinar Matahari sejajar jatuh di Syene dan Iskandariah dengan sudut berbeda 7,2 derajat, sehingga keliling Bumi sekitar 50 kali jarak kedua kota, yaitu sekitar 250.000 stadia." src="../assets/img/bab02/03-eratosthenes.svg" /><figcaption>Gambar 2.8. Logika pengukuran Eratosthenes: selisih sudut 7,2° adalah 1/50 lingkaran, sehingga keliling = 50 × jarak kedua kota <a class="cite" href="#b2-ref-1">[1]</a>.</figcaption></figure>
+<p>Mengapa penting? Karena inilah cara berpikir yang diwarisi dunia Islam: pengamatan dipadukan dengan geometri dan angka. Ptolemeus menyatukannya dalam <em>Almagest</em> <a class="cite" href="#b2-ref-1">[1]</a>.</p>
+<h4>Geosentrisme</h4>
+<p>Geosentrisme adalah pandangan bahwa Bumi berada di pusat alam semesta dan benda langit mengitarinya. Model Ptolemeus menjelaskan gerak planet dengan <strong>episiklus</strong> (lingkaran kecil yang pusatnya bergerak pada lingkaran besar) dan <strong>equant</strong> (titik yang membuat ramalan planet lebih akurat) <a class="cite" href="#b2-ref-1">[1]</a>. Model ini bertahan sekitar 1.400 tahun <a class="cite" href="#b2-ref-1">[1]</a><a class="cite" href="#b2-ref-3">[3]</a>.</p>
+<p>Mengapa bertahan lama? Wilson menunjuk antara lain bahwa gravitasi belum dikenal (Newton menjelaskannya pada 1687) dan bahwa model Aristarchus memiliki celah: musim yang tidak sama panjang tidak dijelaskan dan tabel ramalannya tidak ada <a class="cite" href="#b2-ref-3">[3]</a>. Model geosentris bukan "bodoh": ia berhasil meramal posisi planet dengan baik pada zamannya.</p>
+<h4>Heliocentrisme</h4>
+<p>Heliosentrisme adalah pandangan bahwa Matahari berada di pusat dan planet, termasuk Bumi, mengitarinya. Aristarchus dari Samos (sekitar 310–sekitar 230 SM) mengusulkannya; sumber utamanya adalah laporan Archimedes, dan hanya satu karya tulis Aristarchus yang masih ada <a class="cite" href="#b2-ref-3">[3]</a>. Model itu menjelaskan gerak mundur planet (retrograde) sebagai akibat Bumi yang menyalip planet luar <a class="cite" href="#b2-ref-3">[3]</a>. Copernicus menerbitkan model Matahari-sentris pada 1543, tetapi penerimaannya lambat; fase Venus dan empat bulan Jupiter yang diamati Galileo pada 1609–1610 menjadi bukti yang sulit dijelaskan model Ptolemeus <a class="cite" href="#b2-ref-16">[16]</a>.</p>
+<p>Catatan: sejarah ini bukan garis lurus. Tusi tetap geosentris tetapi menunjukkan bahwa dalil Ptolemeus tentang Bumi yang diam tidak mutlak <a class="cite" href="#b2-ref-13">[13]</a>. Model Ibn al-Shatir untuk Merkurius muncul kembali dalam karya Copernicus, dan rantai transmisinya masih diteliti <a class="cite" href="#b2-ref-8">[8]</a><a class="cite" href="#b2-ref-14">[14]</a>.</p>
+<h4>Astronomi India</h4>
+<p>Astronomi India, di antaranya melalui Aryabhata (lahir 476; <em>Aryabhatiya</em> sekitar 499), memuat matematika dan astronomi dalam bentuk bait dan tiga bagian (Ganita, Kala-kriya, Gola). Aryabhata menjelaskan gerak barat tampak bintang sebagai akibat rotasi Bumi, menyebut cahaya Bulan dan planet berasal dari pantulan Matahari, dan memakai π = 3,1416 <a class="cite" href="#b2-ref-4">[4]</a>. Karya Aryabhata lainnya (<em>Aryabhatasiddhanta</em>) hilang dan hanya diketahui lewat kutipan penulis lain; tanggal-tanggalnya perkiraan <a class="cite" href="#b2-ref-4">[4]</a>.</p>
+<figure><img loading="lazy" alt="Rotasi Bumi menurut Aryabhata, tiga bagian Aryabhatiya, dan jalur teks Sanskerta ke Baghdad." src="../assets/img/bab02/10-india-aryabhata.svg" /><figcaption>Gambar 2.9. Aryabhata dan jalur astronomi India ke dunia Islam <a class="cite" href="#b2-ref-4">[4]</a><a class="cite" href="#b2-ref-5">[5]</a><a class="cite" href="#b2-ref-6">[6]</a><a class="cite" href="#b2-ref-7">[7]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Mengapa ada di Bab 2? Karena teks astronomi Sanskerta yang dibawa ke Baghdad pada awal 770-an diterjemahkan menjadi dasar <em>Zij al-Sindhind</em> <a class="cite" href="#b2-ref-5">[5]</a>, yang kemudian diringkas al-Khwarizmi <a class="cite" href="#b2-ref-6">[6]</a>. Angka Hindu-Arab dan fungsi sinus juga masuk melalui jalur ini; dalam karya al-Khwarizmi tabel sinus disusun untuk lingkaran berjari-jari 150 satuan <a class="cite" href="#b2-ref-7">[7]</a>.</p>
+<h4>Astronomi Persia</h4>
+<p>Astronomi Persia di sini mencakup tradisi masa Sasanian dan karya astronom berbahasa Persia di masa Islam. Menurut ringkasan Heydari-Malayeri, <em>Zij-i Shahriyar</em> disusun sekitar tahun 550 untuk Khosrow I, kemudian diterjemahkan ke bahasa Arab dan menjadi dasar karya Naubakht dan Masha'allah; ciri khasnya antara lain tahun dasar yang dikaitkan dengan penobatan Yazdegerd III (632) dan hari yang dimulai tengah malam <a class="cite" href="#b2-ref-8">[8]</a>. Pada masa Islam, al-Tusi menulis <em>Zij-i Ilkhani</em> dalam bahasa Persia di Maragha <a class="cite" href="#b2-ref-13">[13]</a>, dan Ulugh Beg menerbitkan <em>Zij-i Sultani</em> di Samarkand <a class="cite" href="#b2-ref-15">[15]</a>.</p>
+<figure><img loading="lazy" alt="Garis waktu empat zij Persia dan ciri Zij-i Shahriyar." src="../assets/img/bab02/11-persia-zij.svg" /><figcaption>Gambar 2.10. Rantai tradisi zij Persia <a class="cite" href="#b2-ref-8">[8]</a><a class="cite" href="#b2-ref-13">[13]</a><a class="cite" href="#b2-ref-15">[15]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Karena sumber utama untuk Sasanian di bab ini adalah satu makalah konferensi, rincian tahun dan nama tokohnya sebaiknya dicek lagi pada karya sejarawan khusus (misalnya Kennedy dan King; lihat Bacaan lanjut).</p>
+<h4>Astronomi pada peradaban Islam</h4>
+<p>Astronomi dalam peradaban Islam adalah rangkaian kegiatan menerjemahkan, memeriksa, menghitung, mengamati, dan menyusun model dari sekitar abad ke-8 hingga ke-15. Kegiatan itu dipicu dan didukung kebutuhan ibadah (waktu, arah, kalender) serta dukungan penguasa <a class="cite" href="#b2-ref-9">[9]</a><a class="cite" href="#b2-ref-14">[14]</a>. Ciri utamanya: tabel (<em>zij</em>) yang terus diperbarui, observatorium yang dibiayai negara, serta kritik terhadap model Ptolemeus <a class="cite" href="#b2-ref-9">[9]</a><a class="cite" href="#b2-ref-13">[13]</a><a class="cite" href="#b2-ref-14">[14]</a>.</p>
+<figure><img loading="lazy" alt="Skema umum astrolab dengan cincin gantung, tepi berskala, rete, mater, dan alidade." src="../assets/img/bab02/12-astrolab.svg" /><figcaption>Gambar 2.11. Skema astrolab, instrumen khas astronomi Islam <a class="cite" href="#b2-ref-5">[5]</a>. Gambaran umum, bukan satu instrumen tertentu. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Contoh konkret: al-Battani mengukur kemiringan ekliptika 23°35′, memperoleh eksentrisitas Matahari 2;4,45 (notasi seksagesimal) yang hampir tepat dan lebih baik dari nilai Copernicus dan Brahe, dan menyimpulkan bahwa gerhana matahari cincin mungkin terjadi <a class="cite" href="#b2-ref-11">[11]</a>. Teliti, kritis, dan terbuka terhadap koreksi: itulah wajah astronomi Islam yang dibahas bab ini.</p>
+<h4>Baitul Hikmah</h4>
+<p>Baitul Hikmah (Rumah Kebijaksanaan) adalah perpustakaan kerajaan yang dipelihara khalifah Abbasiyah di Baghdad <a class="cite" href="#b2-ref-10">[10]</a>. Britannica menggambarkannya sebagai perpustakaan yang tampaknya meniru perpustakaan Sasanian, diperkaya masa Harun al-Rasyid (786–809), dan mencapai puncaknya pada masa al-Ma'mun (813–833), dengan ilmuwan seperti al-Khwarizmi dan Yahya ibn Abi Mansur serta Banu Musa <a class="cite" href="#b2-ref-10">[10]</a>.</p>
+<figure><img loading="lazy" alt="Skema bangunan perpustakaan dan tiga catatan sejarah tentang Baitul Hikmah." src="../assets/img/bab02/13-baitul-hikmah.svg" /><figcaption>Gambar 2.12. Baitul Hikmah menurut Britannica dan BEA <a class="cite" href="#b2-ref-9">[9]</a><a class="cite" href="#b2-ref-10">[10]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p><strong>Jangan melebih-lebihkan.</strong> Britannica menegaskan bahwa belum jelas berapa banyak produksi pengetahuan yang terjadi di perpustakaan itu sendiri; penerjemahan dari Persia ke Arab memang terjadi tetapi bukan fungsi utama; terjemahan Yunani yang besar berlangsung di tempat lain; dan penggambaran modern sebagai akademi atau pusat terjemahan melampaui bukti <a class="cite" href="#b2-ref-10">[10]</a>. McGill/BEA menambahkan bahwa sebagian sejarawan menilainya perluasan dari perbendaharaan yang sudah ada pada masa Harun <a class="cite" href="#b2-ref-9">[9]</a>. Gunakan istilah ini dengan hati-hati.</p>
+<h4>Observatorium Islam</h4>
+<p>Observatorium Islam adalah fasilitas pengamatan yang sering dibiayai penguasa. Daftar di bawah memuat yang datanya terkonfirmasi dalam sumber yang saya buka.</p>
+<figure><img loading="lazy" alt="Garis waktu lima observatorium Islam: Baghdad, Dayr Murran, Raqqa, Maragha, Samarkand." src="../assets/img/bab02/14-observatorium.svg" /><figcaption>Gambar 2.13. Lima observatorium Islam dengan data terkonfirmasi <a class="cite" href="#b2-ref-9">[9]</a><a class="cite" href="#b2-ref-11">[11]</a><a class="cite" href="#b2-ref-13">[13]</a><a class="cite" href="#b2-ref-15">[15]</a>. Urutan waktu, jarak tidak berskala. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Tempat</th>
+<th>Waktu</th>
+<th>Catatan</th>
+<th>Sumber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baghdad (Shammasiyya)</td>
+<td>828</td>
+<td>Pengamatan titik balik dan ekuinoks; hasil ditolak al-Ma'mun</td>
+<td><a class="cite" href="#b2-ref-9">[9]</a></td>
+</tr>
+<tr>
+<td>Dekat Damaskus (Dayr Murran)</td>
+<td>831–833</td>
+<td>Diulang selama lebih dari setahun dengan instrumen baru; dasar tabel</td>
+<td><a class="cite" href="#b2-ref-9">[9]</a></td>
+</tr>
+<tr>
+<td>Raqqa (observatorium pribadi)</td>
+<td>877–918</td>
+<td>Pengamatan al-Battani sekitar 40 tahun</td>
+<td><a class="cite" href="#b2-ref-11">[11]</a></td>
+</tr>
+<tr>
+<td>Maragha</td>
+<td>di bawah Hulagu Khan</td>
+<td>Al-Tusi sebagai direktur pertama; ada perpustakaan dan sekolah; berfungsi sekitar 50 tahun</td>
+<td><a class="cite" href="#b2-ref-13">[13]</a></td>
+</tr>
+<tr>
+<td>Samarkand</td>
+<td>1420</td>
+<td>Bangunan utama garis tengah ± 46 m; sekstan jari-jari 40 m; beroperasi ± 30 tahun</td>
+<td><a class="cite" href="#b2-ref-15">[15]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Observatorium Maragha menjadi rujukan observatorium berikutnya, termasuk Samarkand dan Jai Singh di India <a class="cite" href="#b2-ref-13">[13]</a>.</p>
+<h4>Al-Battani</h4>
+<p>Al-Battani (lahir di Harran sebelum 858; wafat dekat Samarra, 929) mengamati di Raqqa pada 877–918 <a class="cite" href="#b2-ref-11">[11]</a>. Pengamatan ekuinoks dan titik baliknya hampir seteliti pengamatan Tycho Brahe sekitar 700 tahun kemudian; ia mengukur kemiringan ekliptika 23°35′ dan lintang Raqqa 36°1′ <a class="cite" href="#b2-ref-11">[11]</a>. Karya utamanya <em>Zij al-Sabi'</em> adalah <em>zij</em> tertua yang masih ada dan ditulis sepenuhnya dalam tradisi Ptolemeus <a class="cite" href="#b2-ref-11">[11]</a>.</p>
+<figure><img loading="lazy" alt="Diagram ekuator langit, ekliptika, dan sudut kemiringan 23 derajat 35 menit." src="../assets/img/bab02/16-al-battani.svg" /><figcaption>Gambar 2.14. Pengukuran kemiringan ekliptika oleh al-Battani <a class="cite" href="#b2-ref-11">[11]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Karyanya diterjemahkan ke Latin pada abad ke-12 (versi Plato dari Tivoli dicetak di Nuremberg pada 1537) dan ke bahasa Kastilia sekitar 1260 pada masa Alfonso X; BEA menyebut Regiomontanus, Copernicus, Brahe, Kepler, dan Galileo memakai karyanya <a class="cite" href="#b2-ref-11">[11]</a>. Lihat Latihan 3 untuk nilai presesinya.</p>
+<h4>Al-Biruni</h4>
+<p>Al-Biruni (lahir 4 September 973 di Khwarizm; wafat sekitar 1050, mungkin di Ghazna) menulis 146 karya, 22 di antaranya masih ada, dan sekitar separuhnya tentang ilmu pasti <a class="cite" href="#b2-ref-12">[12]</a>. Karya penting: <em>Al-Athar al-Baqiya / The Chronology of the Ancient Nations</em> (± 1000, tentang kalender kuno dan abad pertengahan), <em>Tahdid al-Amakin</em> (1018, penentuan koordinat kota), <em>India</em> (selesai 1030), dan <em>al-Qanun al-Mas'udi</em>, magnum opus astronominya dalam 11 risalah, dengan risalah ke-5 tentang geodesi dan geografi matematis <a class="cite" href="#b2-ref-12">[12]</a>.</p>
+<figure><img loading="lazy" alt="Gerhana bulan yang sama dicatat di Baghdad dan Khwarizm untuk memperoleh selisih bujur." src="../assets/img/bab02/17-al-biruni.svg" /><figcaption>Gambar 2.15. Prinsip penentuan selisih bujur dari gerhana bulan serentak <a class="cite" href="#b2-ref-12">[12]</a>. Skema; rumus 15° per jam adalah rumus umum. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Hubungannya dengan falak praktis jelas: untuk selisih bujur antara Khwarizm dan Baghdad ia mengatur pengamatan serentak gerhana bulan 997 bersama Abu al-Wafa' al-Buzjani <a class="cite" href="#b2-ref-12">[12]</a>. Sumber BEA yang saya buka tidak membahas pengukuran jari-jari Bumi atau heliosentrisme, jadi klaim populer semacam itu tidak dimasukkan di sini.</p>
+<h4>Al-Khawarizmi</h4>
+<p>Al-Khwarizmi (sekitar 780–sekitar 850) berkarya di Baghdad dengan dukungan istana, terutama masa al-Ma'mun <a class="cite" href="#b2-ref-6">[6]</a>. Ia menulis <em>Zij al-Sindhind</em>, ringkasan karya al-Fazari berbasis model India yang memadukan unsur India, Sasanian, dan Yunani serta nilai pengamatan masa al-Ma'mun; teks Arabnya hilang tetapi terjemahan Latin tersisa <a class="cite" href="#b2-ref-6">[6]</a><a class="cite" href="#b2-ref-7">[7]</a>. Tabelnya dipakai di Baghdad, Asia Tengah, dan Andalusia <a class="cite" href="#b2-ref-6">[6]</a>.</p>
+<figure><img loading="lazy" alt="Tiga kolom karya al-Khwarizmi: zij, aljabar dan bilangan, serta geografi." src="../assets/img/bab02/18-al-khwarizmi.svg" /><figcaption>Gambar 2.16. Karya al-Khwarizmi <a class="cite" href="#b2-ref-6">[6]</a><a class="cite" href="#b2-ref-7">[7]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Selain astronomi, ia menulis aljabar yang disebut sebagai yang pertama dalam bahasa Arab dan karya tentang bilangan posisi desimal gaya India (hanya versi Latin yang tersisa) serta <em>Kitab Surat al-Ard</em> tentang geografi <a class="cite" href="#b2-ref-6">[6]</a>. Klaim bahwa ia ikut ekspedisi pengukuran Bumi dipertanyakan <a class="cite" href="#b2-ref-6">[6]</a>. Kata <em>algoritma</em> dan <em>aljabar</em> masih membawa jejak karyanya (catatan umum; bukan dari sumber yang dikutip).</p>
+<h4>Nasiruddin al-Tusi</h4>
+<p>Nasiruddin al-Tusi (lahir 17 Februari 1201 di Tus; wafat 25 Juni 1274 di Baghdad) adalah penasihat penguasa Ilkhan Hulagu Khan dan direktur pertama Observatorium Maragha <a class="cite" href="#b2-ref-13">[13]</a>. Ia menyusun <em>Zij-i Ilkhani</em> dalam bahasa Persia dan <em>al-Tadhkira fi 'ilm al-hay'a</em> dalam bahasa Arab <a class="cite" href="#b2-ref-13">[13]</a>.</p>
+<p>Sumbangan terkenalnya adalah <strong>pasangan Tusi</strong>: lingkaran kecil bergulir di dalam lingkaran besar yang garis tengahnya dua kali lebih besar, berputar dua kali lebih cepat ke arah berlawanan, sehingga satu titik pada lingkaran kecil bergerak bolak-balik pada garis lurus <a class="cite" href="#b2-ref-13">[13]</a>. Dengan itu ia mencapai ketelitian model Ptolemeus sambil menjaga gerak melingkar seragam <a class="cite" href="#b2-ref-13">[13]</a>.</p>
+<figure><img loading="lazy" alt="Lingkaran kecil berjari-jari setengah lingkaran besar bergulir di dalamnya; titik pada lingkaran kecil bergerak bolak-balik pada garis lurus." src="../assets/img/bab02/04-pasangan-tusi.svg" /><figcaption>Gambar 2.17. Pasangan Tusi. Jika lingkaran besar berjari-jari R, dan lingkaran kecil berjari-jari R/2 bergulir di dalamnya, titik P selalu berada pada garis tengah: x = R cos θ, y = 0 (turunan saya dari deskripsi di <a class="cite" href="#b2-ref-13">[13]</a>).</figcaption></figure>
+<p>Model al-Tusi sangat memengaruhi astronom Eropa awal modern, termasuk Copernicus; ia tetap memegang geosentrisme tetapi menyatakan bahwa dalil Ptolemeus tentang Bumi yang diam tidak meyakinkan <a class="cite" href="#b2-ref-13">[13]</a>. Hubungan persisnya masih diteliti <a class="cite" href="#b2-ref-8">[8]</a><a class="cite" href="#b2-ref-13">[13]</a>.</p>
+<h4>Ibn al-Shatir</h4>
+<p>Ibn al-Shatir (lahir sekitar 1305, wafat sekitar 1375, keduanya di Damaskus) menjabat <em>muwaqqit</em> kepala di Masjid Umayyah, bertugas mengatur waktu salat berdasarkan astronomi <a class="cite" href="#b2-ref-14">[14]</a>. Ia mengubah model Ptolemeus dengan membuang deferen eksentrik dan equant serta memakai episiklus sekunder; untuk Bulan, modelnya mengurangi variasi jarak Bulan yang janggal pada model Ptolemeus <a class="cite" href="#b2-ref-14">[14]</a>. Menurut BEA, motivasinya tampak estetis (dan karya pengamatan utamanya hilang) <a class="cite" href="#b2-ref-14">[14]</a>.</p>
+<figure><img loading="lazy" alt="Perbandingan skema model planet Ptolemeus dan model Ibn al-Shatir." src="../assets/img/bab02/19-ibn-shatir.svg" /><figcaption>Gambar 2.18. Model Ptolemeus dibanding model Ibn al-Shatir dan benda peninggalannya <a class="cite" href="#b2-ref-14">[14]</a>. Skema tidak berskala. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Instrumennya mencakup jam matahari marmer berukuran sekitar 2 m × 1 m di menara utara Masjid Umayyah (yang sekarang ada adalah salinan akhir abad ke-19; pecahan aslinya tersimpan), <em>sandūq al-yawāqīt</em> (kotak 12 × 12 × 3 cm, kini di Aleppo), dan instrumen universal <a class="cite" href="#b2-ref-14">[14]</a>. Model Merkurius dalam karya Copernicus identik dengan model Ibn al-Shatir, dan Copernicus tampaknya belum memahaminya dengan baik; ini menunjukkan adanya transmisi yang rinciannya masih diteliti <a class="cite" href="#b2-ref-14">[14]</a>.</p>
+<h4>Ulugh Beg</h4>
+<p>Ulugh Beg (lahir 22 Maret 1394 di Sultaniyya, Iran; wafat 27 Oktober 1449 dekat Samarkand) adalah penguasa sekaligus astronom <a class="cite" href="#b2-ref-15">[15]</a>. Ia mendirikan observatorium di Samarkand pada 1420: bangunan utama bergaris tengah sekitar 46 m dan tiga lantai, dengan sekstan berjari-jari 40 m (<em>Fakhri</em>), dan beroperasi sedikit lebih dari 30 tahun <a class="cite" href="#b2-ref-15">[15]</a>. <em>Zij-i Sultani</em> (juga disebut <em>Zij-i Ulugh Beg</em>) pada dasarnya karya berpola Ptolemeus dengan tabel yang sangat akurat; katalog bintangnya bertanggal 1437, dan lebih dari 1.000 bintang dalam katalog Ptolemeus diperiksa dan dikoreksi <a class="cite" href="#b2-ref-15">[15]</a>.</p>
+<figure><img loading="lazy" alt="Penampang skematis observatorium Samarkand dan garis waktu hidup Ulugh Beg." src="../assets/img/bab02/15-samarkand.svg" /><figcaption>Gambar 2.19. Observatorium Samarkand dan perjalanan hidup Ulugh Beg <a class="cite" href="#b2-ref-15">[15]</a>. Skema tidak berskala. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Ia dibunuh atas perintah putranya, Abd al-Latif, setelah menggantikan ayahnya sebagai sultan pada 1447 <a class="cite" href="#b2-ref-15">[15]</a>. Kisah ini kerap dipakai untuk menunjukkan rapuhnya dukungan politik bagi sains.</p>
+<h4>Astronomi Nusantara</h4>
+<p>Astronomi Nusantara adalah pengetahuan langit dan kalender masyarakat Nusantara, termasuk sistem penanggalan Jawa. Telaah Nisa' menyebut bahwa tahun Saka berbasis Matahari digunakan di Jawa sampai abad ke-17; <em>pranatamangsa</em> dan <em>candrasengkala</em> juga berkembang sebelum Islam; dan Sultan Agung pada 1633 menggabungkan hitungan Saka dengan bulan Hijriah <a class="cite" href="#b2-ref-17">[17]</a>. Sumber yang saya buka tidak memberi detail astronomis rinci untuk tradisi pra-Islam, jadi uraian ini sengaja dibatasi.</p>
+<figure><img loading="lazy" alt="Tahun Saka dan bulan Hijriah digabung menjadi kalender Jawa-Islam pada 1633." src="../assets/img/bab02/06-kalender-jawa-islam.svg" /><figcaption>Gambar 2.20. Kalender Jawa-Islam (diulang dari Gambar 2.4 untuk konteks konsep ini) <a class="cite" href="#b2-ref-17">[17]</a>.</figcaption></figure>
+<p>Perhitungan windunya konsisten secara aritmetika: 8 tahun dengan tahun panjang pada tahun ke-2, ke-5, dan ke-8 berjumlah 2.835 hari, rata-rata 354 3/8 hari; selisihnya dari tahun Hijriah sebenarnya (rata-rata sekitar 354,367 hari) sangat kecil, tetapi koreksi per 120 tahun disebut perlu <a class="cite" href="#b2-ref-17">[17]</a>. (Angka 354,367 adalah hitungan saya dari bulan sinodis 29,5306 hari × 12.)</p>
+<h4>Falak Indonesia</h4>
+<p>Falak Indonesia adalah tradisi ilmu falak di Indonesia, yang dibangun ulama pembelajar dan kemudian dilembagakan negara. Telaah Fitra menyebut tokoh dan karya: Ahmad Khatib al-Minangkabawi (<em>Raudhat al-Hussab fi 'Ilm al-Hisab</em>), Muhammad Mansur al-Batawi (<em>Sullam al-Nayyirain fi Ma'rifat Ijtima' wa al-Kusufain</em>), Muhammad Tahir Jalaluddin al-Falaki (1869–1957, <em>Natijat al-'Ulum</em>), Muhammad Arsyad al-Banjari (1710–1812), dan Sa'adoeddin Djambek (1911–1977) yang disebut banyak orang sebagai pembaru falak <a class="cite" href="#b2-ref-18">[18]</a>.</p>
+<figure><img loading="lazy" alt="Kartu lima tokoh falak Indonesia beserta karyanya." src="../assets/img/bab02/20-falak-indonesia.svg" /><figcaption>Gambar 2.21. Tokoh dan karya falak Indonesia <a class="cite" href="#b2-ref-18">[18]</a><a class="cite" href="#b2-ref-19">[19]</a>. Lambang karya, bukan potret. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Di tingkat lembaga, dibentuk Badan Hisab Rukyah di bawah Departemen Agama (kini Kementerian Agama) dan kerja sama MABIMS; sumber yang saya buka tidak menyebut tahunnya <a class="cite" href="#b2-ref-18">[18]</a>. Hosen mencatat banyak karya ulama Nusantara telah hilang, dan mengklasifikasikan yang tersisa menjadi metode <em>taqribi</em> (pendekatan) dan <em>tahqiqi</em> (lebih teliti) <a class="cite" href="#b2-ref-19">[19]</a>. Ini mengingatkan bahwa pelestarian naskah adalah bagian dari sejarah.</p>
+<h4>Astronomi klasik dan modern</h4>
+<p>Astronomi klasik adalah astronomi dengan mata telanjang dan alat sederhana seperti astrolab, kuadran, dan observatorium besar; astronomi modern dimulai dengan teleskop, model Matahari-sentris, dan hukum gravitasi. Peralihan terjadi pada 1543 (Copernicus), 1609–1610 (Galileo dengan teleskop), dan 1687 (gravitasi Newton) <a class="cite" href="#b2-ref-16">[16]</a><a class="cite" href="#b2-ref-3">[3]</a>. Pada 1616 Gereja Katolik mengeluarkan dekret yang melarang ajaran Copernicus; buku Galileo dikeluarkan dari daftar terlarang pada 1836 dan Gereja mengakui kekeliruannya pada 1992 <a class="cite" href="#b2-ref-16">[16]</a>.</p>
+<figure><img loading="lazy" alt="Enam tonggak peralihan dari Copernicus 1543 hingga pengakuan Gereja 1992." src="../assets/img/bab02/21-klasik-ke-modern.svg" /><figcaption>Gambar 2.22. Peralihan ke astronomi modern <a class="cite" href="#b2-ref-3">[3]</a><a class="cite" href="#b2-ref-16">[16]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Apa artinya bagi falak? Hasil hitung falak kini bertumpu pada hukum modern, tetapi hanya sebagian ukurannya: efemeris presisi tinggi (misalnya NASA JPL Horizons) dipakai sebagai acuan angka, sedangkan keputusan ibadah tetap mengikuti kerangka hukum (Bab <a href="#bab-1">1</a> dan Bab <a href="#bab-3">3</a>).</p></section>
+<section id="b2-topik-terkait"><h3>Topik terkait</h3><p>Bab dan topik yang paling dekat dengan pembahasan ini. Yang bertaut dapat dibuka langsung; yang tanpa tautan belum ditulis atau belum punya bab tersendiri.</p>
+<ul>
+<li><strong>Sebaiknya dibaca lebih dulu:</strong> <a href="#bab-1">Bab 1: Pengantar Astronomi Islam</a></li>
+<li><strong>Latar sejarah:</strong> Zij</li>
+<li><strong>Metode yang dipakai:</strong> Hisab</li>
+<li><strong>Topik yang berkaitan:</strong> <a href="#bab-3">Bab 3: Dasar Syariat dan Astronomi</a>; Peradaban Astronomi Islam (Bab 77, belum ditulis); Tokoh (Bab 78, belum ditulis); Observatorium (Bab 80, belum ditulis); Literatur (Bab 79, belum ditulis)</li>
+<li><strong>Dipakai untuk:</strong> <a href="vol-6.html#bab-47">Bab 47: Kalender Hijriah</a></li>
+<li><strong>Untuk pendalaman:</strong> Hukum Kepler</li>
+</ul></section>
+<section id="b2-referensi"><h3>Referensi</h3><ol class="pustaka"><li id="b2-ref-1"><span class="no">[1]</span> Encyclopaedia Britannica. <em>Astronomy: Ancient Greece</em>. <a href="https://www.britannica.com/science/astronomy/Ancient-Greece" rel="noopener">https://www.britannica.com/science/astronomy/Ancient-Greece</a></li><li id="b2-ref-2"><span class="no">[2]</span> Hunger, H. (2011). The relation of Babylonian astronomy to its culture and society. <em>Proceedings of the IAU Symposium No. 260</em>. NASA ADS: <a href="https://adsabs.harvard.edu/pdf/2011IAUS..260...62H" rel="noopener">https://adsabs.harvard.edu/pdf/2011IAUS..260...62H</a></li><li id="b2-ref-3"><span class="no">[3]</span> Wilson, S. M. (2022, November). How the Sun was Misplaced for 1,700 Years. <em>Natural History</em>. <a href="https://sites.utexas.edu/swilson/files/2022/11/Wilson_Aristarchus_Nov2022.pdf" rel="noopener">https://sites.utexas.edu/swilson/files/2022/11/Wilson_Aristarchus_Nov2022.pdf</a></li><li id="b2-ref-4"><span class="no">[4]</span> Encyclopaedia Britannica. <em>Aryabhata I</em>. <a href="https://www.britannica.com/EBchecked/topic/37461/Aryabhata-I" rel="noopener">https://www.britannica.com/EBchecked/topic/37461/Aryabhata-I</a></li><li id="b2-ref-5"><span class="no">[5]</span> Hockey, T. dkk. (ed.). <em>The Biographical Encyclopedia of Astronomers</em>: al-Fazari. McGill, Islamic Science site. <a href="https://islamsci.mcgill.ca/RASI/BEA/Fazari_BEA.htm" rel="noopener">https://islamsci.mcgill.ca/RASI/BEA/Fazari_BEA.htm</a></li><li id="b2-ref-6"><span class="no">[6]</span> Hockey, T. dkk. (ed.). <em>The Biographical Encyclopedia of Astronomers</em>: al-Khwarizmi. <a href="https://islamsci.mcgill.ca/RASI/BEA/Khwarizmi_BEA.htm" rel="noopener">https://islamsci.mcgill.ca/RASI/BEA/Khwarizmi_BEA.htm</a></li><li id="b2-ref-7"><span class="no">[7]</span> Encyclopaedia Britannica. <em>Zij (astronomical handbook by al-Khwarizmi)</em>. <a href="https://www.britannica.com/topic/Zij-astronommical-handbook-by-al-Khwarizmi" rel="noopener">https://www.britannica.com/topic/Zij-astronommical-handbook-by-al-Khwarizmi</a></li><li id="b2-ref-8"><span class="no">[8]</span> Heydari-Malayeri, M. (2007). The Persian-Toledan Astronomical Connection and the European Renaissance. Academia Europaea 19th Annual Conference, Toledo. arXiv:0709.1216. <a href="https://arxiv.org/pdf/0709.1216" rel="noopener">https://arxiv.org/pdf/0709.1216</a></li><li id="b2-ref-9"><span class="no">[9]</span> Hockey, T. dkk. (ed.). <em>The Biographical Encyclopedia of Astronomers</em>: al-Ma&#x27;mun. <a href="https://islamsci.mcgill.ca/RASI/BEA/Ma&#x27;mun_BEA.pdf" rel="noopener">https://islamsci.mcgill.ca/RASI/BEA/Ma&#x27;mun_BEA.pdf</a></li><li id="b2-ref-10"><span class="no">[10]</span> Encyclopaedia Britannica. <em>Bayt al-Hikmah</em>. <a href="https://www.britannica.com/place/Bayt-al-Hikmah" rel="noopener">https://www.britannica.com/place/Bayt-al-Hikmah</a></li><li id="b2-ref-11"><span class="no">[11]</span> Hockey, T. dkk. (ed.). <em>The Biographical Encyclopedia of Astronomers</em>: al-Battani. <a href="https://islamsci.mcgill.ca/RASI/BEA/Battani_BEA.htm" rel="noopener">https://islamsci.mcgill.ca/RASI/BEA/Battani_BEA.htm</a></li><li id="b2-ref-12"><span class="no">[12]</span> Hockey, T. dkk. (ed.). <em>The Biographical Encyclopedia of Astronomers</em>: al-Biruni. <a href="https://islamsci.mcgill.ca/RASI/BEA/Biruni_BEA.htm" rel="noopener">https://islamsci.mcgill.ca/RASI/BEA/Biruni_BEA.htm</a></li><li id="b2-ref-13"><span class="no">[13]</span> Hockey, T. dkk. (ed.). <em>The Biographical Encyclopedia of Astronomers</em>: al-Tusi. <a href="https://islamsci.mcgill.ca/RASI/BEA/Tusi_BEA.htm" rel="noopener">https://islamsci.mcgill.ca/RASI/BEA/Tusi_BEA.htm</a></li><li id="b2-ref-14"><span class="no">[14]</span> Hockey, T. dkk. (ed.). <em>The Biographical Encyclopedia of Astronomers</em>: Ibn al-Shatir. <a href="https://islamsci.mcgill.ca/RASI/BEA/Ibn_al-Shatir_BEA.htm" rel="noopener">https://islamsci.mcgill.ca/RASI/BEA/Ibn_al-Shatir_BEA.htm</a></li><li id="b2-ref-15"><span class="no">[15]</span> Hockey, T. dkk. (ed.). <em>The Biographical Encyclopedia of Astronomers</em>: Ulugh Beg. <a href="https://islamsci.mcgill.ca/RASI/BEA/Ulugh_Beg_BEA.htm" rel="noopener">https://islamsci.mcgill.ca/RASI/BEA/Ulugh_Beg_BEA.htm</a></li><li id="b2-ref-16"><span class="no">[16]</span> OpenStax. <em>Astronomy</em> (edisi 1), §2.4 The Birth of Modern Astronomy. <a href="https://openstax.org/books/astronomy/pages/2-4-the-birth-of-modern-astronomy" rel="noopener">https://openstax.org/books/astronomy/pages/2-4-the-birth-of-modern-astronomy</a></li><li id="b2-ref-17"><span class="no">[17]</span> Nisa&#x27;, I. N. F. (2021). Historisitas Penanggalan Jawa Islam. <em>ELFALAKY: Jurnal Ilmu Falak</em>, 5(1). <a href="https://journal.uin-alauddin.ac.id/index.php/elfalaky/article/view/23938/12189" rel="noopener">https://journal.uin-alauddin.ac.id/index.php/elfalaky/article/view/23938/12189</a></li><li id="b2-ref-18"><span class="no">[18]</span> Fitra, T. R. (2022). Historiografi Hisab Rukyah. <em>ISTORIA</em>, 18(2). DOI: 10.21831/istoria.v18i2.52420. <a href="https://journal.uny.ac.id/index.php/istoria/article/download/52420/22018/213961" rel="noopener">https://journal.uny.ac.id/index.php/istoria/article/download/52420/22018/213961</a></li><li id="b2-ref-19"><span class="no">[19]</span> Hosen. (2020). Re-existence of Astronomy by the Archipelago Scholar. <em>Al-Hilal: Journal of Islamic Astronomy</em>, 2(1). <a href="https://journal.walisongo.ac.id/index.php/al-hilal/article/view/5736" rel="noopener">https://journal.walisongo.ac.id/index.php/al-hilal/article/view/5736</a></li><li id="b2-ref-20"><span class="no">[20]</span> Encyclopaedia Britannica. <em>Egyptian calendar</em>. <a href="https://britannica.com/science/Egyptian-calendar" rel="noopener">https://britannica.com/science/Egyptian-calendar</a></li><li id="b2-ref-21"><span class="no">[21]</span> Kamrin, J. (2017, 1 Februari). <em>Telling Time in Ancient Egypt</em>. Heilbrunn Timeline of Art History, The Metropolitan Museum of Art. <a href="https://www.metmuseum.org/ru/essays/telling-time-in-ancient-egypt" rel="noopener">https://www.metmuseum.org/ru/essays/telling-time-in-ancient-egypt</a></li></ol><p><strong>Bacaan lanjut (buku; keberadaan judul dikenal, ketersediaan daring belum saya periksa)</strong>
+- Saliba, G. (1994). <em>A History of Arabic Astronomy: Planetary Theories during the Golden Age of Islam</em>. NYU Press.
+- Saliba, G. (2007). <em>Islamic Science and the Making of the European Renaissance</em>. MIT Press.
+- King, D. A. (1993). <em>Astronomy in the Service of Islam</em>. Variorum.
+- King, D. A. (2004–2005). <em>In Synchrony with the Heavens: Studies in Astronomical Timekeeping and Instrumentation in Medieval Islamic Civilization</em> (2 jilid). Brill.
+- Kennedy, E. S. (1956). A Survey of Islamic Astronomical Tables. <em>Transactions of the American Philosophical Society</em>, 46(2).
+- Khazin, M. <em>Ilmu Falak dalam Teori dan Praktik</em>. Buana Pustaka.</p></section>
+<section id="b2-media-belajar"><h3>Media belajar</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Media</th>
+<th>Jenis</th>
+<th>Untuk memahami</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://sites.hampshire.edu/scienceandislamvideoportal/video/islamic-golden-age/">The Islamic Golden Age</a>, Science &amp; Islam Video Portal, Hampshire College</td>
+<td>Video</td>
+<td>Latar masa keemasan</td>
+</tr>
+<tr>
+<td><a href="https://sites.hampshire.edu/scienceandislamvideoportal/video/islam-and-the-transformation-of-greek-science/">Islam and the Transformation of Greek Science</a>, Hampshire College</td>
+<td>Video</td>
+<td>Peralihan ilmu Yunani ke dunia Islam</td>
+</tr>
+<tr>
+<td><a href="https://sites.hampshire.edu/scienceandislamvideoportal/video/the-story-of-islamic-science/">The Story of Islamic Science</a>, Hampshire College</td>
+<td>Video</td>
+<td>Gambaran umum sejarah sains Islam</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tautan ditemukan lewat pencarian dan judulnya sesuai; isi video belum ditonton penuh.</p></section>
+</section>
+<section class="bab" id="bab-3"><header class="bab-h"><p class="eyebrow">Volume 1 · Bab 3</p><h2>Dasar Syariat dan Astronomi</h2><p class="meta"><span>Status: draft</span><span>Tingkat: pemula</span><span>Diperbarui 2026-11-23</span></p></header>
+<div class="kutipan catatan"><p><strong>Jenis bab:</strong> Dasar syariat · <strong>Volume 1:</strong> Fondasi Ilmu Falak</p><p><strong>Disarankan sudah dibaca:</strong> [Bab 2](#bab-2) (Sejarah Astronomi)</p><p>Angka dalam kurung siku, misalnya <a class="cite" href="#b3-ref-10">[10]</a>, merujuk ke <strong>Daftar Pustaka</strong> di akhir bab.</p><p><strong>Catatan penting:</strong> bab ini adalah <em>peta</em> tentang hubungan dalil dan astronomi, bukan fatwa. Ayat dan hadis di sini diparafrasekan dari halaman yang dirujuk; untuk kutipan lafaz dan terjemahan resmi, rujuk mushaf dan kitab hadis. Hal-hal yang diperselisihkan ulama ditandai sebagai perbedaan, bukan kesepakatan.</p></div>
+<section id="b3-ringkasan"><h3>Ringkasan</h3><p>Banyak ibadah dalam Islam terikat pada <strong>waktu</strong>, <strong>arah</strong>, dan <strong>peristiwa langit</strong>: salat lima waktu, menghadap kiblat, puasa Ramadan, Idul Fitri, Idul Adha, wukuf di Arafah, dan salat gerhana. Setiap ibadah itu perlu penanda yang dapat dikenali, dan penanda itulah yang dihitung ilmu falak: kedudukan Matahari, arah Ka'bah, tampaknya hilal, bayangan Bulan.</p>
+<p>Karena itu hubungan dalil dan astronomi dapat dibaca sebagai tiga lapis. <strong>Lapis pertama</strong> adalah dalil: ayat dan hadis yang memerintah atau menjelaskan. <strong>Lapis kedua</strong> adalah rumusan fikih: bagaimana ulama dan lembaga memahami perintah itu menjadi ketentuan (misalnya kapan tepatnya Subuh dimulai atau apakah hilal harus dilihat). <strong>Lapis ketiga</strong> adalah hitungan astronomis: posisi Matahari, Bulan, dan Bumi pada saat tertentu. Falak menjembatani lapis kedua dan ketiga, tetapi tidak menggantikan lapis pertama dan kedua.</p>
+<p>Ada empat pesan utama. Pertama, ayat-ayat tentang benda langit menyebut keteraturan dan fungsi penanda waktu. Kedua, waktu salat dan awal bulan ditentukan dengan penanda langit yang dapat dihitung. Ketiga, <strong>hasil hitung</strong> dan <strong>keputusan hukum</strong> harus dibedakan. Keempat, perbedaan di lapangan sering berasal dari perbedaan <em>kriteria</em> dan <em>kewenangan</em>, bukan dari kesalahan hitung.</p>
+<figure><img loading="lazy" alt="Peta dari dalil, ke ibadah, ke besaran astronomis untuk waktu salat, kiblat, awal bulan, dan salat gerhana." src="../assets/img/bab03/01-peta-dalil.svg" /><figcaption>Gambar 3.1. Dari dalil ke besaran yang dihitung. Dalil memberi perintah dan batas; astronomi menghitung penandanya.</figcaption></figure></section>
+<section id="b3-dalil"><h3>Dalil</h3><p>Berikut peta ayat dan hadis yang paling sering dirujuk dalam falak. Tiap butir adalah <strong>parafrase</strong> dari halaman rujukan; nomor ayat sudah dicocokkan dengan halaman Quran NU Online (yang tidak mencantumkan nama penerjemah resmi pada halamannya, jadi untuk terjemahan baku silakan rujuk Al-Qur'an dan Terjemahnya Kemenag RI).</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Dalil</th>
+<th>Isi (parafrase)</th>
+<th>Rujukan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiblat</td>
+<td>QS Al-Baqarah 2:144</td>
+<td>Nabi sering menengadah ke langit; diperintahkan menghadapkan wajah ke arah Masjidilharam, di mana pun berada</td>
+<td><a class="cite" href="#b3-ref-1">[1]</a></td>
+</tr>
+<tr>
+<td>Waktu salat</td>
+<td>QS An-Nisa 4:103</td>
+<td>Salat adalah kewajiban yang punya waktu tertentu bagi orang beriman</td>
+<td><a class="cite" href="#b3-ref-4">[4]</a><a class="cite" href="#b3-ref-10">[10]</a></td>
+</tr>
+<tr>
+<td>Waktu salat</td>
+<td>QS Al-Isra 17:78</td>
+<td>Salat dari waktu Matahari tergelincir sampai gelap malam, ditambah salat fajar yang disaksikan</td>
+<td><a class="cite" href="#b3-ref-6">[6]</a></td>
+</tr>
+<tr>
+<td>Bulan sebagai penanda</td>
+<td>QS Al-Baqarah 2:189</td>
+<td>Bulan sabit adalah penanda waktu bagi manusia, termasuk waktu haji</td>
+<td><a class="cite" href="#b3-ref-3">[3]</a><a class="cite" href="#b3-ref-23">[23]</a></td>
+</tr>
+<tr>
+<td>Jumlah bulan</td>
+<td>QS At-Taubah 9:36</td>
+<td>Jumlah bulan di sisi Allah dua belas, empat di antaranya mulia</td>
+<td><a class="cite" href="#b3-ref-5">[5]</a></td>
+</tr>
+<tr>
+<td>Ramadan</td>
+<td>QS Al-Baqarah 2:185</td>
+<td>Ramadan adalah bulan diturunkannya Al-Qur'an; yang menyaksikan bulan itu berpuasa</td>
+<td><a class="cite" href="#b3-ref-2">[2]</a></td>
+</tr>
+<tr>
+<td>Keteraturan</td>
+<td>QS Yasin 36:40</td>
+<td>Matahari tidak menyusul Bulan dan malam tidak mendahului siang; masing-masing beredar pada garisnya</td>
+<td><a class="cite" href="#b3-ref-8">[8]</a></td>
+</tr>
+<tr>
+<td>Keteraturan</td>
+<td>QS Al-Anbiya 21:33</td>
+<td>Allah menciptakan malam, siang, Matahari, dan Bulan; masing-masing beredar</td>
+<td><a class="cite" href="#b3-ref-7">[7]</a></td>
+</tr>
+<tr>
+<td>Rukyat</td>
+<td>Hadis Abu Hurairah (Bukhari, Muslim)</td>
+<td>Berpuasa dan berbuka karena melihat hilal; bila terhalang, genapkan Syakban 30 hari</td>
+<td><a class="cite" href="#b3-ref-13">[13]</a></td>
+</tr>
+<tr>
+<td>Gerhana</td>
+<td>Hadis Abu Mas'ud al-Anshari (Bukhari, Muslim)</td>
+<td>Matahari dan Bulan adalah dua tanda kekuasaan Allah, tidak gerhana karena wafat atau lahirnya seseorang; bila melihatnya, salat dan berdoa</td>
+<td><a class="cite" href="#b3-ref-11">[11]</a></td>
+</tr>
+<tr>
+<td>Puasa Arafah</td>
+<td>HR Muslim</td>
+<td>Puasa hari Arafah diharapkan menghapus dosa setahun sebelum dan setahun sesudahnya</td>
+<td><a class="cite" href="#b3-ref-19">[19]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cara membaca tabel ini.</strong> Dalil tidak berbicara tentang "derajat" atau "sudut". Ia menyebut penanda: tergelincirnya Matahari, bayangan, terbenam, gelap malam, hilal, gerhana. Menerjemahkan penanda menjadi angka adalah kerja fikih-dan-falak bersama.</p></section>
+<section id="b3-batas-astronomi-dan-fikih"><h3>Batas astronomi dan fikih</h3><p>Perbedaan antara hasil hitung dan keputusan hukum adalah inti bab ini. Tabel berikut memisahkannya untuk lima tema.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Hasil hitung / pengamatan (astronomis)</th>
+<th>Ketentuan / keputusan (fikih dan otoritas)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiblat</td>
+<td>Azimut dan jarak dari lokasi ke Ka'bah</td>
+<td>Kewajiban menghadap <em>'ainul Ka'bah</em> bagi yang melihatnya dan <em>jihat al-Ka'bah</em> bagi yang tidak; arah kiblat Indonesia ke barat laut <a class="cite" href="#b3-ref-20">[20]</a></td>
+</tr>
+<tr>
+<td>Waktu salat</td>
+<td>Posisi Matahari: tinggi, kulminasi, terbenam, kedalaman senja</td>
+<td>Definisi awal dan akhir waktu tiap salat dan kapan sebuah ketentuan sudut dipakai <a class="cite" href="#b3-ref-10">[10]</a></td>
+</tr>
+<tr>
+<td>Awal bulan</td>
+<td>Ijtima, tinggi dan elongasi hilal, umur Bulan</td>
+<td>Apakah hilal harus dilihat atau cukup dihitung, ambang minimum, dan siapa yang menetapkan <a class="cite" href="#b3-ref-13">[13]</a><a class="cite" href="#b3-ref-14">[14]</a><a class="cite" href="#b3-ref-16">[16]</a></td>
+</tr>
+<tr>
+<td>Gerhana</td>
+<td>Waktu kontak, magnitudo, tempat teramati</td>
+<td>Hukum, tata cara, dan waktu salat gerhana <a class="cite" href="#b3-ref-12">[12]</a></td>
+</tr>
+<tr>
+<td>Arafah</td>
+<td>Hari ke-9 bulan Zulhijah menurut kalender tertentu</td>
+<td>Matlak mana yang dirujuk; puasa Arafah tidak sama dengan wukuf <a class="cite" href="#b3-ref-18">[18]</a><a class="cite" href="#b3-ref-19">[19]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tiga hal yang sering tercampur.</strong></p>
+<ol>
+<li><strong>Angka kriteria adalah kesepakatan, bukan hukum alam.</strong> Kriteria tinggi dan elongasi hilal MABIMS berubah pada 2022 dari 2° dan 3° menjadi 3° dan 6,4° <a class="cite" href="#b3-ref-21">[21]</a>. Perubahan angka tidak berarti Bulan bergerak berbeda; yang berubah adalah kesepakatan pengguna kriteria.</li>
+<li><strong>Kewenangan menetapkan berbeda dari kemampuan menghitung.</strong> Ijtima Ulama Komisi Fatwa MUI se-Indonesia (16 Desember 2003) menetapkan bahwa penetapan awal Ramadan, Syawal, dan Zulhijah dilakukan dengan rukyat dan hisab, umat wajib menaati ketetapan pemerintah, dan Menteri Agama berkonsultasi dengan MUI, ormas Islam, dan instansi terkait <a class="cite" href="#b3-ref-16">[16]</a><a class="cite" href="#b3-ref-17">[17]</a>.</li>
+<li><strong>Perbedaan pembacaan teks.</strong> Hadis "berpuasalah karena melihat hilal" dibaca NU sebagai pengamatan, sedangkan pihak lain membacanya sebagai perhitungan; keduanya merujuk teks yang sama <a class="cite" href="#b3-ref-13">[13]</a><a class="cite" href="#b3-ref-14">[14]</a>.</li>
+</ol></section>
+<section id="b3-studi-kasus"><h3>Studi kasus</h3><p><strong>Kasus 1. Puasa Arafah ketika tanggal Indonesia dan Arab Saudi berbeda (2024).</strong> NU Online (14 Juni 2024) menjelaskan bahwa puasa Arafah jatuh pada 9 Zulhijah menurut kalender negara setempat berdasarkan rukyatul hilal setempat. Dengan mengutip <em>Hasyiyatul Jamal</em>, artikel itu menyatakan bahwa "hari Arafah" bagi orang adalah hari yang diketahui sebagai Arafah di tempatnya, sehingga tidak harus sama dengan hari wukuf di Arab Saudi; dengan mengutip Syekh Abdurrahman al-Jaziri, sebuah rukyat hanya mengikat wilayah yang sama matlaknya. Kesimpulannya: bila awal Zulhijah Indonesia dan Arab Saudi berbeda, orang Indonesia berpuasa pada 9 Zulhijah menurut kalendernya sendiri <a class="cite" href="#b3-ref-19">[19]</a>. <em>Pelajaran:</em> wukuf dan puasa Arafah adalah dua ibadah berbeda; perbedaan hari tidak berarti salah hitung, melainkan perbedaan acuan matlak. Perhatikan bahwa ini adalah pandangan yang dikutip NU Online; pihak lain dapat berbeda.</p>
+<p><strong>Kasus 2. Berganti metode: Muhammadiyah dari wujudul hilal ke KHGT.</strong> Menurut detikHikmah (30 Maret 2025), Muhammadiyah menetapkan 1 Syawal 1446 H jatuh pada 31 Maret 2025 dengan hisab hakiki wujudul hilal dan akan beralih ke Kalender Hijriah Global Tunggal (KHGT) mulai 1447 H. Keputusan itu diambil di Munas Tarjih di Pekalongan, 23–25 Februari 2024; KHGT memakai kriteria imkanur rukyat, menganggap Bumi satu matlak sehingga seluruh dunia memulai bulan pada hari yang sama, dan pergantian hari pada pukul 00.00, bukan saat Magrib <a class="cite" href="#b3-ref-15">[15]</a>. Sebelumnya, kriteria wujudul hilal mensyaratkan tiga hal pada Magrib hari ke-29: ijtima sudah terjadi, ijtima sebelum Magrib, dan piringan atas Bulan masih di atas horizon <a class="cite" href="#b3-ref-14">[14]</a>. <em>Pelajaran:</em> metode penetapan itu sendiri adalah keputusan yang dapat diganti oleh pemilik otoritasnya; astronomi memberi hitungan, dan organisasi memilih kerangka.</p>
+<figure><img loading="lazy" alt="Dua alur teks dan penetapan awal bulan: hisab, rukyat, keputusan terlihat atau tidak, dan istikmal 30 hari." src="../assets/img/bab03/04-alur-hisab-rukyat.svg" /><figcaption>Gambar 3.2. Alur 29 Syakban menurut hadis rukyat, disertai penetapan oleh otoritas <a class="cite" href="#b3-ref-13">[13]</a><a class="cite" href="#b3-ref-16">[16]</a>.</figcaption></figure></section>
+<section id="b3-penerapan"><h3>Penerapan</h3><ul>
+<li><strong>Jadwal salat.</strong> Jadwal harian di masjid dan aplikasi adalah hasil hitungan posisi Matahari yang diterjemahkan ke dalam definisi waktu salat yang dipilih lembaga <a class="cite" href="#b3-ref-10">[10]</a>.</li>
+<li><strong>Arah kiblat masjid dan rumah.</strong> Azimut dihitung dengan trigonometri bola, lalu diterapkan sesuai ketentuan 'ainul/jihat dalam fatwa <a class="cite" href="#b3-ref-20">[20]</a>. Contoh hitung ada di <em>Cek pemahaman</em>.</li>
+<li><strong>Kalender ibadah.</strong> Penetapan Ramadan, Syawal, dan Zulhijah oleh pemerintah dengan masukan lembaga falak dan ormas Islam <a class="cite" href="#b3-ref-16">[16]</a><a class="cite" href="#b3-ref-17">[17]</a>.</li>
+<li><strong>Salat gerhana dan edukasi.</strong> Prediksi gerhana dari efemeris membantu pengurus masjid menjadwalkan salat dan penyuluhan, termasuk meluruskan anggapan bahwa gerhana pertanda wafat seseorang <a class="cite" href="#b3-ref-11">[11]</a><a class="cite" href="#b3-ref-12">[12]</a>.</li>
+</ul></section>
+<section id="b3-cek-pemahaman"><h3>Cek pemahaman</h3><p><strong>Soal</strong></p>
+<ol>
+<li>Pisahkan mana bagian astronomis dan mana bagian fikih dari kalimat: "Kiblat orang Jakarta menghadap barat laut, dan yang tidak dapat melihat Ka'bah cukup menghadap arahnya."</li>
+<li>Hitung azimut kiblat Jakarta (lintang −6,2088°, bujur 106,8456° BT), memakai Ka'bah di 21,4225° LU, 39,8262° BT dan rumus <em>Q = atan2(sin Δλ, cos φx · tan φk − sin φx · cos Δλ)</em> dengan Δλ = λk − λx.</li>
+<li>Pada Magrib hari ke-29, hilal memiliki tinggi 2,8° dan elongasi 6,0°, ijtima terjadi sebelum Magrib. Apakah ia memenuhi (a) kriteria MABIMS 2022? (b) kriteria MABIMS lama? (c) wujudul hilal?</li>
+<li>Seseorang di Indonesia bertanya: "Jika Arab Saudi sudah berpuasa Arafah kemarin, apakah saya harus berpuasa kemarin?" Jawab menurut penjelasan yang dikutip pada Studi Kasus 1, dan sebutkan bahwa pandangan lain ada.</li>
+<li>Mengapa hadis Abu Mas'ud tentang gerhana penting untuk edukasi, bukan hanya untuk tata cara salat?</li>
+</ol>
+<p><strong>Kunci jawaban</strong></p>
+<ol>
+<li>Astronomis: arah ke barat laut dengan variasi menurut lokasi (hasil hitung azimut). Fikih: kewajiban menghadap bangunan Ka'bah bagi yang melihatnya, dan cukup menghadap arahnya bagi yang tidak melihatnya <a class="cite" href="#b3-ref-20">[20]</a>.</li>
+<li>Δλ = 39,8262 − 106,8456 = −67,0194°. sin Δλ = −0,9206. Penyebut: cos(−6,2088°)·tan(21,4225°) − sin(−6,2088°)·cos(−67,0194°) = 0,99414 × 0,39239 + 0,10812 × 0,39104 = 0,39009 + 0,04228 = 0,43237. Q = atan2(−0,9206; 0,43237) = −64,85°, yaitu <strong>295,15°</strong> (hitungan saya, diperiksa dengan). Jadi sekitar 25,15° ke utara dari arah barat. Pembulatan angka akhir bergantung koordinat lokasi yang dipakai.</li>
+<li>(a) <strong>Tidak</strong>, karena tinggi 2,8° &lt; 3° dan elongasi 6,0° &lt; 6,4° <a class="cite" href="#b3-ref-21">[21]</a>. (b) <strong>Ya</strong> menurut angka lama 2° dan 3° <a class="cite" href="#b3-ref-21">[21]</a>. (c) <strong>Ya</strong>, karena ijtima sebelum Magrib dan tinggi di atas 0° <a class="cite" href="#b3-ref-14">[14]</a>. Ini menunjukkan bahwa satu data hilal dapat lolos pada satu kriteria dan gagal pada kriteria lain; hasilnya tidak salah hitung, tetapi beda kerangka.</li>
+<li>Menurut NU Online, puasa Arafah mengikuti 9 Zulhijah menurut kalender dan rukyat setempat, sehingga orang Indonesia berpuasa pada 9 Zulhijah menurut ketetapan Indonesia, bukan menurut hari wukuf di Arab Saudi <a class="cite" href="#b3-ref-19">[19]</a>. Pandangan lain tentang matlak dan rujukan hari boleh jadi ada; untuk fatwa pribadi, tanyakan kepada ulama yang Anda ikuti.</li>
+<li>Hadis ini menegaskan bahwa gerhana bukan tanda wafat atau lahirnya seseorang, dan menganjurkan salat dan doa <a class="cite" href="#b3-ref-11">[11]</a>. Dengan prediksi astronomis yang akurat, masjid dapat menjelaskan gerhana sebagai peristiwa alam yang teratur sambil tetap memaknainya sebagai tanda kekuasaan Allah.</li>
+</ol>
+<p><strong>Topik berikutnya:</strong> Volume 2, <em>Matematika Dan Fisika Falak</em> (Bab <a href="vol-2.html#bab-4">4</a>, Matematika Dasar).</p></section>
+<section id="b3-konsep"><h3>Konsep</h3><h4>Ayat tentang benda langit</h4>
+<p>Ayat tentang benda langit adalah ayat-ayat yang menyebut Matahari, Bulan, bintang, siang, malam, dan peredarannya. Contohnya: Yasin 36:40 tentang Matahari yang tidak menyusul Bulan dan malam yang tidak mendahului siang, masing-masing pada garis edarnya <a class="cite" href="#b3-ref-8">[8]</a>; Al-Anbiya 21:33 tentang penciptaan malam, siang, Matahari, dan Bulan yang masing-masing beredar <a class="cite" href="#b3-ref-7">[7]</a>; Yunus 10:5 dan Ar-Rahman 55:5 yang oleh bab pertama dipakai sebagai contoh Matahari dan Bulan sebagai alat penghitung waktu <a class="cite" href="#b3-ref-9">[9]</a>. Al-Baqarah 189 menyebut bulan sabit sebagai penanda waktu manusia dan haji <a class="cite" href="#b3-ref-3">[3]</a>.</p>
+<figure><img loading="lazy" alt="Skema garis edar Matahari dan Bulan dengan tiga ayat rujukan." src="../assets/img/bab03/07-ayat-benda-langit.svg" /><figcaption>Gambar 3.3. Ayat tentang benda langit dan keteraturan garis edar, parafrase <a class="cite" href="#b3-ref-3">[3]</a><a class="cite" href="#b3-ref-7">[7]</a><a class="cite" href="#b3-ref-8">[8]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Mengapa ada di bab ini? Karena ayat-ayat tersebut sering menjadi pintu masuk ilmu falak. Penting dibedakan: ayat menyatakan keteraturan dan fungsi; rumus peredaran adalah hasil ilmu. Tafsir ilmiah yang menyimpulkan model fisika tertentu dari satu ayat perlu dilakukan dengan hati-hati.</p>
+<h4>Pergantian siang dan malam</h4>
+<p>Pergantian siang dan malam adalah peristiwa harian yang dalam ayat disebut berlangsung teratur: malam tidak mendahului siang <a class="cite" href="#b3-ref-8">[8]</a>, dan Allah menciptakan keduanya bersama Matahari dan Bulan <a class="cite" href="#b3-ref-7">[7]</a>. Tafsir pada halaman rujukan menambahkan bahwa malam untuk istirahat dan siang untuk mencari penghidupan <a class="cite" href="#b3-ref-7">[7]</a>.</p>
+<figure><img loading="lazy" alt="Bumi terbagi sisi siang dan malam; batas terang-gelap menjadi penanda Subuh dan Magrib." src="../assets/img/bab03/08-siang-malam.svg" /><figcaption>Gambar 3.4. Rotasi Bumi dan batas terang-gelap <a class="cite" href="#b3-ref-7">[7]</a><a class="cite" href="#b3-ref-8">[8]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Secara astronomis, silih bergantinya siang dan malam disebabkan rotasi Bumi pada porosnya terhadap Matahari (penjelasan baku astronomi, bukan dari ayat). Rotasi itu membuat Matahari tampak terbit dan terbenam, dan peristiwa terbit-terbenam inilah yang menjadi penanda Subuh/terbit dan Magrib.</p>
+<h4>Peredaran matahari dan bulan</h4>
+<p>Peredaran Matahari dan Bulan adalah gerak tampak keduanya di langit. Yasin 36:40 menyebut masing-masing berjalan pada garis edarnya dan tidak saling menyusul <a class="cite" href="#b3-ref-8">[8]</a>. Tafsir yang tertera pada halaman Quran NU Online menyebutnya sebagai tatanan alam yang ditetapkan sehingga keduanya tidak bertabrakan <a class="cite" href="#b3-ref-8">[8]</a>.</p>
+<figure><img loading="lazy" alt="Delapan fase Bulan mengitari Bumi dan makna umur bulan Hijriah 29 atau 30 hari." src="../assets/img/bab03/09-bulan-sinodis.svg" /><figcaption>Gambar 3.5. Bulan sinodis dan umur bulan Hijriah <a class="cite" href="#b3-ref-13">[13]</a>. Skema pandangan dari atas. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Pada ilmu falak, "peredaran" dihitung sebagai posisi (misalnya bujur ekliptika) pada waktu tertentu. Bulan menyelesaikan satu siklus fase (bulan sinodis) sekitar 29,53 hari (nilai baku astronomi), sehingga satu bulan Hijriah berumur 29 atau 30 hari. Inilah mengapa hadis rukyat menyebut kemungkinan menggenapkan 30 hari <a class="cite" href="#b3-ref-13">[13]</a>.</p>
+<h4>Waktu dalam Islam</h4>
+<p>Dalam Islam, waktu memiliki dua sisi: <strong>waktu ibadah</strong> (misalnya lima waktu salat) dan <strong>kalender</strong> (bulan Hijriah). QS An-Nisa 4:103 menyatakan salat memiliki waktu tertentu <a class="cite" href="#b3-ref-4">[4]</a>; tafsir pada halaman rujukan menambahkan bahwa pada keadaan biasa salat harus dikerjakan pada waktunya <a class="cite" href="#b3-ref-4">[4]</a>. QS Al-Isra 17:78 menyebut rentang dari tergelincirnya Matahari hingga gelap malam, serta salat fajar <a class="cite" href="#b3-ref-6">[6]</a>. QS At-Taubah 9:36 menyebut jumlah bulan dua belas dan empat di antaranya mulia <a class="cite" href="#b3-ref-5">[5]</a>, dan Al-Baqarah 189 menyebut bulan sabit sebagai penanda waktu <a class="cite" href="#b3-ref-3">[3]</a>.</p>
+<figure><img loading="lazy" alt="Waktu salat dengan fase longgar dan sempit, serta dua belas bulan Hijriah." src="../assets/img/bab03/10-waktu-islam.svg" /><figcaption>Gambar 3.6. Dua sisi waktu dalam Islam <a class="cite" href="#b3-ref-3">[3]</a><a class="cite" href="#b3-ref-4">[4]</a><a class="cite" href="#b3-ref-5">[5]</a><a class="cite" href="#b3-ref-6">[6]</a><a class="cite" href="#b3-ref-10">[10]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>NU Online merumuskan bahwa waktu salat memiliki titik awal (sebelum itu salat tidak sah) dan titik akhir, dan membedakan fase longgar (<em>muwassa'</em>) dengan fase sempit (<em>mudlayyaq</em>) saat waktu tersisa hanya cukup untuk melaksanakan salat itu; rumusan itu dirujuk ke <em>Jam'ul Jawami'</em> karya al-Mahalli <a class="cite" href="#b3-ref-10">[10]</a>.</p>
+<h4>Penentuan kiblat</h4>
+<p>Penentuan kiblat adalah penentuan arah Ka'bah dari suatu lokasi. Dasar teksnya antara lain QS Al-Baqarah 2:144: perintah menghadapkan wajah ke arah Masjidilharam di mana pun berada <a class="cite" href="#b3-ref-1">[1]</a>. Fatwa MUI Nomor 5 Tahun 2010 (ditetapkan 1 Juli 2010) menyatakan bahwa orang yang dapat melihat Ka'bah wajib menghadap bangunannya (<em>'ainul Ka'bah</em>), sedangkan yang tidak dapat melihatnya cukup menghadap arahnya (<em>jihat al-Ka'bah</em>); kiblat umat Islam Indonesia adalah menghadap ke barat laut dengan posisi bervariasi menurut kawasan masing-masing <a class="cite" href="#b3-ref-20">[20]</a>.</p>
+<figure><img loading="lazy" alt="Kompas dengan azimut kiblat Jakarta dan Semarang serta pembagian hasil hitung dan ketentuan fikih." src="../assets/img/bab03/11-kiblat-azimut.svg" /><figcaption>Gambar 3.7. Azimut kiblat dan pembagian peran astronomi dan fikih <a class="cite" href="#b3-ref-20">[20]</a><a class="cite" href="#b3-ref-24">[24]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Bagian astronomisnya adalah menghitung azimut. Dengan rumus bola <em>Q = atan2(sin Δλ, cos φx · tan φk − sin φx · cos Δλ)</em>, azimut dari Semarang ≈ 294,50° dan dari Jakarta ≈ 295,15° (hitungan saya; lihat <em>Cek pemahaman</em>). Menurut berita NU Online (3 Juli 2010), komisi fatwa menegaskan bahwa penentuan arah berdasarkan ilmu, sehingga metode falak tidak ditolak <a class="cite" href="#b3-ref-24">[24]</a>.</p>
+<figure><img loading="lazy" alt="Peta dalil: kiblat, waktu salat, awal bulan, dan gerhana." src="../assets/img/bab03/01-peta-dalil.svg" /><figcaption>Gambar 3.8. Kiblat adalah salah satu dari empat jalur dalil-ke-hitungan (diulang untuk konteks).</figcaption></figure>
+<h4>Penentuan waktu salat</h4>
+<p>Penentuan waktu salat adalah penerjemahan penanda-penanda langit di dalil menjadi saat-saat yang dihitung. Menurut rumusan yang dikutip NU Online dari hadis (Muslim no. 612 dan Bukhari no. 554): Subuh dari terbitnya fajar sadik hingga terbit Matahari; Zuhur dari tergelincirnya Matahari hingga masuk Asar; Asar (awal) ketika bayangan benda sama dengan panjang bendanya hingga terbenam; Magrib dari terbenamnya Matahari hingga hilangnya mega merah; Isya dari berakhirnya Magrib hingga fajar <a class="cite" href="#b3-ref-10">[10]</a>.</p>
+<figure><img loading="lazy" alt="Kurva ketinggian Matahari sepanjang hari dengan penanda Subuh, terbit, Zuhur, Asar, Magrib, dan Isya." src="../assets/img/bab03/02-lintasan-lima-waktu.svg" /><figcaption>Gambar 3.9. Lintasan Matahari dan penanda lima waktu. Besar sudut di bawah horizon untuk fajar dan senja ditetapkan lembaga dan tidak seragam; bab Waktu Salat (Volume 5) membahasnya.</figcaption></figure>
+<p>Contoh hitung Zuhur: waktu Matahari melintas meridian setempat ≈ 12 + (λzona − λtempat)/15 − EoT/60 jam, dengan EoT (persamaan waktu) dalam menit. Untuk Semarang (λ = 110,4203° BT, zona WIB 105° BT) pada 22 November 2026, EoT ≈ +12,95 menit (rumus pendekatan, ketelitian sekitar ±0,5 menit), sehingga lintasan meridian ≈ 12 − 0,3614 − 0,2158 = 11,4228 jam ≈ <strong>11:25</strong>. Hasil ini adalah hitungan saya dengan rumus pendekatan; jadwal resmi memakai efemeris yang lebih teliti dan ketentuan lembaga, jadi bandingkan dengan jadwal resmi.</p>
+<figure><img loading="lazy" alt="Langkah hitung waktu Matahari melintas meridian Semarang menjadi sekitar pukul 11:25 WIB." src="../assets/img/bab03/12-hitung-zuhur.svg" /><figcaption>Gambar 3.10. Contoh hitung waktu meridian Semarang, 22 November 2026 (hitungan penulis, rumus pendekatan). Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<h4>Penentuan awal bulan</h4>
+<p>Penentuan awal bulan Hijriah adalah penetapan hari pertama bulan, karena bulan Hijriah mengikuti fase Bulan dan berumur 29 atau 30 hari. Hadis Abu Hurairah (Bukhari, Muslim) memerintahkan berpuasa dan berbuka karena melihat hilal dan, bila terhalang, menggenapkan Syakban 30 hari <a class="cite" href="#b3-ref-13">[13]</a>.</p>
+<p>Variabel hitungnya: <strong>ijtima</strong> (Matahari dan Bulan segaris), <strong>tinggi hilal</strong>, <strong>elongasi</strong>, dan umur Bulan. Variabel ini bersifat astronomis; ambang minimum dan cara memutuskan adalah keputusan fikih dan otoritas (lihat <em>Batas astronomi dan fikih</em>). Tiga kerangka yang dikutip di bab ini: <strong>rukyat didukung hisab imkanur rukyat</strong> (NU; ambang 3° dan 6,4°, merujuk SK PBNU No. 001/SK/LF–PBNU/III/2022), <strong>wujudul hilal</strong> (Muhammadiyah sampai 1446 H), dan <strong>KHGT</strong> (Muhammadiyah mulai 1447 H) <a class="cite" href="#b3-ref-14">[14]</a><a class="cite" href="#b3-ref-15">[15]</a>.</p>
+<figure><img loading="lazy" alt="Diagram tinggi dan elongasi hilal, dan perbandingan kriteria wujudul hilal serta dua versi MABIMS." src="../assets/img/bab03/03-hilal-kriteria.svg" /><figcaption>Gambar 3.11. Apa yang diukur pada hilal dan beberapa ambang yang pernah atau sedang dipakai <a class="cite" href="#b3-ref-14">[14]</a><a class="cite" href="#b3-ref-21">[21]</a>.</figcaption></figure>
+<h4>Ramadan dan Syawal</h4>
+<p>Ramadan adalah bulan puasa dan Syawal adalah bulan sesudahnya yang diawali Idul Fitri. QS Al-Baqarah 2:185 menyebut Ramadan sebagai bulan diturunkannya Al-Qur'an dan memerintahkan orang yang menyaksikan bulan itu berpuasa; yang sakit atau bepergian mengganti hari yang ditinggalkan, dan ayat itu menutup dengan anjuran menyempurnakan hitungan hari <a class="cite" href="#b3-ref-2">[2]</a>.</p>
+<figure><img loading="lazy" alt="Garis waktu lima keputusan lembaga dari fatwa MUI 1980 hingga 1 Syawal 1446 H." src="../assets/img/bab03/13-garis-waktu-otoritas.svg" /><figcaption>Gambar 3.12. Lembaga dan keputusan dalam penetapan awal bulan <a class="cite" href="#b3-ref-14">[14]</a><a class="cite" href="#b3-ref-15">[15]</a><a class="cite" href="#b3-ref-16">[16]</a><a class="cite" href="#b3-ref-17">[17]</a><a class="cite" href="#b3-ref-18">[18]</a><a class="cite" href="#b3-ref-21">[21]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<p>Hadis rukyat menetapkan puasa dan berbuka karena melihat hilal, dan istikmal 30 hari bila terhalang <a class="cite" href="#b3-ref-13">[13]</a>. Di Indonesia, MUI pada 1980 menyatakan bahwa untuk Ramadan dan Syawal, mazhab yang tidak bergantung pada matlak (jumhur) dipilih demi persatuan umat, namun karena belum ada badan internasional yang ditaati semua negara Islam, ketetapan pemerintah masing-masing berlaku <a class="cite" href="#b3-ref-18">[18]</a>. Pada 2003, Ijtima Ulama MUI menegaskan penetapan dengan rukyat dan hisab oleh pemerintah <a class="cite" href="#b3-ref-16">[16]</a>.</p>
+<h4>Zulhijah dan Arafah</h4>
+<p>Zulhijah adalah bulan ke-12 Hijriah, tempat pelaksanaan haji dan Idul Adha pada 10 Zulhijah; hari Arafah adalah 9 Zulhijah. <strong>Wukuf di Arafah</strong> adalah rukun haji yang dilakukan jamaah haji; <strong>puasa Arafah</strong> adalah ibadah sunah bagi yang tidak berhaji <a class="cite" href="#b3-ref-19">[19]</a>. Fatwa MUI Nomor 8 Tahun 1980 membedakan: untuk Zulhijah/Idul Adha, awal bulan ditentukan menurut matlak masing-masing negara (ulama disebut telah sepakat), berbeda dari Ramadan dan Syawal; Indonesia tidak harus mengikuti negara lain yang berbeda matlak untuk salat Idul Adha <a class="cite" href="#b3-ref-18">[18]</a>.</p>
+<p>Jadi ada dua pertanyaan yang berbeda: <em>kapan wukuf dilaksanakan</em> (urusan penyelenggaraan haji) dan <em>kapan 9 Zulhijah menurut kalender saya</em> (urusan kalender setempat). Lihat Studi Kasus 1.</p>
+<figure><img loading="lazy" alt="Wukuf adalah rukun haji di Arafah; puasa Arafah adalah ibadah sunah bagi non-jamaah mengikuti 9 Zulhijah menurut kalender setempat." src="../assets/img/bab03/06-wukuf-puasa-arafah.svg" /><figcaption>Gambar 3.13. Wukuf dan puasa Arafah: dua ibadah, dua rujukan <a class="cite" href="#b3-ref-18">[18]</a><a class="cite" href="#b3-ref-19">[19]</a>.</figcaption></figure>
+<h4>Gerhana</h4>
+<p>Gerhana adalah peristiwa ketika bayangan benda langit menutupi benda lain: <strong>gerhana matahari</strong> saat bulan baru, ketika Bulan berada di antara Matahari dan Bumi, dan <strong>gerhana bulan</strong> saat purnama, ketika Bumi berada di antara Matahari dan Bulan. NASA menyebut bahwa orbit Bulan miring sekitar 5° terhadap bidang orbit Bumi, sehingga bayangan Bulan biasanya meleset dari Bumi dan gerhana matahari hanya terjadi pada dua "musim gerhana" setiap tahun <a class="cite" href="#b3-ref-22">[22]</a>. (Geometri gerhana bulan di sini adalah penjelasan baku astronomi; halaman NASA yang saya buka hanya memuat gerhana matahari.)</p>
+<p>Hadis Abu Mas'ud (Bukhari dan Muslim) menyatakan Matahari dan Bulan adalah dua tanda kekuasaan Allah, tidak gerhana karena wafat atau lahirnya seseorang, dan bila melihatnya hendaklah salat dan berdoa sampai gerhana berakhir <a class="cite" href="#b3-ref-11">[11]</a>. NU Online menjelaskan salat gerhana matahari sebagai sunah muakkad, dikerjakan dua rakaat dengan tiga cara, dan waktunya dari mulai gerhana hingga cahaya kembali atau Matahari terbenam bila masih gerhana; istilah <em>kusuf</em> dijelaskan sebagai hilangnya cahaya Matahari akibat Bulan berada di antara Bumi dan Matahari <a class="cite" href="#b3-ref-12">[12]</a>. (Istilah <em>khusuf</em> untuk gerhana bulan tidak didefinisikan di artikel itu; pemakaian umum, perlu dirujuk kitab fikih.)</p>
+<figure><img loading="lazy" alt="Geometri sederhana gerhana matahari, hadis Abu Masud, dan ringkasan tata cara salat gerhana." src="../assets/img/bab03/14-salat-gerhana.svg" /><figcaption>Gambar 3.14. Gerhana dalam dalil dan tata cara salat gerhana matahari <a class="cite" href="#b3-ref-11">[11]</a><a class="cite" href="#b3-ref-12">[12]</a>. Ilustrasi orisinal SamawatLab.</figcaption></figure>
+<figure><img loading="lazy" alt="Gerhana matahari saat bulan baru dan gerhana bulan saat purnama." src="../assets/img/bab03/05-gerhana-geometri.svg" /><figcaption>Gambar 3.15. Geometri gerhana (tidak berskala).</figcaption></figure>
+<h4>Hisab dan rukyat</h4>
+<p><strong>Hisab</strong> adalah penentuan posisi benda langit dengan perhitungan; <strong>rukyat</strong> adalah pengamatan langsung hilal atau benda langit lain. Keduanya dipakai bersama di Indonesia: MUI 2003 menyatakan penetapan awal Ramadan, Syawal, dan Zulhijah dilakukan dengan rukyat dan hisab <a class="cite" href="#b3-ref-16">[16]</a>.</p>
+<p>Posisi pandangan yang dikutip: NU Online (2014) menyatakan metode penentu haruslah rukyat fisik (<em>bil fi'li</em>), hisab sebagai alat bantu, dengan merujuk hadis istikmal sebagai petunjuk bahwa ketentuan berlaku walau perhitungan mungkin menunjukkan Bulan sudah ada, dan mengutip pandangan Maliki bahwa penguasa yang menetapkan bulan hanya dengan hisab tidak diikuti <a class="cite" href="#b3-ref-13">[13]</a>. NU juga disebut memakai rukyat yang didukung hisab imkanur rukyat; Muhammadiyah memakai hisab hakiki wujudul hilal sampai 1446 H dan beralih ke KHGT <a class="cite" href="#b3-ref-14">[14]</a><a class="cite" href="#b3-ref-15">[15]</a>. Pihak yang menafsirkan "melihat" sebagai menghitung merujuk antara lain hadis <em>faqduru lahu</em> ("perkirakanlah") <a class="cite" href="#b3-ref-14">[14]</a>.</p>
+<p>Pelajarannya: hisab dan rukyat bukan sekadar "hitung vs lihat", tetapi tentang apa yang dianggap menentukan keputusan hukum. Bab Awal Bulan Qamariyah (Volume 6) membahas kriteria dan datanya lebih jauh.</p></section>
+<section id="b3-topik-terkait"><h3>Topik terkait</h3><p>Bab dan topik yang paling dekat dengan pembahasan ini. Yang bertaut dapat dibuka langsung; yang tanpa tautan belum ditulis atau belum punya bab tersendiri.</p>
+<ul>
+<li><strong>Sebaiknya dibaca lebih dulu:</strong> <a href="#bab-2">Bab 2: Sejarah Astronomi</a></li>
+<li><strong>Metode yang dipakai:</strong> Hisab; Rukyat</li>
+<li><strong>Topik yang berkaitan:</strong> <a href="#bab-1">Bab 1: Pengantar Astronomi Islam</a>; <a href="vol-6.html#bab-46">Bab 46: Kriteria Visibilitas Hilal</a>; Gerhana dalam Syariat (Bab 55, belum ditulis)</li>
+<li><strong>Dipakai untuk:</strong> Arah Kiblat; <a href="vol-5.html#bab-28">Bab 28: Konsep Waktu Salat</a>; <a href="vol-6.html#bab-43">Bab 43: Awal Bulan Qamariyah</a>; Dasar Gerhana (Bab 50, belum ditulis)</li>
+</ul></section>
+<section id="b3-referensi"><h3>Referensi</h3><ol class="pustaka"><li id="b3-ref-1"><span class="no">[1]</span> Quran NU Online. <em>Al-Baqarah · Ayat 144</em>. <a href="https://quran.nu.or.id/al-baqarah/144" rel="noopener">https://quran.nu.or.id/al-baqarah/144</a></li><li id="b3-ref-2"><span class="no">[2]</span> Quran NU Online. <em>Al-Baqarah · Ayat 185</em>. <a href="https://quran.nu.or.id/al-baqarah/185" rel="noopener">https://quran.nu.or.id/al-baqarah/185</a></li><li id="b3-ref-3"><span class="no">[3]</span> Quran NU Online. <em>Al-Baqarah · Ayat 189</em>. <a href="https://quran.nu.or.id/al-baqarah/189" rel="noopener">https://quran.nu.or.id/al-baqarah/189</a></li><li id="b3-ref-4"><span class="no">[4]</span> Quran NU Online. <em>An-Nisa&#x27; · Ayat 103</em>. <a href="https://quran.nu.or.id/an-nisa/103" rel="noopener">https://quran.nu.or.id/an-nisa/103</a></li><li id="b3-ref-5"><span class="no">[5]</span> Quran NU Online. <em>At-Taubah · Ayat 36</em>. <a href="https://quran.nu.or.id/at-taubah/36" rel="noopener">https://quran.nu.or.id/at-taubah/36</a></li><li id="b3-ref-6"><span class="no">[6]</span> Quran NU Online. <em>Al-Isra&#x27; · Ayat 78</em>. <a href="https://quran.nu.or.id/al-isra/78" rel="noopener">https://quran.nu.or.id/al-isra/78</a></li><li id="b3-ref-7"><span class="no">[7]</span> Quran NU Online. <em>Al-Anbiya&#x27; · Ayat 33</em>. <a href="https://quran.nu.or.id/al-anbiya/33" rel="noopener">https://quran.nu.or.id/al-anbiya/33</a></li><li id="b3-ref-8"><span class="no">[8]</span> Quran NU Online. <em>Yasin · Ayat 40</em>. <a href="https://quran.nu.or.id/yasin/40" rel="noopener">https://quran.nu.or.id/yasin/40</a></li><li id="b3-ref-9"><span class="no">[9]</span> Teks ayat Yunus 10:5 dan Ar-Rahman 55:5: <a href="https://quran.nu.or.id/yunus/5" rel="noopener">https://quran.nu.or.id/yunus/5</a> dan <a href="https://www.liputan6.com/quran/ar-rahman/5" rel="noopener">https://www.liputan6.com/quran/ar-rahman/5</a></li><li id="b3-ref-10"><span class="no">[10]</span> NU Online. <em>Ketentuan Waktu Shalat Fardhu</em>. <a href="https://nu.or.id/syariah/ketentuan-waktu-shalat-fardhu-R2kQo" rel="noopener">https://nu.or.id/syariah/ketentuan-waktu-shalat-fardhu-R2kQo</a></li><li id="b3-ref-11"><span class="no">[11]</span> Hadeethenc.com. <em>Hadis tentang gerhana matahari dan bulan</em> (diriwayatkan Abu Mas&#x27;ud al-Anshari; muttafaq &#x27;alaih). <a href="https://hadeethenc.com/id/browse/hadith/3101" rel="noopener">https://hadeethenc.com/id/browse/hadith/3101</a></li><li id="b3-ref-12"><span class="no">[12]</span> Sunnatullah. (2021, 21 Juli). Tata Cara Lengkap Shalat Gerhana Matahari. <em>NU Online</em>. <a href="https://nu.or.id/syariah/tata-cara-lengkap-shalat-gerhana-matahari-fJ6Xh" rel="noopener">https://nu.or.id/syariah/tata-cara-lengkap-shalat-gerhana-matahari-fJ6Xh</a></li><li id="b3-ref-13"><span class="no">[13]</span> NU Online. (2014, 27 Juni). <em>Rukyatul Hilal Cara Sah Menentukan Awal Ramadhan</em>. <a href="https://nu.or.id/syariah/rukyatul-hilal-cara-sah-menentukan-awal-ramadhan-nuCJZ" rel="noopener">https://nu.or.id/syariah/rukyatul-hilal-cara-sah-menentukan-awal-ramadhan-nuCJZ</a></li><li id="b3-ref-14"><span class="no">[14]</span> Millah, M. Z. (2025, 24 Februari). Melihat Lebih Dalam Kriteria Hilal NU dan Muhammadiyah. <em>NU Online</em>. <a href="https://nu.or.id/lapsus/melihat-lebih-dalam-kriteria-hilal-nu-dan-muhammadiyah-lLlVz" rel="noopener">https://nu.or.id/lapsus/melihat-lebih-dalam-kriteria-hilal-nu-dan-muhammadiyah-lLlVz</a></li><li id="b3-ref-15"><span class="no">[15]</span> detikHikmah. (2025, 30 Maret). <em>Lebaran 2025 Muhammadiyah Terakhir Pakai Hisab, Tahun Depan Mengacu KHGT</em>. <a href="https://www.detik.com/hikmah/khazanah/d-7848676/lebaran-2025-muhammadiyah-terakhir-pakai-hisab-tahun-depan-mengacu-khgt" rel="noopener">https://www.detik.com/hikmah/khazanah/d-7848676/lebaran-2025-muhammadiyah-terakhir-pakai-hisab-tahun-depan-mengacu-khgt</a></li><li id="b3-ref-16"><span class="no">[16]</span> Komisi Fatwa MUI. (2003, 16 Desember). <em>Keputusan Ijtima Ulama Komisi Fatwa se-Indonesia Tahun 2003 tentang Penetapan Awal Ramadhan, Syawal, dan Dzulhijjah</em>. <a href="https://fatwamui.com/storage/406/Ijtima&#x27;-Ulama-Tentang-Penetapan-Awal-Ramadhan-Syawal-dan-Dzulhijah.pdf" rel="noopener">https://fatwamui.com/storage/406/Ijtima&#x27;-Ulama-Tentang-Penetapan-Awal-Ramadhan-Syawal-dan-Dzulhijah.pdf</a></li><li id="b3-ref-17"><span class="no">[17]</span> NU Online. (2004, 21 Januari). <em>MUI: Tidak Ada lagi Perbedaan Penentuan Ramadhan, Syawal, Dzulhijah</em>. <a href="https://nu.or.id/warta/mui-tidak-ada-lagi-perbedaan-penentuan-ramadhan-syawal-dzulhijah-5OCoq" rel="noopener">https://nu.or.id/warta/mui-tidak-ada-lagi-perbedaan-penentuan-ramadhan-syawal-dzulhijah-5OCoq</a></li><li id="b3-ref-18"><span class="no">[18]</span> Komisi Fatwa MUI. (1980, 27 Juli). <em>Fatwa Nomor 8 Tahun 1980 (Munas II) tentang Penentuan Awal Ramadhan, Syawal, dan Zulhijjah</em>. <a href="https://fatwamui.com/storage/234/08.-Penentuan-Awal-Ramadhan,-Awal-Syawal-Idul-Fitri-Dan-Awal.pdf" rel="noopener">https://fatwamui.com/storage/234/08.-Penentuan-Awal-Ramadhan,-Awal-Syawal-Idul-Fitri-Dan-Awal.pdf</a></li><li id="b3-ref-19"><span class="no">[19]</span> Bushiri. (2024, 14 Juni). Puasa Arafah Tidak Harus Bareng dengan Wukuf Jamaah Haji, Ini Penjelasannya. <em>NU Online</em>. <a href="https://nu.or.id/syariah/puasa-arafah-tidak-harus-bareng-dengan-wukuf-jamaah-haji-ini-penjelasannya-pNWS3" rel="noopener">https://nu.or.id/syariah/puasa-arafah-tidak-harus-bareng-dengan-wukuf-jamaah-haji-ini-penjelasannya-pNWS3</a></li><li id="b3-ref-20"><span class="no">[20]</span> Majelis Ulama Indonesia. (2010, 1 Juli). <em>Fatwa Nomor 5 Tahun 2010 tentang Arah Kiblat</em>. <a href="https://fatwamui.com/storage/63/5.-Fatwa-Arah-Kiblatttt.pdf" rel="noopener">https://fatwamui.com/storage/63/5.-Fatwa-Arah-Kiblatttt.pdf</a></li><li id="b3-ref-21"><span class="no">[21]</span> NU Online. (2022, 25 April). <em>Hilal Awal Syawal di Indonesia Penuhi Kriteria Baru MABIMS</em>. <a href="https://nu.or.id/nasional/hilal-awal-syawal-di-indonesia-penuhi-kriteria-baru-mabims-hGq7f" rel="noopener">https://nu.or.id/nasional/hilal-awal-syawal-di-indonesia-penuhi-kriteria-baru-mabims-hGq7f</a></li><li id="b3-ref-22"><span class="no">[22]</span> NASA Science. <em>Why Do Eclipses Happen?</em> (diperbarui 4 November 2024). <a href="https://science.nasa.gov/eclipses/geometry/" rel="noopener">https://science.nasa.gov/eclipses/geometry/</a> ; dan <em>Why Don&#x27;t We Have a Solar Eclipse Every Month?</em> <a href="https://science.nasa.gov/resource/why-dont-we-have-a-solar-eclipse-every-month" rel="noopener">https://science.nasa.gov/resource/why-dont-we-have-a-solar-eclipse-every-month</a></li><li id="b3-ref-23"><span class="no">[23]</span> Ubab, A. J. (2023, 30 Maret). Tafsir Surat Al-Baqarah Ayat 189: Fungsi Bulan sebagai Penanda Waktu dalam Islam. <em>NU Online</em>. <a href="https://nu.or.id/tafsir/tafsir-surat-al-baqarah-ayat-189-fungsi-bulan-sebagai-penanda-waktu-dalam-islam-AywIl" rel="noopener">https://nu.or.id/tafsir/tafsir-surat-al-baqarah-ayat-189-fungsi-bulan-sebagai-penanda-waktu-dalam-islam-AywIl</a></li><li id="b3-ref-24"><span class="no">[24]</span> NU Online. (2010, 3 Juli). <em>MUI Akhirnya Ubah Pandangan Soal Arah Kiblat</em>. <a href="https://nu.or.id/warta/mui-akhirnya-ubah-pandangan-soal-arah-kiblat-sKRQZ" rel="noopener">https://nu.or.id/warta/mui-akhirnya-ubah-pandangan-soal-arah-kiblat-sKRQZ</a></li></ol><p><strong>Bacaan lanjut (buku; keberadaan judul dikenal, ketersediaan daring belum saya periksa)</strong>
+- Kementerian Agama RI. <em>Al-Qur'an dan Terjemahnya</em> (terjemahan resmi untuk kutipan ayat).
+- Khazin, M. <em>Ilmu Falak dalam Teori dan Praktik</em>. Buana Pustaka.
+- Azhari, S. <em>Ilmu Falak: Perjumpaan Khazanah Islam dan Sains Modern</em>. Suara Muhammadiyah.
+- Ilyas, M. <em>A Modern Guide to Astronomical Calculations of Islamic Calendar, Times &amp; Qibla</em>.
+- King, D. A. <em>In Synchrony with the Heavens</em> (Brill), untuk sejarah waktu salat dan kiblat.</p></section>
+<section id="b3-media-belajar"><h3>Media belajar</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Media</th>
+<th>Jenis</th>
+<th>Untuk memahami</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://svs.gsfc.nasa.gov/4310/">Moon Phases Loop</a>, NASA Scientific Visualization Studio</td>
+<td>Animasi</td>
+<td>Fase Bulan dan umur bulan Hijriah</td>
+</tr>
+<tr>
+<td><a href="https://science.nasa.gov/eclipses/geometry/">Why Do Eclipses Happen?</a>, NASA Science</td>
+<td>Halaman penjelasan</td>
+<td>Geometri gerhana</td>
+</tr>
+<tr>
+<td><a href="https://aa.usno.navy.mil/">Astronomical Applications</a>, U.S. Naval Observatory</td>
+<td>Alat daring</td>
+<td>Fase Bulan, gerhana, terbit-terbenam</td>
+</tr>
+<tr>
+<td><a href="https://ssd.jpl.nasa.gov/horizons/">Horizons System</a>, NASA JPL</td>
+<td>Alat daring</td>
+<td>Posisi Matahari dan Bulan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tautan NASA diambil dari daftar pustaka bab ini; tautan lain ditemukan lewat pencarian dan belum diperiksa isinya secara penuh.</p></section>
+</section>
+</article>
+</div>

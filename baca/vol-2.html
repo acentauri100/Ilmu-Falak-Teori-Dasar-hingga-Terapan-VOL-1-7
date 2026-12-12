@@ -1,0 +1,2553 @@
+<title>SamawatLab Volume 2: Matematika dan Fisika Falak</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Plus+Jakarta+Sans:wght@500;700;800&family=Amiri:wght@400;700&display=swap">
+<style>
+/* Tata letak: satu kolom baca ±40rem, daftar isi di sisi kiri pada layar lebar.
+   Teks utama rata kiri-kanan; ayat Arab rata kanan (RTL). Dipakai ulang untuk semua bab. */
+:root{
+  --bg:#f7f7fb; --paper:#ffffff; --fg:#1d1b2e; --muted:#5d5a73; --line:#dcdaea;
+  --head:#2b2478; --accent:#b3263e; --link:#3a4bb8; --soft:#eeedf8; --quote:#f1effc; --fig:#ffffff;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --arab:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f0e1a; --paper:#17162a; --fg:#e8e6f6; --muted:#a6a3c0; --line:#322f52;
+  --head:#b9b2ff; --accent:#ff7a8e; --link:#9fb0ff; --soft:#1f1d38; --quote:#1c1a36; --fig:#ffffff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f0e1a; --paper:#17162a; --fg:#e8e6f6; --muted:#a6a3c0; --line:#322f52;
+  --head:#b9b2ff; --accent:#ff7a8e; --link:#9fb0ff; --soft:#1f1d38; --quote:#1c1a36; --fig:#ffffff; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:1.0625rem;line-height:1.75;margin:0;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:62rem;margin:0 auto;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:2.5rem;padding-block:2rem 4rem}
+header.judul{grid-column:1/-1;padding:1.5rem 0 1.25rem;border-bottom:1px solid var(--line)}
+.eyebrow{font:700 .75rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .5rem}
+h1{font:800 clamp(1.9rem,5vw,2.8rem)/1.15 var(--sans);color:var(--head);margin:0 0 .75rem;text-wrap:balance}
+.meta{font:500 .8125rem var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:0}
+nav.toc{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto;font:500 .8125rem/1.4 var(--sans)}
+nav.toc h2{font:700 .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
+nav.toc ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+nav.toc li a{display:block;padding:.3rem .8rem;color:var(--fg);text-decoration:none}
+nav.toc li.sub a{padding-left:1.6rem;color:var(--muted);font-size:.78rem}
+nav.toc a:hover{color:var(--link)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(1.25rem,4vw,3rem);min-width:0}
+article p,article li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+article p{margin:0 0 1.1em}
+h2{font:800 1.55rem/1.25 var(--sans);color:var(--head);margin:3rem 0 1rem;padding-top:1.25rem;border-top:3px solid var(--accent);text-wrap:balance}
+section:first-of-type h2{margin-top:0;border-top:0;padding-top:0}
+h3{font:700 1.15rem/1.3 var(--sans);color:var(--head);margin:2rem 0 .6rem;text-wrap:balance}
+a{color:var(--link)} a.cite{text-decoration:none;font:600 .78em var(--sans);vertical-align:baseline;white-space:nowrap}
+ul,ol{padding-left:1.4rem;margin:0 0 1.2em} li{margin:.3em 0}
+em{font-style:italic}
+article img{max-width:100%;height:auto}
+figure{margin:1.75rem 0;text-align:center}
+figure img{width:100%;max-width:100%;height:auto;background:var(--fig);border:1px solid var(--line);border-radius:4px}
+figcaption{font:500 .8125rem/1.5 var(--sans);color:var(--muted);margin-top:.6rem;text-align:center}
+.tabel{overflow-x:auto;margin:1.4rem 0}
+table{border-collapse:collapse;width:100%;font:500 .875rem/1.5 var(--sans);min-width:30rem}
+th{background:var(--soft);color:var(--head);text-align:left}
+th,td{border:1px solid var(--line);padding:.55rem .75rem;vertical-align:top}
+td{text-align:left}
+.kutipan{background:var(--quote);border-inline-start:4px solid var(--head);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:0 4px 4px 0}
+.kutipan p{margin:.4em 0;font-size:.95rem}
+.kutipan p.label{font:700 .8rem var(--sans);color:var(--head);margin:0 0 .2rem;text-align:left}
+.kutipan.catatan{border-inline-start-color:var(--accent)}
+.ayat{direction:rtl;unicode-bidi:isolate;text-align:right;font:400 1.75rem/2.3 var(--arab);color:var(--fg);margin:.2rem 0 .5rem}
+pre,code{font:.85rem/1.6 ui-monospace,Menlo,Consolas,monospace}
+pre{background:var(--soft);padding:1rem;overflow-x:auto;border-radius:4px;margin:1.2rem 0}
+ol.pustaka{list-style:none;padding:0}
+ol.pustaka li{padding-left:2.6rem;text-indent:-2.6rem;font:400 .9rem/1.6 var(--serif);text-align:left;hyphens:manual;overflow-wrap:anywhere}
+.no{font:700 .8rem var(--sans);color:var(--head);display:inline-block;width:2.2rem;text-indent:0}
+p.ket{color:var(--muted);font:500 .85rem var(--sans)}
+h2:target,h3:target,li:target{scroll-margin-top:1rem}
+li:target{background:var(--soft)}
+@media (max-width:52rem){.wrap{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  nav.toc{position:static;max-height:none}nav.toc ul{columns:1}
+  article p,article li{hyphens:auto}.ayat{font-size:1.5rem}}
+
+.cover{padding:2rem 0 1.5rem;border-bottom:1px solid var(--line);grid-column:1/-1}
+.cover p{max-width:46rem}
+section.vol{margin:3.5rem 0 1rem;padding:2rem 0 .5rem;border-top:6px solid var(--head)}
+section.vol h1{margin:0}
+section.vol:first-of-type{margin-top:0;border-top:0;padding-top:0}
+section.bab{margin-top:3rem}
+section.bab>header.bab-h{padding-bottom:.8rem;border-bottom:3px solid var(--accent);margin-bottom:1.5rem}
+section.bab>header.bab-h h2{border:0;margin:0 0 .5rem;padding:0;font-size:2rem}
+section.bab h3{font:800 1.4rem/1.25 var(--sans);color:var(--head);margin:2.4rem 0 .8rem;padding-top:1rem;border-top:1px solid var(--line)}
+section.bab h4{font:700 1.08rem/1.3 var(--sans);color:var(--head);margin:1.6rem 0 .5rem}
+nav.toc li.v a{font-weight:800;color:var(--head);margin-top:.6rem;border-top:1px solid var(--line)}
+nav.toc{max-height:calc(100vh - 2rem)}
+.topnav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem .9rem;font:600 .9rem var(--sans);padding:.2rem 0 .8rem}
+.topnav a{color:var(--accent);text-decoration:none}.topnav a.on{font-weight:800;border-bottom:2px solid var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;grid-column:1/-1;margin:1rem 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:1rem;background:#fff}
+.card h3{margin:.2rem 0 .4rem;border:0;padding:0;font-size:1.1rem}.card a{color:var(--accent)}
+.card ul{margin:.4rem 0 0 1rem;padding:0;font-size:.9rem}
+</style>
+<div class="wrap">
+<nav class="topnav" aria-label="Navigasi"><a href="index.html">Beranda</a><a href="vol-1.html">Vol 1</a><a href="vol-2.html" class=on>Vol 2</a><a href="vol-3.html">Vol 3</a><a href="vol-4.html">Vol 4</a><a href="vol-5.html">Vol 5</a><a href="vol-6.html">Vol 6</a><a href="vol-7.html">Vol 7</a><a href="../index.html">Atlas Ilmu</a></nav><header class="cover"><p class="eyebrow">SamawatLab</p><h1>Volume 2: Matematika dan Fisika Falak</h1><p class="meta"><span>6 bab</span><span>Dibuat 2026-12-12</span><span>Status: draft; wajib ditinjau pakar</span></p></header>
+<nav class="toc"><h2>Isi</h2><ul><li><a href="#bab-4">Bab 4. Matematika Dasar</a></li><li><a href="#bab-5">Bab 5. Geometri</a></li><li><a href="#bab-6">Bab 6. Trigonometri</a></li><li><a href="#bab-7">Bab 7. Trigonometri Bola</a></li><li><a href="#bab-8">Bab 8. Fisika Astronomi</a></li><li><a href="#bab-9">Bab 9. Waktu dan Pengukuran</a></li></ul></nav>
+<article lang="id">
+<section class="bab" id="bab-4"><header class="bab-h"><p class="eyebrow">Volume 2 · Bab 4</p><h2>Matematika Dasar</h2><p class="meta"><span>Status: draft</span><span>Tingkat: pemula</span><span>Diperbarui 2026-11-24</span></p></header>
+<div class="kutipan catatan"><p><strong>Jenis bab:</strong> Matematika/fisika · <strong>Volume 2:</strong> Matematika dan Fisika Falak</p><p><strong>Disarankan sudah dibaca:</strong> [Bab 3](vol-1.html#bab-3) (Dasar Syariat dan Astronomi)</p><p>Angka dalam kurung siku, misalnya <a class="cite" href="#b4-ref-4">[4]</a>, merujuk ke <strong>Daftar Pustaka</strong> di akhir bab.</p><p><strong>Catatan penting:</strong> bab ini bekal hitung, bukan kuliah matematika lengkap. Definisi dan aturan diambil dari buku teks terbuka dan standar yang tercantum di daftar pustaka. Semua angka hasil hitung ditandai <em>hitungan saya</em> dan sudah dicek ulang; yang berasal dari sumber diberi nomor sitasi.</p></div>
+<section id="b4-ringkasan"><h3>Ringkasan</h3><p>Ilmu falak bekerja dengan angka: sudut, waktu, jarak, dan kecerlangan. Supaya angka itu tidak salah baca, kita perlu empat bekal. <strong>Pertama</strong>, cara menulis dan menghitung bilangan (bilangan, pecahan, desimal, pangkat, akar). <strong>Kedua</strong>, cara menyatakan hubungan antarbesaran (rasio, proporsi, aljabar, persamaan, fungsi). <strong>Ketiga</strong>, cara menulis angka yang sangat besar atau sangat kecil (notasi ilmiah, logaritma). <strong>Keempat</strong>, cara jujur tentang ketelitian: berapa angka yang boleh ditulis, apa arti pembulatan, dan apa beda <em>akurasi</em> dengan <em>presisi</em>.</p>
+<p>Bagian keempat paling sering terlewat. Azimut kiblat Semarang tertulis 294,4958° pada kalkulator, tetapi data masukannya (lintang dan bujur) hanya diketahui sampai beberapa desimal. Menulis tujuh digit memberi kesan ketelitian yang tidak dimiliki data. Bab ini mengajarkan cara menimbang hal itu.</p>
+<figure><img loading="lazy" alt="Peta isi bab: dari bilangan dasar, ke hubungan antarbesaran, ke skala besar-kecil, ke ketelitian." src="../assets/img/bab04/01-peta-bab.svg" /><figcaption>Gambar 4.1. Empat kelompok bekal hitung dalam bab ini dan hubungannya dengan hitungan falak.</figcaption></figure></section>
+<section id="b4-fondasi"><h3>Fondasi</h3><p>Bab ini hanya membutuhkan keterampilan hitung tingkat sekolah dasar–menengah. Tidak ada prasyarat astronomi, tetapi contoh-contohnya memakai data falak yang sudah muncul di Bab <a href="vol-1.html#bab-3">3</a> (misalnya azimut kiblat). Bab <a href="#bab-5">5</a> (Geometri) dan Bab <a href="#bab-6">6</a> (Trigonometri) akan memakai semua alat di sini.</p>
+<ul>
+<li><strong>Bilangan dan operasi</strong> sebagai bahasa dasar.</li>
+<li><strong>Satuan.</strong> Rasio hanya bermakna bila satuan dua besaran dibuat sama <a class="cite" href="#b4-ref-9">[9]</a>. Misalnya, jangan membandingkan derajat dengan jam sebelum diubah ke satuan yang sebanding.</li>
+<li><strong>Kebiasaan menulis jujur.</strong> Hasil ukur diperlakukan sebagai nilai dengan ketidakpastian, bukan angka mutlak <a class="cite" href="#b4-ref-1">[1]</a><a class="cite" href="#b4-ref-2">[2]</a>.</li>
+</ul></section>
+<section id="b4-komponen"><h3>Komponen</h3><p>Ada lima kelompok komponen. Tiap kelompok dibahas di bagian <em>Rumus</em> dan diringkas per istilah di bagian <em>Konsep</em>.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Kelompok</th>
+<th>Isi</th>
+<th>Dipakai di falak untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bilangan dan operasi</td>
+<td>bilangan, aritmatika, pecahan, desimal</td>
+<td>derajat-menit-detik, jam-menit</td>
+</tr>
+<tr>
+<td>Hubungan antarbesaran</td>
+<td>rasio, proporsi, aljabar, persamaan, fungsi, variabel, konstanta</td>
+<td>koreksi bujur, laju putar Bumi</td>
+</tr>
+<tr>
+<td>Pangkat dan akar</td>
+<td>pangkat, akar</td>
+<td>jarak, luas, aturan notasi ilmiah</td>
+</tr>
+<tr>
+<td>Skala besar-kecil</td>
+<td>notasi ilmiah, logaritma</td>
+<td>jarak astronomi, magnitudo bintang</td>
+</tr>
+<tr>
+<td>Ketelitian</td>
+<td>pembulatan, angka signifikan, error, toleransi, akurasi, presisi</td>
+<td>menulis hasil hisab dengan jujur</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b4-rumus"><h3>Rumus</h3><h4>1. Pecahan, desimal, dan konversi derajat</h4>
+<p>Pecahan adalah bilangan yang menggambarkan bagian dari suatu keseluruhan <a class="cite" href="#b4-ref-13">[13]</a>. Desimal adalah pecahan yang penyebutnya pangkat sepuluh: 0,03 = 3/100 dan 5,03 = 5 3/100 <a class="cite" href="#b4-ref-8">[8]</a>. Konversi <strong>derajat desimal</strong> ke <strong>derajat-menit-detik</strong> (°, ′, ″) memakai 1° = 60′ dan 1′ = 60″ (definisi pembagian sudut yang baku; bagian pecahnya dikalikan 60 dua kali):</p>
+<pre><code>d = bilangan bulat dari |x|
+m = bilangan bulat dari (|x| − d) × 60
+s = ((|x| − d) × 60 − m) × 60
+</code></pre>
+<p>Contoh lintang Semarang −6,9666° (hitungan saya): d = 6; 0,9666 × 60 = 57,996 → m = 57; 0,996 × 60 = 59,76 → s = 59,76″. Jadi 6° 57′ 59,76″ LS. Bujur 110,4203° menjadi 110° 25′ 13,08″ BT.</p>
+<h4>2. Rasio dan proporsi</h4>
+<p>Teks OpenStax membedakan dua hal: <em>rasio</em> membandingkan dua besaran yang satuannya sama, sedangkan <em>laju (rate)</em> membandingkan dua besaran berbeda satuan <a class="cite" href="#b4-ref-9">[9]</a>. Rasio a terhadap b ditulis a:b atau a/b. <strong>Proporsi</strong> adalah persamaan dua rasio, a/b = c/d dengan b dan d tidak nol, dan diuji dengan perkalian silang: a·d = b·c <a class="cite" href="#b4-ref-6">[6]</a>.</p>
+<p>Contoh dari sumber: x/63 = 4/7 → x = 63 × 4 / 7 = 36 <a class="cite" href="#b4-ref-6">[6]</a>.</p>
+<h4>3. Aljabar, persamaan, dan fungsi</h4>
+<p>Aljabar memakai huruf (variabel) untuk bilangan yang belum diketahui atau yang berubah, sehingga satu aturan berlaku bagi banyak angka. <strong>Persamaan</strong> menyatakan dua ekspresi bernilai sama; menyelesaikannya berarti mencari nilai variabel yang membuatnya benar. <strong>Fungsi</strong> adalah hubungan yang memberi tepat satu keluaran untuk setiap masukan; masukannya disebut variabel bebas dan keluarannya variabel terikat <a class="cite" href="#b4-ref-10">[10]</a>.</p>
+<p>Contoh fungsi falak (hitungan saya): selisih waktu lokal terhadap zona waktu. Bumi berputar 360° dalam sekitar 24 jam sehingga 15° per jam, yaitu 4 menit per derajat bujur. Maka koreksi waktu terhadap meridian zona (UTC+7 berpusat pada 105° BT) adalah</p>
+<pre><code>Δt(λ) = 4 menit/° × (λ − 105°)
+</code></pre>
+<p>Untuk Semarang, λ = 110,4203°: Δt = 4 × 5,4203 = 21,68 menit. Artinya, peristiwa yang di meridian 105° BT tampak pada jam tertentu terjadi sekitar 21,7 menit lebih awal di Semarang. Aturan ini hanya aproksimasi geometris; belum memperhitungkan persamaan waktu atau kebiasaan penetapan zona.</p>
+<h4>4. Pangkat, akar, dan notasi ilmiah</h4>
+<p>Untuk basis a dan bilangan bulat m, n <a class="cite" href="#b4-ref-11">[11]</a>:</p>
+<pre><code>a^m · a^n = a^(m+n)         a^m / a^n = a^(m−n)         (a^m)^n = a^(m·n)
+</code></pre>
+<p>Akar kuadrat adalah kebalikan pemangkatan dua: jika b² = a (b ≥ 0), maka b = √a. Contoh: √144 = 12 dan √2 ≈ 1,41421 (hitungan saya).</p>
+<p><strong>Notasi ilmiah</strong> menulis bilangan sebagai a × 10ⁿ dengan 1 ≤ a &lt; 10, yaitu satu digit di kiri titik desimal <a class="cite" href="#b4-ref-5">[5]</a>. Perkalian menjumlahkan pangkat dan pembagian mengurangkan pangkat: (3×10⁵)(2×10⁹) = 6×10¹⁴ dan 2,8×10² / 6,2×10⁵ = 4,52×10⁻⁴ <a class="cite" href="#b4-ref-5">[5]</a>.</p>
+<p>Satu satuan astronomi (1 au) kini ditetapkan tepat <strong>149 597 870 700 m</strong> oleh Resolusi B2 IAU 2012 <a class="cite" href="#b4-ref-3">[3]</a>. Dalam notasi ilmiah, 1 au = 1,495978707×10¹¹ m (konversi saya). Kecepatan cahaya c = 299 792 458 m/s tepat <a class="cite" href="#b4-ref-12">[12]</a>. Waktu tempuh cahaya Matahari–Bumi = 1 au / c = 499,0 detik ≈ 8,32 menit (hitungan saya).</p>
+<figure><img loading="lazy" alt="Tangga pangkat sepuluh dari jarak sehari-hari ke jarak Bumi–Matahari." src="../assets/img/bab04/02-pangkat-sepuluh.svg" /><figcaption>Gambar 4.2. Tangga pangkat sepuluh: setiap anak tangga adalah kelipatan sepuluh. Nilai 1 au dari <a class="cite" href="#b4-ref-3">[3]</a>; angka lain adalah ukuran bulat untuk pembanding.</figcaption></figure>
+<h4>5. Logaritma dan magnitudo</h4>
+<p>Logaritma basis b adalah kebalikan pemangkatan: log_b(bˣ) = x dan b^(log_b x) = x untuk x &gt; 0 <a class="cite" href="#b4-ref-7">[7]</a>. Sifat-sifatnya mengubah perkalian menjadi penjumlahan (log(xy) = log x + log y), pembagian menjadi pengurangan, dan pangkat menjadi perkalian <a class="cite" href="#b4-ref-7">[7]</a>. Contoh (hitungan saya): log₁₀ 1000 = 3; log₁₀(1 au dalam meter) ≈ 11,175.</p>
+<p>Dalam astronomi, logaritma muncul di skala magnitudo. Hipparchus (±150 SM) membagi bintang menjadi enam kelas kecerlangan; skala modern menetapkan <strong>5 magnitudo ≡ rasio kecerlangan tepat 100:1</strong>, sehingga selisih satu magnitudo ≈ 2,5 kali (100^0,2 = 2,512, hitungan saya) <a class="cite" href="#b4-ref-4">[4]</a>. Hubungannya:</p>
+<pre><code>m₁ − m₂ = 2,5 · log₁₀(b₂ / b₁)
+</code></pre>
+<p>m = magnitudo, b = kecerlangan (fluks cahaya). Contoh dari sumber: Sirius (−1,5) lebih terang dari bintang magnitudo 8,5 sebesar 10.000 kali <a class="cite" href="#b4-ref-4">[4]</a>. Sirius terhadap Polaris (2,0): 100^0,7 ≈ 25 kali (hitungan saya, selisih 3,5 magnitudo).</p>
+<figure><img loading="lazy" alt="Skala magnitudo: selisih lima magnitudo sama dengan perbandingan kecerlangan seratus kali." src="../assets/img/bab04/03-magnitudo.svg" /><figcaption>Gambar 4.3. Skala logaritmik magnitudo. Magnitudo yang lebih kecil berarti lebih terang. Nilai −1,5 dan 2,0 dari <a class="cite" href="#b4-ref-4">[4]</a>.</figcaption></figure>
+<h4>6. Angka signifikan, pembulatan, dan ketidakpastian</h4>
+<p>Digit terakhir yang ditulis adalah digit pertama yang sudah tidak pasti; nol penanda tempat bukan angka signifikan. Contoh: 0,053 punya 2 angka signifikan (AS) dan 10,053 punya 5 AS. Bilangan 1300 ambigu, dan perlu ditulis 1,3×10³, 1,30×10³, atau 1,300×10³ agar jelas jumlah AS-nya <a class="cite" href="#b4-ref-1">[1]</a>.</p>
+<p>Aturan hitung <a class="cite" href="#b4-ref-1">[1]</a>:</p>
+<ul>
+<li><strong>Perkalian dan pembagian:</strong> hasil memiliki AS sebanyak faktor yang AS-nya paling sedikit. Contoh: r = 1,2 m → A = πr² = 4,5 m² (2 AS). Hitungan saya: π × 1,2² = 4,5239, dibulatkan ke 4,5.</li>
+<li><strong>Penjumlahan dan pengurangan:</strong> hasil memiliki desimal sebanyak suku yang desimalnya paling sedikit. Contoh: 7,56 − 6,052 + 13,7 = 15,208 → <strong>15,2</strong> <a class="cite" href="#b4-ref-1">[1]</a>.</li>
+<li>Bilangan eksak dan faktor konversi tidak membatasi AS <a class="cite" href="#b4-ref-1">[1]</a>.</li>
+</ul>
+<p>Aturan pembulatan: digit buangan ≥ 5 → digit terakhir naik; contoh 18,379 → 18,38 <a class="cite" href="#b4-ref-8">[8]</a>.</p>
+<p>Ketidakpastian persen = (δA / A) × 100% <a class="cite" href="#b4-ref-1">[1]</a>. Contoh: 5,1 ± 0,3 lb ≈ 6% <a class="cite" href="#b4-ref-1">[1]</a>. Untuk perkalian, ketidakpastian persen kira-kira dijumlahkan: 4,00 m (2%) × 3,00 m (1%) → 12,0 m² ± 3%, yaitu ± 0,4 m² <a class="cite" href="#b4-ref-1">[1]</a>.</p>
+<h4>7. Akurasi, presisi, dan error</h4>
+<p>Menurut OpenStax, <em>akurasi</em> adalah seberapa dekat hasil ukur dengan nilai acuan, dan <em>presisi</em> adalah seberapa mirip hasil ukur berulang satu sama lain <a class="cite" href="#b4-ref-1">[1]</a>. Kamus metrologi internasional JCGM 200:2012 (VIM) merumuskannya serupa: akurasi (2.13) adalah kedekatan antara nilai kuantitas terukur dan nilai kuantitas sebenarnya; presisi (2.15) adalah kedekatan antara hasil ukur berulang; <strong>error pengukuran</strong> (2.16) adalah nilai terukur dikurangi nilai acuan <a class="cite" href="#b4-ref-2">[2]</a>. VIM juga membedakan error sistematis (2.17) dari error acak (2.19) <a class="cite" href="#b4-ref-2">[2]</a>.</p>
+<pre><code>error = nilai terukur − nilai acuan
+</code></pre>
+<figure><img loading="lazy" alt="Empat target: presisi dan akurasi dapat muncul sendiri-sendiri atau bersamaan." src="../assets/img/bab04/04-akurasi-presisi.svg" /><figcaption>Gambar 4.4. Akurasi dan presisi pada sasaran tembak. Skema orisinal SamawatLab berdasarkan definisi <a class="cite" href="#b4-ref-1">[1]</a><a class="cite" href="#b4-ref-2">[2]</a>.</figcaption></figure></section>
+<section id="b4-contoh-hitung"><h3>Contoh hitung</h3><p><strong>Masalah.</strong> Berapa azimut kiblat Semarang, dan berapa angka yang pantas ditulis?</p>
+<p><strong>Masukan.</strong> Semarang: lintang φ = −6,9666° (LS), bujur λ = 110,4203° BT. Ka'bah: φk = 21,4225° LU, λk = 39,8262° BT (koordinat sama seperti Bab <a href="vol-1.html#bab-3">3</a>).</p>
+<p><strong>Metode.</strong> Rumus azimut kiblat dari Bab <a href="vol-1.html#bab-3">3</a>: Q = atan2(sin Δλ, cos φx · tan φk − sin φx · cos Δλ), Δλ = λk − λx.</p>
+<p><strong>Hasil hitung ().</strong> Q = 294,4958° dari utara searah jarum jam (hitungan saya).</p>
+<p><strong>Uji sensitivitas.</strong> Dengan menggeser masukan secara wajar (hitungan saya):</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Masukan</th>
+<th>Azimut</th>
+<th>Selisih</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lat −6,9666°, bujur 110,4203°</td>
+<td>294,4958°</td>
+<td>acuan</td>
+</tr>
+<tr>
+<td>bujur dibulatkan 110,42°</td>
+<td>294,4959°</td>
+<td>0,00007°</td>
+</tr>
+<tr>
+<td>lintang −7,0°, bujur 110,4°</td>
+<td>294,5088°</td>
+<td>0,013°</td>
+</tr>
+<tr>
+<td>lintang −7,0°, bujur 110,0°</td>
+<td>294,6031°</td>
+<td>0,107°</td>
+</tr>
+<tr>
+<td>bujur +0,1° (lat tetap)</td>
+<td>—</td>
+<td>−0,0233°</td>
+</tr>
+<tr>
+<td>lintang +0,1° (bujur tetap)</td>
+<td>—</td>
+<td>−0,0248°</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Interpretasi.</strong> Menggeser bujur atau lintang sebesar 0,1° (± 11 km di permukaan Bumi, karena 1° ≈ 111,2 km dengan anggapan Bumi bola berjari-jari 6371 km; hitungan saya, nilai jari-jari lazim dan belum dirujuk ke sumber di bab ini) hanya mengubah azimut sekitar 0,02°. Jadi menuliskan <strong>294,50°</strong> sudah cukup untuk kebanyakan keperluan; angka ke-4 desimal tidak bermakna bila lintang dan bujur hanya dikenal sampai 0,1°. Penentuan arah di lapangan jauh lebih kasar daripada selisih ini.</p>
+<p><strong>Validasi.</strong> Jawaban cocok dengan angka di Bab <a href="vol-1.html#bab-3">3</a> (≈ 294,50°). Pemeriksaan kemasukakalan: azimut di antara barat (270°) dan barat laut (315°), sesuai kenyataan bahwa kiblat dari Jawa agak ke utara dari barat.</p>
+<figure><img loading="lazy" alt="Uji sensitivitas: pergeseran bujur atau lintang membuat azimut bergeser sangat sedikit." src="../assets/img/bab04/05-sensitivitas.svg" /><figcaption>Gambar 4.5. Sensitivitas azimut kiblat Semarang terhadap pembulatan masukan. Semua nilai hitungan saya ().</figcaption></figure></section>
+<section id="b4-perhitungan-langkah-demi-langkah"><h3>Perhitungan langkah demi langkah</h3><p>Rantai ini memakai satu masukan nyata, koordinat <strong>Semarang</strong>, dan memperlihatkan empat alat Bab 4 bekerja berurutan: konversi derajat, fungsi linear, pangkat/notasi ilmiah, dan angka signifikan. Semua angka dihitung langsung dari rumus bab ini (bukan diketik tangan).</p>
+<h4>Langkah 0. Masukan</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lintang φ</td>
+<td>−6,9666° (negatif = Selatan)</td>
+</tr>
+<tr>
+<td>bujur λ</td>
+<td>110,4203° BT</td>
+</tr>
+<tr>
+<td>meridian zona WIB</td>
+<td>105°</td>
+</tr>
+<tr>
+<td>1° busur di khatulistiwa</td>
+<td>111,32 km (Bab <a href="vol-3.html#bab-12">12</a>, bola)</td>
+</tr>
+<tr>
+<td>1 au</td>
+<td>149 597 870 700 m</td>
+</tr>
+<tr>
+<td>c</td>
+<td>299 792 458 m/s</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 1. Derajat desimal → derajat-menit-detik</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>φ1</td>
+<td>d = bagian bulat |x|</td>
+<td>|−6,9666|</td>
+<td>d = 6°</td>
+</tr>
+<tr>
+<td>φ2</td>
+<td>m = bagian bulat dari (|x| − d) × 60</td>
+<td>(6,9666 − 6) × 60 = 57,9960</td>
+<td>m = 57′</td>
+</tr>
+<tr>
+<td>φ3</td>
+<td>s = ((|x| − d) × 60 − m) × 60</td>
+<td>(57,9960 − 57) × 60</td>
+<td>s = 59,76″</td>
+</tr>
+<tr>
+<td>φ4</td>
+<td>gabungkan</td>
+<td>6° 57′ 59,76″ LS</td>
+<td><strong>6° 57′ 59,76″ LS</strong></td>
+</tr>
+<tr>
+<td>λ1</td>
+<td>d = bagian bulat |x|</td>
+<td>|110,4203|</td>
+<td>d = 110°</td>
+</tr>
+<tr>
+<td>λ2</td>
+<td>m = bagian bulat dari (|x| − d) × 60</td>
+<td>(110,4203 − 110) × 60 = 25,2180</td>
+<td>m = 25′</td>
+</tr>
+<tr>
+<td>λ3</td>
+<td>s = ((|x| − d) × 60 − m) × 60</td>
+<td>(25,2180 − 25) × 60</td>
+<td>s = 13,08″</td>
+</tr>
+<tr>
+<td>λ4</td>
+<td>gabungkan</td>
+<td>110° 25′ 13,08″ BT</td>
+<td><strong>110° 25′ 13,08″ BT</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pemeriksaan balik: 6 + 57/60 + 59,76/3600 = 6,966600° (harus 6,966600).</p>
+<h4>Langkah 2. Fungsi linear: koreksi waktu terhadap meridian zona</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>Bumi berputar 360° dalam 24 jam</td>
+<td>360° ÷ 24 jam</td>
+<td>15° per jam = 4 menit per derajat</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>Δλ = λ − 105°</td>
+<td>110,4203 − 105</td>
+<td>Δλ = 5,4203°</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>Δt(λ) = 4 menit/° × Δλ</td>
+<td>4 × 5,4203</td>
+<td>Δt = 21,6812 menit = 1300,87 detik</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>dalam jam: Δt/60</td>
+<td>21,6812 ÷ 60</td>
+<td>0,361353 jam</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 3. Dari menit ke kilometer (proporsi dan trigonometri sederhana)</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>panjang busur sejajar khatulistiwa = Δλ × 111,32</td>
+<td>5,4203 × 111,32</td>
+<td>603,388 km</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>kecilkan dengan cos φ (paralel lebih pendek)</td>
+<td>cos(6,9666°) = 0,992617; 603,388 × 0,992617</td>
+<td><strong>598,93 km</strong></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>km per menit waktu</td>
+<td>598,93 ÷ 21,6812</td>
+<td>27,62 km/menit</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 4. Pangkat dan notasi ilmiah: waktu cahaya Matahari–Bumi</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>1 au dalam notasi ilmiah</td>
+<td>149 597 870 700 m</td>
+<td>1,495978707 × 10¹¹ m</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>t = jarak ÷ c</td>
+<td>1,495978707×10¹¹ ÷ 2,99792458×10⁸ (pangkat dikurangkan: 10¹¹⁻⁸ = 10³)</td>
+<td>t = 499,005 s</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>ke menit</td>
+<td>499,005 ÷ 60</td>
+<td>8,3167 menit ≈ 8,32 menit</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 5. Angka signifikan dan ketidakpastian</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>A = π r² dengan r = 1,2 m (2 AS)</td>
+<td>π × 1,2² = 3,141593 × 1,44</td>
+<td>A = 4,5239 m²</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>bulatkan ke 2 AS (faktor paling sedikit AS)</td>
+<td>4,5239</td>
+<td><strong>4,5 m²</strong></td>
+</tr>
+<tr>
+<td>G3</td>
+<td>bulatkan Δt dari Langkah 2 ke menit terdekat</td>
+<td>21,6812 menit</td>
+<td>22 menit; galat pembulatan 19,1 detik (maks. 30 detik)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 6. Pemeriksaan hasil</h4>
+<ul>
+<li>Koreksi bujur Semarang 21,68 menit sama dengan suku (λz − λ)/15 pada Zuhur Bab <a href="vol-5.html#bab-31">31</a>: (105 − 110,4203)/15 = −0,36135 jam = −21,6812 menit (tanda negatif: Semarang di timur meridian zona, jadi Zuhur lebih awal).</li>
+<li>Konversi DMS dibalik kembali (Langkah 1) dan cocok sampai 6 desimal.</li>
+<li>Cahaya Matahari 499,005 s sama dengan nilai Bab 4 (8,32 menit) dan dengan definisi IAU 2012.</li>
+</ul>
+<p><strong>Hasil bab:</strong> Semarang 6° 57′ 59,76″ LS, 110° 25′ 13,08″ BT; koreksi bujur <strong>21,68 menit</strong> (≈ 598,9 km ke timur meridian zona); 1 au ditempuh cahaya dalam 499,0 detik.</p></section>
+<section id="b4-kegunaan-rumus-di-bab-lain"><h3>Kegunaan rumus di bab lain</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Rumus / hasil</th>
+<th>Berasal dari (sebelum)</th>
+<th>Dipakai di (sesudah)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DMS ↔ derajat desimal</td>
+<td>Bab 4 (pecahan, desimal, dan basis 60 untuk sudut)</td>
+<td>Bab <a href="vol-3.html#bab-12">12</a> (lintang dan bujur dalam kedua bentuk), Bab <a href="vol-4.html#bab-18">18</a> (komponen perhitungan kiblat memakai koordinat), dan Bab <a href="vol-5.html#bab-37">37</a> (masukan lokasi algoritma)</td>
+</tr>
+<tr>
+<td>Δt = 4 menit/° × Δλ</td>
+<td>Konsep rotasi 15°/jam (Bab 4, dasar sudut dan waktu)</td>
+<td>Bab <a href="#bab-9">9</a> (zona waktu), Bab <a href="vol-5.html#bab-31">31</a> (suku (λz − λ)/15 pada Zuhur dan jarak ihtiyat ≈ 27,6 km per menit), Bab <a href="vol-5.html#bab-39">39</a> (satu zona waktu mencakup banyak bujur)</td>
+</tr>
+<tr>
+<td>Pangkat 10 dan notasi ilmiah</td>
+<td>Bab 4</td>
+<td>Bab <a href="#bab-8">8</a> (kecepatan cahaya dan konstanta fisika), Bab <a href="vol-3.html#bab-16">16</a> (satuan astronomi), Bab 41 (jarak dan periode Bulan)</td>
+</tr>
+<tr>
+<td>Angka signifikan dan pembulatan</td>
+<td>Bab 4</td>
+<td>Bab <a href="vol-5.html#bab-30">30</a> (pembulatan sebagai parameter), Bab <a href="vol-5.html#bab-37">37</a> dan <a href="vol-5.html#bab-39">39</a> (galat pembulatan ±30 detik), Bab <a href="vol-5.html#bab-40">40</a> (tabel jadwal)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b4-masalah-dan-keterbatasan"><h3>Masalah dan keterbatasan</h3><ul>
+<li><strong>Presisi palsu.</strong> Menulis 294,495785° tampak teliti, padahal data masukan jauh lebih kasar (<em>fakta</em>: aturan AS <a class="cite" href="#b4-ref-1">[1]</a>).</li>
+<li><strong>Pembulatan berantai.</strong> Membulatkan di tiap langkah menumpuk galat. Praktik yang baik: tahan beberapa digit cadangan selama menghitung, bulatkan hanya di hasil akhir (<em>praktik umum</em>, bukan kutipan dari sumber di bab ini).</li>
+<li><strong>Akurat tidak berarti presisi, dan sebaliknya.</strong> Alat yang presisi tetapi miring (error sistematis) memberi hasil berdekatan yang semuanya meleset <a class="cite" href="#b4-ref-1">[1]</a><a class="cite" href="#b4-ref-2">[2]</a>.</li>
+<li><strong>Bilangan 1300 yang ambigu.</strong> Tanpa notasi ilmiah, jumlah AS tidak jelas <a class="cite" href="#b4-ref-1">[1]</a>.</li>
+<li><strong>Derajat desimal vs DMS.</strong> Salah membagi 60 adalah galat umum: 0,5° = 30′, bukan 50′ (hitungan saya).</li>
+<li><strong>Istilah toleransi.</strong> Kata <em>toleransi</em> tidak didefinisikan di VIM <a class="cite" href="#b4-ref-2">[2]</a>. Pemakaian di bab ini adalah <strong>penjelasan penulis</strong>: batas selisih yang masih diterima untuk suatu keperluan, bergantung pada keperluan itu. Rujukan baku untuk istilah ini perlu ditambahkan.</li>
+</ul></section>
+<section id="b4-penerapan"><h3>Penerapan</h3><ul>
+<li><strong>Menulis hasil hisab.</strong> Azimut, tinggi Matahari, dan waktu salat ditulis pada ketelitian yang sesuai dengan data masukan.</li>
+<li><strong>Skala astronomi.</strong> Jarak (au), massa, dan waktu cahaya memakai notasi ilmiah <a class="cite" href="#b4-ref-3">[3]</a><a class="cite" href="#b4-ref-5">[5]</a><a class="cite" href="#b4-ref-12">[12]</a>.</li>
+<li><strong>Kecerlangan benda langit.</strong> Magnitudo adalah skala logaritmik; membandingkan dua bintang atau menaksir terlihatnya hilal memakai selisih magnitudo <a class="cite" href="#b4-ref-4">[4]</a>.</li>
+<li><strong>Koreksi bujur.</strong> Proporsi 4 menit per derajat dipakai pada konversi waktu lokal dan jadwal salat.</li>
+<li><strong>Memeriksa alat.</strong> Presisi dan akurasi dipakai untuk menilai teodolit, kompas, atau aplikasi kiblat.</li>
+</ul></section>
+<section id="b4-topik-lanjutan"><h3>Topik lanjutan</h3><ul>
+<li><strong>Analisis error lengkap.</strong> Taylor menyajikan perambatan ketidakpastian, galat acak dan sistematis, serta statistik pengukuran berulang (<em>An Introduction to Error Analysis</em>; buku, belum dibuka di sesi ini).</li>
+<li><strong>Algoritma astronomi.</strong> Meeus (<em>Astronomical Algorithms</em>, edisi 2) memuat prosedur hitung yang tegas soal digit yang dipertahankan (buku, belum dibuka di sesi ini).</li>
+<li><strong>Logaritma basis bebas.</strong> Perubahan basis dan logaritma natural dipakai pada kalkulus, Bab <a href="#bab-8">8</a> dan seterusnya.</li>
+<li><strong>Konstanta Gauss dan definisi lama au.</strong> Sebelum 2012 au didefinisikan lewat konstanta Gauss k = 0,01720209895 <a class="cite" href="#b4-ref-3">[3]</a>.</li>
+</ul></section>
+<section id="b4-cek-pemahaman"><h3>Cek pemahaman</h3><p><strong>Soal</strong></p>
+<ol>
+<li>Tulis 0,00347 dalam notasi ilmiah, dan sebutkan jumlah angka signifikannya.</li>
+<li>Berapa banyak angka signifikan pada 10,053, pada 0,053, dan pada 1300? Bagaimana menghilangkan ambiguitas pada 1300?</li>
+<li>Hitung 7,56 − 6,052 + 13,7 dengan aturan angka signifikan.</li>
+<li>Ubah lintang −6,2088° (Jakarta) menjadi derajat-menit-detik.</li>
+<li>Bintang A bermagnitudo 1,0 dan B bermagnitudo 6,0. Berapa kali A lebih terang dari B?</li>
+<li>Hasil ukur: 5,1 ± 0,3 cm. Berapa ketidakpastian persennya?</li>
+<li>Lima pengukuran sudut yang sama memberi 30,1°, 30,0°, 30,1°, 30,2°, 30,1°, sedangkan nilai acuannya 28,0°. Apakah pengukuran ini presisi, akurat, keduanya, atau tidak keduanya?</li>
+</ol>
+<p><strong>Kunci jawaban</strong></p>
+<ol>
+<li>3,47×10⁻³; tiga angka signifikan (nol di depan hanya penanda tempat) <a class="cite" href="#b4-ref-5">[5]</a><a class="cite" href="#b4-ref-1">[1]</a>.</li>
+<li>10,053 → 5 AS; 0,053 → 2 AS; 1300 ambigu: tulis 1,3×10³ (2 AS), 1,30×10³ (3 AS), atau 1,300×10³ (4 AS) <a class="cite" href="#b4-ref-1">[1]</a>.</li>
+<li>7,56 − 6,052 + 13,7 = 15,208, dibulatkan ke satu desimal (suku 13,7) → <strong>15,2</strong> <a class="cite" href="#b4-ref-1">[1]</a>.</li>
+<li>6,2088 → d = 6; 0,2088 × 60 = 12,528 → m = 12; 0,528 × 60 = 31,68″ → <strong>6° 12′ 31,68″ LS</strong> (hitungan saya, diperiksa).</li>
+<li>Selisih 5 magnitudo = rasio 100 → <strong>100 kali</strong> <a class="cite" href="#b4-ref-4">[4]</a>.</li>
+<li>0,3 / 5,1 × 100% ≈ <strong>5,9%</strong>, yaitu sekitar 6% <a class="cite" href="#b4-ref-1">[1]</a>.</li>
+<li><strong>Presisi</strong> (hasil saling dekat) tetapi <strong>tidak akurat</strong> (jauh dari 28,0°); ada error sistematis sekitar +2° <a class="cite" href="#b4-ref-1">[1]</a><a class="cite" href="#b4-ref-2">[2]</a>.</li>
+</ol>
+<p>Saran topik berikutnya: Bab <a href="#bab-5">5</a> Geometri.</p></section>
+<section id="b4-media-belajar"><h3>Media belajar</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Media</th>
+<th>Jenis</th>
+<th>Untuk memahami</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures">University Physics Vol. 1, §1.6 Significant Figures</a>, OpenStax</td>
+<td>Buku teks terbuka</td>
+<td>Akurasi, presisi, angka signifikan</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/astronomy/pages/c-scientific-notation">Astronomy 2e, Appendix C: Scientific Notation</a>, OpenStax</td>
+<td>Buku teks terbuka</td>
+<td>Notasi ilmiah dalam astronomi</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/astronomy/pages/17-1-the-brightness-of-stars">The Brightness of Stars</a>, OpenStax Astronomy</td>
+<td>Buku teks terbuka</td>
+<td>Skala magnitudo</td>
+</tr>
+<tr>
+<td><a href="https://www.iso.org/sites/JCGM/VIM/JCGM_200e_FILES/MAIN_JCGM_200e/02_e.html">International Vocabulary of Metrology (VIM)</a>, JCGM</td>
+<td>Standar istilah</td>
+<td>Akurasi, presisi, error</td>
+</tr>
+</tbody>
+</table></div>
+<p>Semua tautan di atas berasal dari sumber yang dibuka dan dibaca untuk bab ini.</p></section>
+<section id="b4-konsep"><h3>Konsep</h3><h4>Bilangan</h4>
+<p>Bilangan adalah lambang untuk menyatakan banyak atau ukuran. Dalam falak, bilangan bulat dipakai menghitung hari dan bulan, bilangan desimal untuk sudut dan jarak. Bab ini mengasumsikan pembaca sudah mengenal bilangan bulat, pecahan, dan desimal; yang ditekankan adalah cara menuliskannya dengan jujur.</p>
+<h4>Operasi aritmatika</h4>
+<p>Operasi aritmatika adalah penjumlahan, pengurangan, perkalian, dan pembagian. Urutan pengerjaan (kali dan bagi dahulu, lalu tambah dan kurang; tanda kurung lebih dahulu) menentukan hasil. Aturan angka signifikan berbeda untuk penjumlahan (desimal) dan perkalian (angka signifikan) <a class="cite" href="#b4-ref-1">[1]</a>.</p>
+<h4>Pecahan</h4>
+<p>Pecahan adalah bilangan yang menggambarkan bagian dari suatu keseluruhan <a class="cite" href="#b4-ref-13">[13]</a>. Di falak, pecahan muncul pada menit dan detik busur serta pada rasio seperti 15°/jam.</p>
+<h4>Desimal</h4>
+<p>Desimal adalah pecahan yang penyebutnya pangkat sepuluh dan dituliskan dengan nilai tempat; 0,03 = 3/100 <a class="cite" href="#b4-ref-8">[8]</a>. Koordinat biasanya diberikan dalam derajat desimal atau derajat-menit-detik dan keduanya harus bisa dikonversi.</p>
+<h4>Rasio</h4>
+<p>Rasio membandingkan dua bilangan atau dua besaran yang satuannya sama, ditulis a:b atau a/b; bila satuannya berbeda, hasilnya disebut laju (rate) <a class="cite" href="#b4-ref-9">[9]</a>. Rasio kecerlangan 100:1 untuk 5 magnitudo adalah contoh dari astronomi <a class="cite" href="#b4-ref-4">[4]</a>.</p>
+<h4>Proporsi</h4>
+<p>Proporsi adalah persamaan dua rasio, a/b = c/d, diuji dengan perkalian silang <a class="cite" href="#b4-ref-6">[6]</a>. Contoh falak: 360° per 24 jam sebanding dengan x° per 1 jam sehingga x = 15°.</p>
+<h4>Aljabar</h4>
+<p>Aljabar memakai lambang (biasanya huruf) untuk bilangan, sehingga satu aturan dapat berlaku untuk banyak angka. Rumus falak seperti azimut kiblat adalah ekspresi aljabar dari lintang dan bujur.</p>
+<h4>Persamaan</h4>
+<p>Persamaan menyatakan dua ekspresi bernilai sama; menyelesaikannya berarti mencari nilai variabel yang membuat pernyataan benar. Contoh: x/63 = 4/7 menghasilkan x = 36 <a class="cite" href="#b4-ref-6">[6]</a>.</p>
+<h4>Fungsi</h4>
+<p>Fungsi adalah relasi yang setiap masukannya menghasilkan tepat satu keluaran; masukan disebut variabel bebas dan keluaran variabel terikat <a class="cite" href="#b4-ref-10">[10]</a>. Contoh: Δt(λ) = 4 × (λ − 105) menit adalah fungsi bujur.</p>
+<h4>Variabel</h4>
+<p>Variabel adalah lambang yang nilainya dapat berubah atau belum diketahui. Pada f(2) = 1, angka 2 adalah masukan (variabel bebas) dan 1 adalah keluaran (variabel terikat) <a class="cite" href="#b4-ref-10">[10]</a>.</p>
+<h4>Konstanta</h4>
+<p>Konstanta adalah besaran bernilai tetap. Kecepatan cahaya c = 299 792 458 m/s dan 1 au = 149 597 870 700 m adalah nilai tepat menurut definisi <a class="cite" href="#b4-ref-12">[12]</a><a class="cite" href="#b4-ref-3">[3]</a>. Konstanta fisika yang dihitung dari eksperimen, bukan didefinisikan, selalu memiliki ketidakpastian.</p>
+<h4>Pangkat</h4>
+<p>Pangkat menyatakan perkalian berulang: x³ = x·x·x. Aturan dasarnya aᵐ·aⁿ = aᵐ⁺ⁿ, aᵐ/aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐⁿ <a class="cite" href="#b4-ref-11">[11]</a>.</p>
+<h4>Akar</h4>
+<p>Akar adalah kebalikan pangkat: bila b² = a dan b ≥ 0 maka b = √a. √144 = 12 dan √2 ≈ 1,41421 (hitungan saya).</p>
+<h4>Logaritma</h4>
+<p>Logaritma basis b adalah kebalikan pemangkatan: log_b(bˣ) = x <a class="cite" href="#b4-ref-7">[7]</a>. Logaritma mengubah perkalian menjadi penjumlahan dan dipakai pada skala magnitudo <a class="cite" href="#b4-ref-4">[4]</a>.</p>
+<h4>Notasi ilmiah</h4>
+<p>Notasi ilmiah menulis bilangan sebagai a × 10ⁿ dengan satu digit di kiri titik desimal <a class="cite" href="#b4-ref-5">[5]</a>. Jarak Bumi–Matahari ≈ 1,5×10¹¹ m <a class="cite" href="#b4-ref-5">[5]</a>; nilai tepat 1 au = 1,495978707×10¹¹ m <a class="cite" href="#b4-ref-3">[3]</a>.</p>
+<h4>Pembulatan</h4>
+<p>Pembulatan mengganti bilangan dengan bilangan yang lebih pendek. Digit buangan ≥ 5 menaikkan digit terakhir: 18,379 → 18,38 <a class="cite" href="#b4-ref-8">[8]</a>.</p>
+<h4>Angka signifikan</h4>
+<p>Angka signifikan adalah digit yang bermakna dalam hasil ukur; digit terakhir adalah digit pertama yang tidak pasti, dan nol penanda tempat tidak dihitung <a class="cite" href="#b4-ref-1">[1]</a>.</p>
+<h4>Error</h4>
+<p>Error pengukuran adalah nilai terukur dikurangi nilai acuan; dapat bersifat sistematis atau acak <a class="cite" href="#b4-ref-2">[2]</a>.</p>
+<h4>Toleransi</h4>
+<p>Toleransi dipakai di bab ini sebagai batas selisih yang masih diterima untuk suatu keperluan. Definisi ini adalah penjelasan penulis dan belum dirujuk ke standar (istilah ini tidak terdapat pada VIM <a class="cite" href="#b4-ref-2">[2]</a>).</p>
+<h4>Akurasi</h4>
+<p>Akurasi adalah kedekatan hasil ukur dengan nilai acuan atau nilai sebenarnya <a class="cite" href="#b4-ref-1">[1]</a><a class="cite" href="#b4-ref-2">[2]</a>.</p>
+<h4>Presisi</h4>
+<p>Presisi adalah kedekatan antar-hasil ukur pada pengukuran berulang; terkait dengan ketidakpastian <a class="cite" href="#b4-ref-1">[1]</a><a class="cite" href="#b4-ref-2">[2]</a>.</p></section>
+<section id="b4-topik-terkait"><h3>Topik terkait</h3><p>Bab dan topik yang paling dekat dengan pembahasan ini. Yang bertaut dapat dibuka langsung; yang tanpa tautan belum ditulis atau belum punya bab tersendiri.</p>
+<ul>
+<li><strong>Sebaiknya dibaca lebih dulu:</strong> <a href="vol-1.html#bab-3">Bab 3: Dasar Syariat dan Astronomi</a></li>
+<li><strong>Metode yang dipakai:</strong> Analisis Error</li>
+<li><strong>Topik yang berkaitan:</strong> <a href="#bab-5">Bab 5: Geometri</a></li>
+<li><strong>Dipakai untuk:</strong> <a href="#bab-6">Bab 6: Trigonometri</a>; Arah Kiblat; Skala Magnitudo</li>
+</ul></section>
+<section id="b4-referensi"><h3>Referensi</h3><ol class="pustaka"><li id="b4-ref-1"><span class="no">[1]</span> OpenStax. <em>University Physics Volume 1, §1.6 Significant Figures</em>. <a href="https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures" rel="noopener">https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures</a></li><li id="b4-ref-2"><span class="no">[2]</span> JCGM 200:2012. <em>International Vocabulary of Metrology (VIM), 3rd ed., §2 Measurement</em>. <a href="https://www.iso.org/sites/JCGM/VIM/JCGM_200e_FILES/MAIN_JCGM_200e/02_e.html" rel="noopener">https://www.iso.org/sites/JCGM/VIM/JCGM_200e_FILES/MAIN_JCGM_200e/02_e.html</a></li><li id="b4-ref-3"><span class="no">[3]</span> IAU. <em>Resolution B2 on the re-definition of the astronomical unit of length</em> (XXVIII General Assembly, Beijing, 2012). <a href="https://syrte.obspm.fr/IAU_resolutions/IAUResol_2012_0.html" rel="noopener">https://syrte.obspm.fr/IAU_resolutions/IAUResol_2012_0.html</a></li><li id="b4-ref-4"><span class="no">[4]</span> OpenStax. <em>Astronomy 2e, 17.1 The Brightness of Stars</em>. <a href="https://openstax.org/books/astronomy/pages/17-1-the-brightness-of-stars" rel="noopener">https://openstax.org/books/astronomy/pages/17-1-the-brightness-of-stars</a></li><li id="b4-ref-5"><span class="no">[5]</span> OpenStax. <em>Astronomy, Appendix C: Scientific Notation</em>. <a href="https://openstax.org/books/astronomy/pages/c-scientific-notation" rel="noopener">https://openstax.org/books/astronomy/pages/c-scientific-notation</a></li><li id="b4-ref-6"><span class="no">[6]</span> OpenStax. <em>Prealgebra 2e, 6.5 Solve Proportions and their Applications</em>. <a href="https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications" rel="noopener">https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications</a></li><li id="b4-ref-7"><span class="no">[7]</span> OpenStax. <em>Algebra and Trigonometry 2e, 6.5 Logarithmic Properties</em>. <a href="https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-5-logarithmic-properties" rel="noopener">https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-5-logarithmic-properties</a></li><li id="b4-ref-8"><span class="no">[8]</span> OpenStax. <em>Prealgebra, 5.1 Decimals</em>. <a href="https://openstax.org/books/prealgebra/pages/5-1-decimals" rel="noopener">https://openstax.org/books/prealgebra/pages/5-1-decimals</a></li><li id="b4-ref-9"><span class="no">[9]</span> OpenStax. <em>Prealgebra, 5.6 Ratios and Rate</em>. <a href="https://openstax.org/books/prealgebra/pages/5-6-ratios-and-rate" rel="noopener">https://openstax.org/books/prealgebra/pages/5-6-ratios-and-rate</a></li><li id="b4-ref-10"><span class="no">[10]</span> OpenStax. <em>College Algebra, 3.1 Functions and Function Notation</em>. <a href="https://openstax.org/books/college-algebra/pages/3-1-functions-and-function-notation" rel="noopener">https://openstax.org/books/college-algebra/pages/3-1-functions-and-function-notation</a></li><li id="b4-ref-11"><span class="no">[11]</span> OpenStax. <em>College Algebra, 1.2 Exponents and Scientific Notation</em>. <a href="https://openstax.org/books/college-algebra/pages/1-2-exponents-and-scientific-notation" rel="noopener">https://openstax.org/books/college-algebra/pages/1-2-exponents-and-scientific-notation</a></li><li id="b4-ref-12"><span class="no">[12]</span> NIST. <em>Fundamental Physical Constants: speed of light in vacuum</em> (CODATA 2022). <a href="https://physics.nist.gov/cuu/Constants/Value/c.html" rel="noopener">https://physics.nist.gov/cuu/Constants/Value/c.html</a></li><li id="b4-ref-13"><span class="no">[13]</span> OpenStax. <em>Prealgebra 2e, Chapter 4 Introduction to Fractions</em>. <a href="https://openstax.org/books/prealgebra-2e/pages/4-introduction-to-fractions" rel="noopener">https://openstax.org/books/prealgebra-2e/pages/4-introduction-to-fractions</a></li></ol></section>
+</section>
+<section class="bab" id="bab-5"><header class="bab-h"><p class="eyebrow">Volume 2 · Bab 5</p><h2>Geometri</h2><p class="meta"><span>Status: draft</span><span>Tingkat: pemula</span><span>Diperbarui 2026-11-24</span></p></header>
+<div class="kutipan catatan"><p><strong>Jenis bab:</strong> Matematika/fisika · <strong>Volume 2:</strong> Matematika dan Fisika Falak</p><p><strong>Disarankan sudah dibaca:</strong> [Bab 4](#bab-4) (Matematika Dasar)</p><p>Angka dalam kurung siku, misalnya <a class="cite" href="#b5-ref-3">[3]</a>, merujuk ke <strong>Daftar Pustaka</strong> di akhir bab.</p><p><strong>Catatan penting:</strong> definisi dan rumus yang bernomor sitasi diambil dari buku teks terbuka yang dibuka untuk bab ini. Butir yang diberi label <em>penjelasan penulis</em> adalah rumusan umum yang belum dirujuk ke sumber. Hasil hitung ditandai <em>hitungan saya</em> dan sudah dicek ulang.</p></div>
+<section id="b5-ringkasan"><h3>Ringkasan</h3><p>Geometri adalah bahasa untuk bentuk dan posisi. Ilmu falak memakainya terus-menerus: arah kiblat adalah sudut, bayangan tongkat adalah segitiga, jalur Matahari adalah busur lingkaran, dan jarak Semarang ke Mekah adalah panjang busur pada permukaan Bumi. Bab ini mengumpulkan alat dasarnya: titik, garis, bidang, sudut, segitiga, lingkaran, luas, keliling, jarak, proyeksi, dan transformasi.</p>
+<p>Tiga ide paling sering dipakai. <strong>Pertama</strong>, jumlah sudut segitiga selalu 180° <a class="cite" href="#b5-ref-1">[1]</a>, dan pada segitiga siku-siku dua sudut lancipnya saling melengkapi (jumlah 90°). <strong>Kedua</strong>, sudut dapat diukur dalam derajat atau radian, dengan 2π rad = 360° <a class="cite" href="#b5-ref-4">[4]</a>; radian membuat panjang busur sesederhana s = rθ <a class="cite" href="#b5-ref-4">[4]</a>. <strong>Ketiga</strong>, jarak antartitik pada bidang datar diturunkan dari teorema Pythagoras <a class="cite" href="#b5-ref-5">[5]</a>, tetapi permukaan Bumi melengkung sehingga "jarak lurus" dan "jarak di permukaan" berbeda.</p>
+<figure><img loading="lazy" alt="Peta isi bab: dari objek dasar, ke sudut dan segitiga, ke lingkaran, ke ukuran dan transformasi." src="../assets/img/bab05/01-peta-bab.svg" /><figcaption>Gambar 5.1. Susunan bab: objek dasar, sudut dan segitiga, lingkaran, lalu ukuran dan perpindahan bentuk.</figcaption></figure></section>
+<section id="b5-fondasi"><h3>Fondasi</h3><p>Bab ini memakai bekal Bab <a href="#bab-4">4</a>: bilangan dan desimal, pecahan, proporsi, pangkat dan akar, serta kebiasaan menulis angka dengan ketelitian yang pantas. Rumus luas dan keliling membutuhkan π dan pangkat dua; rumus jarak membutuhkan akar kuadrat. Bab <a href="#bab-6">6</a> (Trigonometri) akan membangun perbandingan sisi segitiga di atas segitiga siku-siku bab ini.</p></section>
+<section id="b5-komponen"><h3>Komponen</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Isi</th>
+<th>Dipakai di falak untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objek dasar</td>
+<td>titik, garis, bidang</td>
+<td>lokasi, arah, bidang horizon dan ekuator</td>
+</tr>
+<tr>
+<td>Sudut</td>
+<td>derajat, radian, sudut komplementer dan suplementer</td>
+<td>azimut, tinggi Matahari, lintang dan bujur</td>
+</tr>
+<tr>
+<td>Segitiga</td>
+<td>segitiga umum dan siku-siku, Pythagoras</td>
+<td>bayangan tongkat, jarak</td>
+</tr>
+<tr>
+<td>Lingkaran</td>
+<td>busur, tali busur, juring</td>
+<td>lintasan semu benda langit, busur lintang</td>
+</tr>
+<tr>
+<td>Ukuran</td>
+<td>luas, keliling, geometri ruang, jarak</td>
+<td>luas lingkaran, jarak antarkota</td>
+</tr>
+<tr>
+<td>Perpindahan</td>
+<td>proyeksi, transformasi</td>
+<td>bayangan, peta, perubahan sistem koordinat</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b5-rumus"><h3>Rumus</h3><h4>1. Titik, garis, bidang</h4>
+<p>Titik adalah lokasi tak terbagi yang tidak memiliki panjang, lebar, atau tebal; garis lurus memanjang tak terbatas ke dua arah; ruas garis memiliki dua titik ujung; sinar berawal dari satu titik ke satu arah <a class="cite" href="#b5-ref-2">[2]</a>. Titik-titik yang terletak pada satu garis disebut kolinear. Dua garis sejajar berada di satu bidang dan tidak pernah berpotongan; dua garis yang berpotongan membentuk sudut 90° disebut tegak lurus <a class="cite" href="#b5-ref-2">[2]</a>.</p>
+<h4>2. Sudut</h4>
+<p>Sudut terbentuk oleh dua sinar yang berpangkal pada satu titik (titik sudut); diukur dalam derajat (°); sudut lurus 180° <a class="cite" href="#b5-ref-1">[1]</a>. Dua sudut komplementer berjumlah 90°, dua sudut suplementer berjumlah 180° <a class="cite" href="#b5-ref-1">[1]</a>. Sudut lancip (kurang dari 90°) dan tumpul (antara 90° dan 180°) dipakai di bab ini menurut penjelasan penulis.</p>
+<p><strong>Radian.</strong> Satu radian adalah ukuran sudut pusat yang memotong busur sepanjang jari-jari lingkaran; satu putaran penuh 360° sama dengan 2π radian <a class="cite" href="#b5-ref-4">[4]</a>.</p>
+<pre><code>θ(rad) = θ(derajat) × π / 180        θ(derajat) = θ(rad) × 180 / π
+</code></pre>
+<p>Contoh dari sumber: 3 rad = 3 × 180/π ≈ 172° <a class="cite" href="#b5-ref-4">[4]</a>. Hitungan saya: 3 rad = 171,89°. Laju putar Bumi 15° per jam (Bab <a href="#bab-4">4</a>) sama dengan 0,2618 rad per jam.</p>
+<h4>3. Segitiga dan segitiga siku-siku</h4>
+<p>Jumlah tiga sudut setiap segitiga adalah 180° <a class="cite" href="#b5-ref-1">[1]</a>; segitiga siku-siku memiliki satu sudut 90° <a class="cite" href="#b5-ref-1">[1]</a>. Contoh sumber: satu sudut 28°, maka sudut ketiga 90° − 28° = 62° <a class="cite" href="#b5-ref-1">[1]</a>.</p>
+<p><strong>Teorema Pythagoras</strong> menyatakan bahwa pada segitiga siku-siku, a² + b² = c² <a class="cite" href="#b5-ref-5">[5]</a>, dengan c sisi miring (hipotenusa; istilah ini penjelasan penulis). Contoh (hitungan saya): sisi 3 dan 4 memberi c = √(9 + 16) = 5.</p>
+<p>Luas segitiga A = ½ b h (b alas, h tinggi tegak lurus alas) <a class="cite" href="#b5-ref-3">[3]</a>. Contoh sumber: luas 90 m² dengan alas 15 m, tinggi h = 12 m (OpenStax Elementary Algebra §3.4, contoh 3.36; dicek ulang: ½ · 15 · 12 = 90).</p>
+<figure><img loading="lazy" alt="Segitiga siku-siku dengan sisi, hipotenusa, dan dua sudut lancip yang saling melengkapi." src="../assets/img/bab05/03-segitiga-siku.svg" /><figcaption>Gambar 5.2. Segitiga siku-siku: a² + b² = c² <a class="cite" href="#b5-ref-5">[5]</a>; dua sudut lancip berjumlah 90° <a class="cite" href="#b5-ref-1">[1]</a>. Skema orisinal SamawatLab.</figcaption></figure>
+<h4>4. Lingkaran, busur, tali busur, dan juring</h4>
+<p>Untuk lingkaran berjari-jari r: keliling C = 2πr = πd dan luas A = πr² <a class="cite" href="#b5-ref-3">[3]</a>. Sudut pusat dibentuk dua jari-jari di pusat lingkaran <a class="cite" href="#b5-ref-4">[4]</a>. Panjang busur untuk sudut pusat θ (radian): <strong>s = rθ</strong> <a class="cite" href="#b5-ref-4">[4]</a>.</p>
+<p>Dua hal berikut adalah penjelasan penulis (diturunkan dari proporsi, bukan dikutip): luas juring dengan sudut pusat θ (radian) adalah bagian θ/2π dari luas lingkaran, yaitu A = ½ r² θ; <strong>tali busur</strong> adalah ruas garis lurus yang menghubungkan dua titik pada lingkaran, panjangnya 2r sin(θ/2). Contoh (hitungan saya): r = 10, θ = 60° (π/3 rad) → busur 10,472, juring 52,360, tali busur 10.</p>
+<figure><img loading="lazy" alt="Lingkaran dengan jari-jari, busur, tali busur, dan juring." src="../assets/img/bab05/04-lingkaran.svg" /><figcaption>Gambar 5.3. Bagian-bagian lingkaran. Busur s = rθ <a class="cite" href="#b5-ref-4">[4]</a>; juring dan tali busur adalah penjelasan penulis.</figcaption></figure>
+<h4>5. Jarak dan koordinat</h4>
+<p>Jarak antara (x₁, y₁) dan (x₂, y₂) pada bidang adalah d = √((x₂ − x₁)² + (y₂ − y₁)²), diturunkan dari teorema Pythagoras <a class="cite" href="#b5-ref-5">[5]</a>. Contoh sumber: (−3, −1) dan (2, 3) memberi d = √(25 + 16) = √41 ≈ 6,40 (angka desimal hitungan saya) <a class="cite" href="#b5-ref-5">[5]</a>.</p>
+<h4>6. Geometri ruang</h4>
+<p>Rumus bola, silinder, dan kubus <a class="cite" href="#b5-ref-3">[3]</a>: bola V = (4/3)πr³ dan luas permukaan 4πr²; silinder V = πr²h; kubus V = s³ dan luas permukaan 6s². Hitungan saya untuk Bumi sebagai bola berjari-jari 6371 km (nilai lazim yang belum dirujuk ke sumber di bab ini): luas permukaan ≈ 5,10×10⁸ km².</p>
+<h4>7. Proyeksi dan transformasi</h4>
+<p><strong>Proyeksi ortogonal</strong> menurunkan setiap titik tegak lurus ke suatu bidang atau garis; bayangan Matahari pada tanah mirip proyeksi bila berkas sinar dianggap sejajar. <strong>Transformasi geometri</strong> memindahkan bentuk: translasi (geser), refleksi (cermin), rotasi (putar), dan dilatasi (skala). Tiga yang pertama tidak mengubah ukuran, dilatasi mengubahnya. Dua paragraf ini adalah penjelasan penulis; sumber teks terbuka untuk transformasi belum ditemukan dalam penelusuran bab ini.</p>
+<figure><img loading="lazy" alt="Empat transformasi: translasi, refleksi, rotasi, dilatasi." src="../assets/img/bab05/07-transformasi.svg" /><figcaption>Gambar 5.4. Empat transformasi dasar. Skema orisinal SamawatLab.</figcaption></figure></section>
+<section id="b5-contoh-hitung"><h3>Contoh hitung</h3><p><strong>Masalah.</strong> Berapa jarak Semarang ke Ka'bah di sepanjang permukaan Bumi, dan berapa jarak lurus menembus Bumi?</p>
+<p><strong>Masukan.</strong> Semarang −6,9666°, 110,4203° BT; Ka'bah 21,4225° LU, 39,8262° BT (koordinat Bab <a href="vol-1.html#bab-3">3</a>). Bumi dianggap bola berjari-jari R = 6371 km (anggapan yang disederhanakan).</p>
+<p><strong>Metode.</strong> (1) Cari sudut pusat θ antara kedua titik dengan rumus kosinus bola, cos θ = sin φ₁ sin φ₂ + cos φ₁ cos φ₂ cos Δλ (rumus ini dibahas pada Bab <a href="#bab-7">7</a> dan belum dirujuk ke sumber di bab ini). (2) Panjang busur s = Rθ <a class="cite" href="#b5-ref-4">[4]</a>. (3) Tali busur = 2R sin(θ/2) (penjelasan penulis).</p>
+<p><strong>Hasil (hitungan saya).</strong> θ = 74,77°; busur s ≈ 8314 km; tali busur ≈ 7736 km; selisih ≈ 577 km.</p>
+<p><strong>Interpretasi.</strong> Jarak di permukaan lebih panjang daripada garis lurus yang menembus Bumi. Pada jarak sebesar ini perbedaannya besar; pada selisih sudut 1° perbedaannya nyaris hilang: busur 111,195 km dan tali busur 111,194 km (hitungan saya).</p>
+<p><strong>Validasi.</strong> 1° busur = 6371 × π/180 = 111,19 km, sama dengan angka "1° ≈ 111,2 km" di Bab <a href="#bab-4">4</a>. Hasil jarak ± 8,3 ribu km masuk akal untuk Jawa–Mekah, tetapi belum dibandingkan dengan sumber lain; nilai ini bergantung anggapan Bumi bola.</p>
+<figure><img loading="lazy" alt="Busur, tali busur, dan sudut pusat di Bumi; jarak permukaan lebih panjang daripada garis lurus." src="../assets/img/bab05/05-bumi-busur.svg" /><figcaption>Gambar 5.5. Bumi sebagai bola: busur permukaan dan tali busur. Skema orisinal SamawatLab; angka dari hitungan saya.</figcaption></figure>
+<p><strong>Contoh kedua: bayangan tongkat.</strong> Tongkat tegak 1,0 m membentuk bayangan 1,0 m di tanah datar. Segitiga tongkat–bayangan–sinar siku-siku dan sama kaki, sehingga dua sudut lancipnya masing-masing 45° (180° − 90° = 90°, dibagi dua); tinggi Matahari 45° dan sudut zenit 90° − 45° = 45°. Panjang sinar dari ujung tongkat ke ujung bayangan = √(1² + 1²) = 1,414 m (hitungan saya).</p>
+<figure><img loading="lazy" alt="Tongkat tegak, bayangannya, dan sudut tinggi Matahari pada segitiga siku-siku." src="../assets/img/bab05/06-bayangan-tongkat.svg" /><figcaption>Gambar 5.6. Bayangan tongkat sebagai segitiga siku-siku. Skema orisinal SamawatLab; angka hitungan saya.</figcaption></figure></section>
+<section id="b5-perhitungan-langkah-demi-langkah"><h3>Perhitungan langkah demi langkah</h3><p>Menghitung <strong>jarak Semarang–Ka'bah</strong> (di permukaan dan menembus Bumi) dari koordinat mentah.</p>
+<h4>Langkah 0. Masukan</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semarang</td>
+<td>φ₁ = −6,9666°, λ₁ = 110,4203° BT</td>
+</tr>
+<tr>
+<td>Ka'bah</td>
+<td>φ₂ = 21,4225°, λ₂ = 39,8262° BT</td>
+</tr>
+<tr>
+<td>jari-jari bola R</td>
+<td>6371 km (anggapan Bumi bola)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 1. Sudut pusat, busur, dan tali busur</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>Δλ = λ₁ − λ₂</td>
+<td>110,4203 − 39,8262</td>
+<td>Δλ = 70,5941°</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>sin φ₁ · sin φ₂</td>
+<td>sin(−6,9666°) · sin(21,4225°) = −0,121291 × 0,365242</td>
+<td>−0,044301</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>cos φ₁ · cos φ₂ · cos Δλ</td>
+<td>0,992617 × 0,930912 × cos(70,5941°)=0,332258</td>
+<td>0,307020</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>cos θ = B2 + B3</td>
+<td>−0,044301 + (0,307020)</td>
+<td>cos θ = 0,262719</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>θ = arccos(cos θ)</td>
+<td>arccos(0,262719)</td>
+<td>θ = 74,7685°</td>
+</tr>
+<tr>
+<td>B6</td>
+<td>busur s = R · θ (radian)</td>
+<td>6371 × 74,7685 × π/180 = 6371 × 1,304957</td>
+<td><strong>s = 8313,9 km</strong></td>
+</tr>
+<tr>
+<td>B7</td>
+<td>tali busur c = 2R · sin(θ/2)</td>
+<td>2 × 6371 × sin(37,3843°) = 12742 × 0,607158</td>
+<td><strong>c = 7736,4 km</strong></td>
+</tr>
+<tr>
+<td>B8</td>
+<td>selisih s − c</td>
+<td>8313,9 − 7736,4</td>
+<td>577,5 km</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 2. Contoh kedua: bayangan tongkat</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>tongkat 1,0 m dan bayangan 1,0 m → segitiga siku-siku sama kaki</td>
+<td>sudut lancip = (180° − 90°)/2</td>
+<td>45°</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>sinar = √(1² + 1²)</td>
+<td>√2</td>
+<td>1,4142 m</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 3. Pemeriksaan hasil</h4>
+<ul>
+<li>Rumus haversine (bentuk lain yang tidak memakai arccos): s = 8313,9 km, sama dengan B6.</li>
+<li>Hasil kali titik dua vektor satuan: cos θ = 0,262719 (sama dengan B4).</li>
+<li>1° busur = 6371 × π/180 = 111,195 km (cocok dengan Bab <a href="#bab-4">4</a>).</li>
+</ul>
+<p><strong>Hasil bab:</strong> sudut pusat θ = 74,77°, jarak permukaan <strong>8314 km</strong>, tali busur 7736 km, selisih 577 km.</p></section>
+<section id="b5-kegunaan-rumus-di-bab-lain"><h3>Kegunaan rumus di bab lain</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Rumus / hasil</th>
+<th>Berasal dari (sebelum)</th>
+<th>Dipakai di (sesudah)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1° busur = Rπ/180 = 111,19 km</td>
+<td>Bab <a href="#bab-4">4</a> (pangkat, π, proporsi)</td>
+<td>Bab <a href="vol-3.html#bab-12">12</a> (panjang 1° lintang dan bujur), Bab <a href="vol-5.html#bab-31">31</a> (jarak ihtiyat), Bab <a href="vol-5.html#bab-39">39</a> (koordinat 1 km ≈ 2,4 detik), Bab <a href="vol-5.html#bab-40">40</a> (2,17 detik per km bujur)</td>
+</tr>
+<tr>
+<td>Sudut pusat θ dan busur s = Rθ</td>
+<td>Bab 5 (geometri bola), Bab <a href="#bab-7">7</a> (rumus kosinus bola dibahas lebih lanjut)</td>
+<td>Bab <a href="vol-4.html#bab-17">17</a> dan <a href="vol-4.html#bab-18">18</a> (jarak ke Ka'bah sebagai komponen kiblat), Bab <a href="vol-3.html#bab-12">12</a> (jarak dua titik)</td>
+</tr>
+<tr>
+<td>Segitiga siku-siku dan bayangan tongkat</td>
+<td>Bab 5</td>
+<td>Bab <a href="#bab-6">6</a> (tan h), Bab <a href="vol-4.html#bab-22">22</a> dan <a href="vol-4.html#bab-26">26</a> (tongkat istiwa dan bayangan rashdul kiblat), Bab <a href="vol-5.html#bab-32">32</a> (bayangan Asar)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b5-masalah-dan-keterbatasan"><h3>Masalah dan keterbatasan</h3><ul>
+<li><strong>Bumi bukan bola sempurna.</strong> Semua jarak di bab ini memakai bola 6371 km. Model yang lebih teliti (elipsoid) memberi hasil sedikit berbeda (penjelasan penulis; sumbernya dibahas pada bab geodesi).</li>
+<li><strong>Bidang datar vs permukaan melengkung.</strong> Rumus jarak d = √(Δx² + Δy²) hanya berlaku pada bidang datar <a class="cite" href="#b5-ref-5">[5]</a>; untuk jarak jauh di Bumi, pakai geometri bola.</li>
+<li><strong>Derajat vs radian.</strong> Rumus s = rθ hanya benar bila θ dalam radian <a class="cite" href="#b5-ref-4">[4]</a>; memasukkan derajat memberi hasil salah sekitar 57 kali.</li>
+<li><strong>Garis lurus vs busur.</strong> Tali busur lebih pendek daripada busurnya; selisih kecil untuk sudut kecil, besar untuk sudut besar.</li>
+<li><strong>Gambar bukan bukti.</strong> Skema dalam bab ini tidak berskala kecuali dinyatakan.</li>
+</ul></section>
+<section id="b5-penerapan"><h3>Penerapan</h3><ul>
+<li><strong>Arah kiblat dan azimut.</strong> Azimut adalah sudut dari utara; segitiga bola dipakai untuk menghitungnya (Bab <a href="#bab-7">7</a>).</li>
+<li><strong>Bayangan dan waktu.</strong> Tongkat istiwa memanfaatkan segitiga siku-siku untuk menentukan arah dan tinggi Matahari.</li>
+<li><strong>Jarak lintang-bujur.</strong> Panjang busur s = rθ mengonversi selisih lintang menjadi kilometer.</li>
+<li><strong>Peta dan proyeksi.</strong> Proyeksi mengubah permukaan bola ke bidang datar dengan mengorbankan sebagian bentuk atau ukuran.</li>
+<li><strong>Skala model.</strong> Dilatasi dipakai membuat maket tata surya dan diagram.</li>
+</ul></section>
+<section id="b5-topik-lanjutan"><h3>Topik lanjutan</h3><ul>
+<li><strong>Geometri bola</strong> (Bab <a href="#bab-7">7</a>): sudut dan segitiga pada permukaan bola, jarak lingkaran besar.</li>
+<li><strong>Vektor dan koordinat</strong> (Bab <a href="#bab-8">8</a> dan seterusnya): menyatakan arah dengan tiga komponen.</li>
+<li><strong>Geodesi:</strong> elipsoid referensi dan koreksi jarak (belum dibahas).</li>
+<li><strong>Pembuktian Pythagoras:</strong> banyak bukti; bukti tidak disajikan di sini.</li>
+</ul></section>
+<section id="b5-cek-pemahaman"><h3>Cek pemahaman</h3><p><strong>Soal</strong></p>
+<ol>
+<li>Dua sudut suplementer, satu 65°. Berapa yang lain? Berapa pelengkap (komplementer) 65°?</li>
+<li>Dua sudut segitiga 38° dan 72°. Berapa sudut ketiga?</li>
+<li>Segitiga siku-siku bersisi tegak 6 dan 8. Berapa sisi miringnya?</li>
+<li>Ubah 45° ke radian dan 2 rad ke derajat.</li>
+<li>Lingkaran berjari-jari 5 cm. Berapa keliling dan luasnya (dua desimal)?</li>
+<li>Busur lingkaran r = 20 cm dengan sudut pusat 0,5 rad. Berapa panjang busurnya?</li>
+<li>Hitung jarak (1, 2) ke (4, 6).</li>
+<li>Mengapa jarak permukaan Semarang–Mekah (≈ 8314 km) lebih panjang daripada tali busurnya (≈ 7736 km)?</li>
+</ol>
+<p><strong>Kunci jawaban</strong></p>
+<ol>
+<li>180° − 65° = <strong>115°</strong>; 90° − 65° = <strong>25°</strong> <a class="cite" href="#b5-ref-1">[1]</a>.</li>
+<li>180° − 38° − 72° = <strong>70°</strong> <a class="cite" href="#b5-ref-1">[1]</a>.</li>
+<li>c = √(36 + 64) = √100 = <strong>10</strong> <a class="cite" href="#b5-ref-5">[5]</a>.</li>
+<li>45° = 45π/180 = π/4 ≈ <strong>0,7854 rad</strong>; 2 rad = 360/π ≈ <strong>114,59°</strong> <a class="cite" href="#b5-ref-4">[4]</a> (hitungan saya).</li>
+<li>C = 2π·5 = <strong>31,42 cm</strong>; A = π·25 = <strong>78,54 cm²</strong> <a class="cite" href="#b5-ref-3">[3]</a> (hitungan saya).</li>
+<li>s = rθ = 20 × 0,5 = <strong>10 cm</strong> <a class="cite" href="#b5-ref-4">[4]</a>.</li>
+<li>d = √(3² + 4²) = <strong>5</strong> <a class="cite" href="#b5-ref-5">[5]</a>.</li>
+<li>Busur mengikuti lengkung permukaan, sedangkan tali busur lurus menembus Bumi; garis lurus adalah jarak terpendek antara dua titik.</li>
+</ol>
+<p>Saran topik berikutnya: Bab <a href="#bab-6">6</a> Trigonometri.</p></section>
+<section id="b5-media-belajar"><h3>Media belajar</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Media</th>
+<th>Jenis</th>
+<th>Untuk memahami</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://openstax.org/books/prealgebra/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem">Prealgebra §9.3 Angles, Triangles, and the Pythagorean Theorem</a>, OpenStax</td>
+<td>Buku teks terbuka</td>
+<td>Sudut dan segitiga</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/precalculus/pages/5-1-angles">Precalculus §5.1 Angles</a>, OpenStax</td>
+<td>Buku teks terbuka</td>
+<td>Radian dan panjang busur</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/prealgebra/pages/c-geometric-formulas">Appendix C Geometric Formulas</a>, OpenStax Prealgebra</td>
+<td>Tabel rumus</td>
+<td>Luas, keliling, volume</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/college-algebra/pages/2-1-the-rectangular-coordinate-systems-and-graphs">College Algebra §2.1 Rectangular Coordinate Systems</a>, OpenStax</td>
+<td>Buku teks terbuka</td>
+<td>Rumus jarak</td>
+</tr>
+</tbody>
+</table></div>
+<p>Semua tautan di atas dibuka untuk menyusun bab ini.</p></section>
+<section id="b5-konsep"><h3>Konsep</h3><h4>Titik</h4>
+<p>Titik adalah lokasi tak terbagi tanpa panjang, lebar, atau tebal <a class="cite" href="#b5-ref-2">[2]</a>. Dalam falak, titik mewakili lokasi pengamat, pusat Bumi, atau posisi Matahari.</p>
+<h4>Garis</h4>
+<p>Garis lurus memanjang tanpa batas ke dua arah; ruas garis punya dua ujung, sinar satu ujung <a class="cite" href="#b5-ref-2">[2]</a>. Dua garis sejajar tidak pernah berpotongan, dua garis tegak lurus berpotongan pada 90° <a class="cite" href="#b5-ref-2">[2]</a>.</p>
+<h4>Bidang</h4>
+<p>Bidang adalah permukaan datar yang lurus pada dirinya sendiri <a class="cite" href="#b5-ref-2">[2]</a>. Bidang horizon dan bidang ekuator adalah bidang acuan falak.</p>
+<h4>Sudut</h4>
+<p>Sudut dibentuk dua sinar dari satu titik sudut dan diukur dalam derajat atau radian <a class="cite" href="#b5-ref-1">[1]</a><a class="cite" href="#b5-ref-4">[4]</a>. Azimut, tinggi, lintang, dan bujur semuanya sudut.</p>
+<h4>Segitiga</h4>
+<p>Jumlah sudut segitiga selalu 180° <a class="cite" href="#b5-ref-1">[1]</a>. Luas A = ½bh <a class="cite" href="#b5-ref-3">[3]</a>.</p>
+<h4>Segitiga siku-siku</h4>
+<p>Segitiga dengan satu sudut 90° <a class="cite" href="#b5-ref-1">[1]</a>. Berlaku a² + b² = c² <a class="cite" href="#b5-ref-5">[5]</a> dan dua sudut lancipnya saling melengkapi.</p>
+<h4>Lingkaran</h4>
+<p>Lingkaran adalah himpunan titik berjarak sama (jari-jari r) dari pusat; keliling 2πr, luas πr² <a class="cite" href="#b5-ref-3">[3]</a>. Penjelasan "himpunan titik berjarak sama" adalah rumusan umum penulis.</p>
+<h4>Busur</h4>
+<p>Busur adalah bagian keliling lingkaran; panjangnya s = rθ untuk sudut pusat θ dalam radian <a class="cite" href="#b5-ref-4">[4]</a>.</p>
+<h4>Tali busur</h4>
+<p>Tali busur adalah ruas lurus yang menghubungkan dua titik pada lingkaran; panjangnya 2r sin(θ/2) (penjelasan penulis, belum dirujuk).</p>
+<h4>Juring</h4>
+<p>Juring adalah daerah lingkaran yang dibatasi dua jari-jari dan satu busur; luasnya ½r²θ (penjelasan penulis, turunan proporsi θ/2π × πr²).</p>
+<h4>Luas</h4>
+<p>Luas mengukur besar daerah datar: persegi panjang A = lw, segitiga A = ½bh, lingkaran A = πr² <a class="cite" href="#b5-ref-3">[3]</a>. Satuannya kuadrat (m²).</p>
+<h4>Keliling</h4>
+<p>Keliling adalah panjang batas bangun; lingkaran C = 2πr = πd <a class="cite" href="#b5-ref-3">[3]</a>.</p>
+<h4>Geometri ruang</h4>
+<p>Geometri ruang membahas bangun tiga dimensi: bola V = (4/3)πr³, silinder V = πr²h, kubus V = s³ <a class="cite" href="#b5-ref-3">[3]</a>. Bumi dimodelkan bola dalam bab ini.</p>
+<h4>Jarak</h4>
+<p>Jarak dua titik di bidang d = √((x₂−x₁)² + (y₂−y₁)²), diturunkan dari Pythagoras <a class="cite" href="#b5-ref-5">[5]</a>. Jarak di permukaan Bumi mengikuti busur, bukan garis lurus.</p>
+<h4>Proyeksi</h4>
+<p>Proyeksi ortogonal menurunkan titik tegak lurus ke bidang atau garis (penjelasan penulis). Bayangan tongkat adalah contoh dari kehidupan sehari-hari.</p>
+<h4>Transformasi geometri</h4>
+<p>Translasi, refleksi, rotasi, dan dilatasi; tiga yang pertama mempertahankan ukuran, dilatasi mengubahnya (penjelasan penulis, belum dirujuk).</p></section>
+<section id="b5-topik-terkait"><h3>Topik terkait</h3><p>Bab dan topik yang paling dekat dengan pembahasan ini. Yang bertaut dapat dibuka langsung; yang tanpa tautan belum ditulis atau belum punya bab tersendiri.</p>
+<ul>
+<li><strong>Sebaiknya dibaca lebih dulu:</strong> <a href="#bab-4">Bab 4: Matematika Dasar</a></li>
+<li><strong>Metode yang dipakai:</strong> Geometri Bola</li>
+<li><strong>Topik yang berkaitan:</strong> <a href="#bab-6">Bab 6: Trigonometri</a></li>
+<li><strong>Dipakai untuk:</strong> Arah Kiblat; Tongkat Istiwa</li>
+</ul></section>
+<section id="b5-referensi"><h3>Referensi</h3><ol class="pustaka"><li id="b5-ref-1"><span class="no">[1]</span> OpenStax. <em>Prealgebra, 9.3 Use Properties of Angles, Triangles, and the Pythagorean Theorem</em>. <a href="https://openstax.org/books/prealgebra/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem" rel="noopener">https://openstax.org/books/prealgebra/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem</a></li><li id="b5-ref-2"><span class="no">[2]</span> OpenStax. <em>Contemporary Mathematics, 10.1 Points, Lines, and Planes</em>. <a href="https://openstax.org/books/contemporary-mathematics/pages/10-1-points-lines-and-planes" rel="noopener">https://openstax.org/books/contemporary-mathematics/pages/10-1-points-lines-and-planes</a></li><li id="b5-ref-3"><span class="no">[3]</span> OpenStax. <em>Prealgebra, Appendix C: Geometric Formulas</em>. <a href="https://openstax.org/books/prealgebra/pages/c-geometric-formulas" rel="noopener">https://openstax.org/books/prealgebra/pages/c-geometric-formulas</a></li><li id="b5-ref-4"><span class="no">[4]</span> OpenStax. <em>Precalculus, 5.1 Angles</em>. <a href="https://openstax.org/books/precalculus/pages/5-1-angles" rel="noopener">https://openstax.org/books/precalculus/pages/5-1-angles</a></li><li id="b5-ref-5"><span class="no">[5]</span> OpenStax. <em>College Algebra, 2.1 The Rectangular Coordinate Systems and Graphs</em>. <a href="https://openstax.org/books/college-algebra/pages/2-1-the-rectangular-coordinate-systems-and-graphs" rel="noopener">https://openstax.org/books/college-algebra/pages/2-1-the-rectangular-coordinate-systems-and-graphs</a></li></ol></section>
+</section>
+<section class="bab" id="bab-6"><header class="bab-h"><p class="eyebrow">Volume 2 · Bab 6</p><h2>Trigonometri</h2><p class="meta"><span>Status: draft</span><span>Tingkat: pemula</span><span>Diperbarui 2026-11-25</span></p></header>
+<div class="kutipan catatan"><p><strong>Jenis bab:</strong> Matematika/fisika · <strong>Volume 2:</strong> Matematika dan Fisika Falak</p><p><strong>Disarankan sudah dibaca:</strong> [Bab 5](#bab-5) (Geometri)</p><p>Angka dalam kurung siku, misalnya <a class="cite" href="#b6-ref-1">[1]</a>, merujuk ke <strong>Daftar Pustaka</strong> di akhir bab.</p><p><strong>Catatan penting:</strong> definisi, rumus, dan contoh bersitasi diambil dari halaman yang dibuka untuk bab ini. Butir berlabel <em>penjelasan penulis</em> belum dirujuk. Hasil hitung ditandai <em>hitungan saya</em> dan sudah dicek ulang.</p></div>
+<section id="b6-ringkasan"><h3>Ringkasan</h3><p>Trigonometri menghubungkan sudut dengan panjang sisi. Dari satu sudut lancip pada segitiga siku-siku kita dapat memperoleh perbandingan sisi (sinus, kosinus, tangen); dari titik pada lingkaran satuan kita memperluasnya ke semua sudut, termasuk sudut besar dan negatif. Karena itu trigonometri adalah alat utama falak: tinggi Matahari dari bayangan, azimut kiblat, waktu salat, dan posisi benda langit semuanya dihitung dengan fungsi ini.</p>
+<p>Empat hal paling penting. <strong>Pertama</strong>, sin = depan/miring, cos = samping/miring, tan = depan/samping <a class="cite" href="#b6-ref-1">[1]</a>. <strong>Kedua</strong>, pada lingkaran satuan, cos t adalah koordinat-x dan sin t koordinat-y titik di sudut t, sehingga cos²t + sin²t = 1 <a class="cite" href="#b6-ref-3">[3]</a>. <strong>Ketiga</strong>, hukum sinus dan hukum kosinus menyelesaikan segitiga yang tidak siku-siku <a class="cite" href="#b6-ref-4">[4]</a><a class="cite" href="#b6-ref-5">[5]</a>. <strong>Keempat</strong>, untuk mendapatkan sudut dari dua koordinat, fungsi atan2(y, x) memilih kuadran yang benar, sedangkan arctan biasa tidak <a class="cite" href="#b6-ref-7">[7]</a>; inilah mengapa rumus azimut kiblat di Bab <a href="vol-1.html#bab-3">3</a> memakai atan2.</p>
+<figure><img loading="lazy" alt="Peta isi bab: sudut, rasio segitiga siku-siku, lingkaran satuan, segitiga umum, fungsi invers dan atan2." src="../assets/img/bab06/01-peta-bab.svg" /><figcaption>Gambar 6.1. Susunan bab: dari rasio segitiga siku-siku ke lingkaran satuan, segitiga umum, fungsi invers, dan atan2.</figcaption></figure></section>
+<section id="b6-fondasi"><h3>Fondasi</h3><ul>
+<li><strong>Bab <a href="#bab-4">4</a>:</strong> pecahan, akar, ketelitian angka. Nilai sin dan cos adalah bilangan real, biasanya ditulis dengan pembulatan yang pantas.</li>
+<li><strong>Bab <a href="#bab-5">5</a>:</strong> segitiga siku-siku, teorema Pythagoras (a² + b² = c²), radian, dan lingkaran. Satu radian adalah sudut pusat yang memotong busur sepanjang jari-jari; 2π rad = 360° [Bab 5].</li>
+<li><strong>Kalkulator atau skrip.</strong> Mode derajat dan radian harus sesuai: sin⁻¹(0,97) = 1,3252 dalam radian dan 75,93° dalam derajat <a class="cite" href="#b6-ref-6">[6]</a>.</li>
+</ul></section>
+<section id="b6-komponen"><h3>Komponen</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Isi</th>
+<th>Dipakai di falak untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ukuran sudut</td>
+<td>derajat, radian, konversi</td>
+<td>lintang, bujur, jam sudut</td>
+</tr>
+<tr>
+<td>Enam fungsi</td>
+<td>sin, cos, tan, cot, sec, csc</td>
+<td>rasio sisi, tinggi Matahari</td>
+</tr>
+<tr>
+<td>Lingkaran satuan</td>
+<td>kuadran, tanda, identitas</td>
+<td>sudut lebih dari 90°, azimut</td>
+</tr>
+<tr>
+<td>Segitiga umum</td>
+<td>aturan sinus dan kosinus</td>
+<td>jarak, sudut pada segitiga bola/datar</td>
+</tr>
+<tr>
+<td>Fungsi balik</td>
+<td>arcsin, arccos, arctan, atan2</td>
+<td>mencari sudut dari nilai</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b6-rumus"><h3>Rumus</h3><h4>1. Derajat, radian, dan konversi</h4>
+<pre><code>θ(rad) = θ(derajat) × π/180        θ(derajat) = θ(rad) × 180/π
+</code></pre>
+<p>Satu putaran penuh 360° = 2π rad (Bab <a href="#bab-5">5</a>). Hitungan saya: 1 rad = 57,2958°.</p>
+<h4>2. Enam fungsi pada segitiga siku-siku</h4>
+<p>Untuk sudut lancip t dengan sisi depan (<em>opposite</em>), samping (<em>adjacent</em>), dan miring (<em>hypotenuse</em>) <a class="cite" href="#b6-ref-1">[1]</a>:</p>
+<pre><code>sin t = depan/miring     cos t = samping/miring     tan t = depan/samping
+sec t = miring/samping   csc t = miring/depan       cot t = samping/depan
+</code></pre>
+<p>Singkatan <strong>SohCahToa</strong> merangkum tiga yang pertama <a class="cite" href="#b6-ref-1">[1]</a>. Contoh sumber: segitiga 3–4–5, sudut α di depan sisi 4: sin α = 4/5 = 0,8, cos α = 3/5 = 0,6, tan α = 4/3 ≈ 1,33 <a class="cite" href="#b6-ref-1">[1]</a>.</p>
+<p>Dalam sin dan cos: tan t = sin t / cos t (cos t ≠ 0); sec t = 1/cos t; csc t = 1/sin t; cot t = cos t / sin t (sin t ≠ 0) <a class="cite" href="#b6-ref-2">[2]</a>.</p>
+<p><strong>Sudut komplemen</strong> <a class="cite" href="#b6-ref-1">[1]</a>: sin t = cos(90° − t) dan tan t = cot(90° − t). Contoh falak: sudut zenit = 90° − tinggi Matahari, sehingga cos(zenit) = sin(tinggi).</p>
+<p><strong>Sudut istimewa</strong> <a class="cite" href="#b6-ref-1">[1]</a>:</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Sudut</th>
+<th>sin</th>
+<th>cos</th>
+<th>tan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30°</td>
+<td>1/2</td>
+<td>√3/2</td>
+<td>√3/3</td>
+</tr>
+<tr>
+<td>45°</td>
+<td>√2/2</td>
+<td>√2/2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>60°</td>
+<td>√3/2</td>
+<td>1/2</td>
+<td>√3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nilai 45° diturunkan penulis sumber dari rasio sisi s, s, s√2 dan dilaporkan di atas sesuai tabel; angka 30° dan 60° langsung dari sumber.</p>
+<figure><img loading="lazy" alt="Segitiga siku-siku dengan sisi depan, samping, miring, dan rumus SohCahToa." src="../assets/img/bab06/02-sohcahtoa.svg" /><figcaption>Gambar 6.2. SohCahToa <a class="cite" href="#b6-ref-1">[1]</a>. Skema orisinal SamawatLab dengan angka 3–4–5 dari sumber.</figcaption></figure>
+<h4>3. Lingkaran satuan dan kuadran</h4>
+<p>Lingkaran satuan berpusat di (0, 0) dengan jari-jari 1; persamaannya x² + y² = 1 <a class="cite" href="#b6-ref-3">[3]</a>. Kosinus sudut t adalah nilai-x titik ujung busur dan sinus adalah nilai-y <a class="cite" href="#b6-ref-3">[3]</a>. Maka identitas Pythagoras:</p>
+<pre><code>cos² t + sin² t = 1
+</code></pre>
+<p><a class="cite" href="#b6-ref-3">[3]</a>. Contoh sumber: pada 90°, titik (0, 1), sehingga cos 90° = 0 dan sin 90° = 1 <a class="cite" href="#b6-ref-3">[3]</a>. Hitungan saya: sin²30° + cos²30° = 0,25 + 0,75 = 1.</p>
+<p><strong>Tanda per kuadran</strong> (mnemonik "A Smart Trig Class") <a class="cite" href="#b6-ref-2">[2]</a>: kuadran I semua positif; II hanya sin dan csc; III hanya tan dan cot; IV hanya cos dan sec.</p>
+<figure><img loading="lazy" alt="Lingkaran satuan dengan empat kuadran dan tanda fungsi." src="../assets/img/bab06/03-lingkaran-satuan.svg" /><figcaption>Gambar 6.3. Lingkaran satuan dan tanda fungsi per kuadran <a class="cite" href="#b6-ref-2">[2]</a><a class="cite" href="#b6-ref-3">[3]</a>. Skema orisinal SamawatLab.</figcaption></figure>
+<h4>4. Grafik sinus dan kosinus</h4>
+<p>Dengan titik bergerak mengelilingi lingkaran satuan, sin t dan cos t naik-turun di antara −1 dan 1 dan berulang setiap 360° (2π rad). Pernyataan periode ini adalah penjelasan penulis (halaman yang dibuka tidak membahasnya); nilai 0, 1, 0, −1, 0 untuk sin pada 0°, 90°, 180°, 270°, 360° mengikuti definisi koordinat-y <a class="cite" href="#b6-ref-3">[3]</a>.</p>
+<figure><img loading="lazy" alt="Grafik sinus dan kosinus untuk satu periode." src="../assets/img/bab06/04-grafik.svg" /><figcaption>Gambar 6.4. Satu periode sinus dan kosinus. Skema orisinal SamawatLab; periode adalah penjelasan penulis.</figcaption></figure>
+<h4>5. Hukum sinus dan hukum kosinus</h4>
+<p>Untuk segitiga dengan sudut α, β, γ dan sisi di hadapannya a, b, c <a class="cite" href="#b6-ref-4">[4]</a><a class="cite" href="#b6-ref-5">[5]</a>:</p>
+<pre><code>sin α / a = sin β / b = sin γ / c                       (hukum sinus)
+a² = b² + c² − 2bc cos α   (dan dua bentuk lain)         (hukum kosinus)
+</code></pre>
+<ul>
+<li>Hukum sinus dipakai pada kasus ASA atau AAS; kasus SSA bersifat <strong>ambigu</strong> dan bisa memberi satu, dua, atau tanpa segitiga <a class="cite" href="#b6-ref-4">[4]</a>.</li>
+<li>Hukum kosinus dipakai pada kasus SAS (cari sisi) dan SSS (cari sudut dengan cos α = (b² + c² − a²)/(2bc)) <a class="cite" href="#b6-ref-5">[5]</a>.</li>
+</ul>
+<p>Contoh sumber (AAS): α = 50°, γ = 30°, a = 10 → β = 100°, c = 10 sin 30°/sin 50° ≈ 6,5, b = 10 sin 100°/sin 50° ≈ 12,9 <a class="cite" href="#b6-ref-4">[4]</a>; dicek ulang: 6,527 dan 12,856 (hitungan saya). Contoh sumber (SSS): a = 20, b = 25, c = 18 → cos α = 549/900 ≈ 0,61, α ≈ 52,4° <a class="cite" href="#b6-ref-5">[5]</a>; dicek ulang: 52,41°.</p>
+<figure><img loading="lazy" alt="Hukum sinus dan kosinus pada segitiga umum dengan contoh angka sumber." src="../assets/img/bab06/05-hukum-segitiga.svg" /><figcaption>Gambar 6.5. Hukum sinus <a class="cite" href="#b6-ref-4">[4]</a> dan kosinus <a class="cite" href="#b6-ref-5">[5]</a> dengan contoh angka dari sumber.</figcaption></figure>
+<h4>6. Fungsi invers: arcsin, arccos, arctan</h4>
+<p>Notasi sin⁻¹ x (arcsin) adalah fungsi balik, <strong>bukan</strong> 1/sin x <a class="cite" href="#b6-ref-6">[6]</a>. Domain dan jangkauan utama <a class="cite" href="#b6-ref-6">[6]</a>:</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Fungsi</th>
+<th>Domain</th>
+<th>Jangkauan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arcsin</td>
+<td>[−1, 1]</td>
+<td>[−π/2, π/2]</td>
+</tr>
+<tr>
+<td>arccos</td>
+<td>[−1, 1]</td>
+<td>[0, π]</td>
+</tr>
+<tr>
+<td>arctan</td>
+<td>semua bilangan real</td>
+<td>(−π/2, π/2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contoh sumber: sin⁻¹(0,97) ≈ 1,3252 rad, sekitar 75,93° <a class="cite" href="#b6-ref-6">[6]</a>. Akibat jangkauan terbatas: arcsin hanya mengembalikan sudut −90° sampai 90°, sehingga sin 170° = sin 10° = 0,1736 tetapi arcsin(0,1736) = 10°, bukan 170° (hitungan saya). Inilah sebab kasus SSA pada hukum sinus ambigu: sudut tumpul bersinus sama juga mungkin <a class="cite" href="#b6-ref-4">[4]</a>.</p>
+<h4>7. atan2: sudut pada kuadran yang benar</h4>
+<p>arctan(y/x) hanya mengembalikan sudut di (−90°, 90°) sehingga kuadran II dan III tertukar <a class="cite" href="#b6-ref-6">[6]</a>. Fungsi <strong>atan2(y, x)</strong> memilih cabang sehingga hasilnya adalah sudut bertanda (dalam radian) antara sinar ke (1, 0) dan sinar ke (x, y), dalam rentang [−π, π]; argumen pertama adalah y dan kedua x <a class="cite" href="#b6-ref-7">[7]</a>.</p>
+<p>Contoh sumber (NumPy): untuk titik (−1,−1), (1,−1), (1,1), (−1,1), arctan2(y, x) memberi −135°, −45°, 45°, 135° <a class="cite" href="#b6-ref-7">[7]</a>.</p>
+<p>Contoh saya (): titik (x, y) = (−3, 4). arctan(y/x) = −53,13° (di kuadran IV, salah), sedangkan atan2(4, −3) = 126,87° (kuadran II, benar). Untuk memperoleh azimut 0°–360°, tambahkan 360° bila hasil negatif (penjelasan penulis).</p>
+<figure><img loading="lazy" alt="Perbandingan arctan(y/x) dan atan2(y, x) pada titik di kuadran II." src="../assets/img/bab06/06-atan2.svg" /><figcaption>Gambar 6.6. atan2 memilih kuadran yang benar; arctan(y/x) tidak <a class="cite" href="#b6-ref-6">[6]</a><a class="cite" href="#b6-ref-7">[7]</a>. Angka hitungan saya.</figcaption></figure></section>
+<section id="b6-contoh-hitung"><h3>Contoh hitung</h3><p><strong>Masalah 1: tinggi Matahari dari bayangan.</strong> Tongkat tegak 1,0 m membentuk bayangan 1,5 m di tanah datar. Berapa tinggi Matahari?</p>
+<p><strong>Metode.</strong> Segitiga siku-siku: depan (tinggi tongkat) 1,0 dan samping (bayangan) 1,5. tan h = depan/samping <a class="cite" href="#b6-ref-1">[1]</a>, jadi h = arctan(1,0/1,5).</p>
+<p><strong>Hasil.</strong> h = 33,69° (hitungan saya). Sudut zenit = 90° − 33,69° = 56,31°.</p>
+<p><strong>Interpretasi dan ketelitian.</strong> Dengan data hanya dua angka signifikan (Bab <a href="#bab-4">4</a>), tulis h ≈ 34°.</p>
+<p><strong>Masalah 2: azimut kiblat Semarang dengan atan2.</strong> Rumus Bab <a href="vol-1.html#bab-3">3</a>: Q = atan2(sin Δλ, cos φx · tan φk − sin φx · cos Δλ), Δλ = λk − λx, dengan Semarang (−6,9666°; 110,4203° BT) dan Ka'bah (21,4225° LU; 39,8262° BT).</p>
+<p><strong>Hasil (hitungan saya).</strong> y = sin Δλ = −0,94319 dan x = 0,42975. atan2(y, x) = −65,504°. Tambah 360° → <strong>294,496°</strong>, sama dengan Bab <a href="#bab-4">4</a>. Di sini x &gt; 0, sehingga arctan(y/x) kebetulan memberi angka yang sama (−65,504°); untuk lokasi dengan x &lt; 0, hanya atan2 yang benar. Jakarta: y = −0,92064, x = 0,43227, azimut 295,152°.</p>
+<p><strong>Validasi.</strong> 294,5° berada di antara barat (270°) dan barat laut (315°), sesuai kenyataan.</p></section>
+<section id="b6-perhitungan-langkah-demi-langkah"><h3>Perhitungan langkah demi langkah</h3><p>Dua perhitungan trigonometri: <strong>tinggi Matahari dari bayangan</strong> dan <strong>azimut kiblat Semarang dengan atan2</strong>.</p>
+<h4>Langkah 1. Tinggi Matahari dari bayangan</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>tan h = depan/samping = tinggi tongkat ÷ bayangan</td>
+<td>1,0 ÷ 1,5</td>
+<td>tan h = 0,666667</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>h = arctan(tan h)</td>
+<td>arctan(0,666667)</td>
+<td>h = 33,6901°</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>zenit z = 90° − h</td>
+<td>90 − 33,6901</td>
+<td>z = 56,3099°</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>angka signifikan (data 2 AS)</td>
+<td>33,69°</td>
+<td><strong>h ≈ 34°</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 2. Azimut kiblat dengan atan2</h4>
+<p>Δλ = λ_K − λ_S = 39,8262 − 110,4203 = −70,5941°.</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>y = sin Δλ</td>
+<td>sin(−70,5941°)</td>
+<td>y = −0,94319</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>tan φ_K</td>
+<td>tan(21,4225°)</td>
+<td>0,392349</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>x = cos φ_S · tan φ_K − sin φ_S · cos Δλ</td>
+<td>0,992617 × 0,392349 − (−0,121291) × 0,332258</td>
+<td>x = 0,42975</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Q = atan2(y, x)</td>
+<td>atan2(−0,94319, 0,42975)</td>
+<td>−65,5042°</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>tambah 360° bila negatif</td>
+<td>−65,5042 + 360</td>
+<td><strong>Q = 294,4958°</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Mengapa atan2? x &gt; 0 di sini, sehingga arctan(y/x) = −65,5042° kebetulan sama; bila x &lt; 0 hanya atan2 yang memberi kuadran benar. Arti: 294,4958° adalah 24,4958° dari barat ke arah utara.</p>
+<h4>Langkah 3. Pemeriksaan hasil</h4>
+<ul>
+<li>Azimut kiblat dari rumus yang sama dihitung ulang secara terpisah: 294,4958°.</li>
+<li>Metode vektor 3D (uji tambahan): 294,4958°.</li>
+<li>Kuadran: 294,5° terletak antara barat (270°) dan barat laut (315°), sesuai kenyataan.</li>
+</ul>
+<p><strong>Hasil bab:</strong> h = 33,69° (≈ 34°) dan azimut kiblat Semarang <strong>294,4958°</strong>.</p></section>
+<section id="b6-kegunaan-rumus-di-bab-lain"><h3>Kegunaan rumus di bab lain</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Rumus / hasil</th>
+<th>Berasal dari (sebelum)</th>
+<th>Dipakai di (sesudah)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tan h = depan/samping</td>
+<td>Bab <a href="#bab-5">5</a> (segitiga siku-siku)</td>
+<td>Bab <a href="vol-4.html#bab-22">22</a> dan <a href="vol-4.html#bab-26">26</a> (bayangan tongkat istiwa), Bab <a href="vol-5.html#bab-32">32</a> (Asar: cot h = k + tan|φ − δ|)</td>
+</tr>
+<tr>
+<td>atan2(y, x) dengan kuadran</td>
+<td>Bab 6</td>
+<td>Bab <a href="vol-3.html#bab-13">13</a> (azimut Matahari), Bab <a href="vol-3.html#bab-14">14</a> (asensio rekta), Bab <a href="vol-4.html#bab-19">19</a> dan <a href="vol-4.html#bab-20">20</a> (azimut kiblat), Bab <a href="vol-4.html#bab-26">26</a> (azimut Matahari rashdul), Bab <a href="vol-5.html#bab-29">29</a> (asensio rekta Matahari)</td>
+</tr>
+<tr>
+<td>Azimut kiblat 294,4958°</td>
+<td>Bab <a href="vol-1.html#bab-3">3</a> dan <a href="#bab-7">7</a> (rumus segitiga kiblat)</td>
+<td>Bab <a href="vol-4.html#bab-17">17</a>–<a href="vol-4.html#bab-20">20</a> (komponen dan bentuk rumus), Bab <a href="vol-4.html#bab-21">21</a>–<a href="vol-4.html#bab-27">27</a> (pengukuran dan penerapan)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b6-masalah-dan-keterbatasan"><h3>Masalah dan keterbatasan</h3><ul>
+<li><strong>Mode derajat vs radian.</strong> Kesalahan paling umum; periksa kalkulator <a class="cite" href="#b6-ref-6">[6]</a>.</li>
+<li><strong>sin⁻¹ bukan 1/sin.</strong> Notasi yang menyesatkan <a class="cite" href="#b6-ref-6">[6]</a>.</li>
+<li><strong>Kasus SSA ambigu.</strong> Selalu periksa apakah sudut tumpul juga mungkin <a class="cite" href="#b6-ref-4">[4]</a>.</li>
+<li><strong>arctan tanpa kuadran.</strong> Gunakan atan2, dan ingat urutan argumen (y dahulu) <a class="cite" href="#b6-ref-7">[7]</a>.</li>
+<li><strong>Pembulatan.</strong> Mengurangkan dua sudut yang hampir sama kehilangan angka signifikan (Bab <a href="#bab-4">4</a>).</li>
+<li><strong>Trigonometri bidang vs bola.</strong> Hukum sinus dan kosinus di bab ini untuk segitiga datar; segitiga pada permukaan bola memakai rumus bola (Bab <a href="#bab-7">7</a>).</li>
+<li><strong>Nilai atan2 pada kasus khusus</strong> (misalnya x = y = 0) mengikuti konvensi bahasa pemrograman <a class="cite" href="#b6-ref-7">[7]</a>.</li>
+</ul></section>
+<section id="b6-penerapan"><h3>Penerapan</h3><ul>
+<li><strong>Tinggi Matahari dan zenit</strong> dari tongkat dan bayangan (Contoh 1).</li>
+<li><strong>Azimut kiblat</strong> dengan atan2 (Contoh 2).</li>
+<li><strong>Konversi koordinat</strong> dari (x, y) ke arah dan jarak.</li>
+<li><strong>Hukum kosinus</strong> untuk jarak antartitik bila sisi dan sudut apit diketahui.</li>
+<li><strong>Jam sudut dan deklinasi</strong> pada segitiga bola (Bab <a href="#bab-7">7</a> dan <a href="#bab-8">8</a>).</li>
+</ul></section>
+<section id="b6-topik-lanjutan"><h3>Topik lanjutan</h3><ul>
+<li><strong>Identitas jumlah-sudut</strong> (sin(A ± B), dll.) dipakai pada rumus bola.</li>
+<li><strong>Trigonometri bola:</strong> aturan kosinus bola dan sinus bola (Bab <a href="#bab-7">7</a>).</li>
+<li><strong>Deret dan aproksimasi</strong> sin x ≈ x untuk x kecil (x dalam radian), dibahas bersama kalkulus.</li>
+<li><strong>Ketelitian numerik</strong> atan2 dan arccos dekat batas domain.</li>
+</ul></section>
+<section id="b6-cek-pemahaman"><h3>Cek pemahaman</h3><p><strong>Soal</strong></p>
+<ol>
+<li>Segitiga siku-siku bersisi tegak 5 dan 12 (sisi miring 13). Hitung sin, cos, dan tan sudut di depan sisi 5.</li>
+<li>Tulis sin 60°, cos 30°, dan tan 45° dalam bentuk akar, lalu sebutkan hubungan komplemennya.</li>
+<li>Pada kuadran manakah sin positif dan cos negatif? Berapa tanda tan di situ?</li>
+<li>Dua sudut segitiga 40° dan 60°, sisi di depan 40° adalah 8. Hitung sisi di depan 60°.</li>
+<li>Segitiga dengan sisi 5 dan 7 mengapit sudut 60°. Hitung sisi ketiga.</li>
+<li>Hitung arcsin(0,5) dalam derajat. Mengapa sin 150° juga 0,5 tetapi arcsin tidak memberi 150°?</li>
+<li>Hitung atan2(4, −3) dalam derajat dan jelaskan mengapa arctan(4/−3) salah.</li>
+<li>Tongkat 2,0 m berbayang 2,0 m. Berapa tinggi dan zenit Matahari?</li>
+</ol>
+<p><strong>Kunci jawaban</strong></p>
+<ol>
+<li>sin = 5/13 ≈ 0,3846, cos = 12/13 ≈ 0,9231, tan = 5/12 ≈ 0,4167 <a class="cite" href="#b6-ref-1">[1]</a> (hitungan saya).</li>
+<li>sin 60° = √3/2; cos 30° = √3/2; tan 45° = 1. sin 60° = cos(90° − 60°) = cos 30° <a class="cite" href="#b6-ref-1">[1]</a>.</li>
+<li>Kuadran II; tan negatif (sin/cos) <a class="cite" href="#b6-ref-2">[2]</a>.</li>
+<li>sin β/b = sin α/a → b = 8 · sin 60°/sin 40° = 8 × 0,8660/0,6428 ≈ <strong>10,78</strong> <a class="cite" href="#b6-ref-4">[4]</a> (hitungan saya).</li>
+<li>a² = 5² + 7² − 2·5·7·cos 60° = 25 + 49 − 35 = 39 → a = <strong>6,245</strong> <a class="cite" href="#b6-ref-5">[5]</a> (hitungan saya).</li>
+<li>arcsin(0,5) = <strong>30°</strong> <a class="cite" href="#b6-ref-6">[6]</a>; jangkauan utama arcsin hanya −90° sampai 90°, sehingga 150° tidak muncul <a class="cite" href="#b6-ref-6">[6]</a>; 150° = 180° − 30° juga bersinus 0,5.</li>
+<li>atan2(4, −3) = <strong>126,87°</strong> (kuadran II) <a class="cite" href="#b6-ref-7">[7]</a>; arctan(−4/3) = −53,13° hanya di (−90°, 90°) sehingga kuadran salah <a class="cite" href="#b6-ref-6">[6]</a>.</li>
+<li>h = arctan(2/2) = <strong>45°</strong>, zenit 90° − 45° = <strong>45°</strong> (Bab <a href="#bab-5">5</a>, contoh bayangan).</li>
+</ol>
+<p>Saran topik berikutnya: Bab <a href="#bab-7">7</a> Trigonometri Bola.</p></section>
+<section id="b6-media-belajar"><h3>Media belajar</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Media</th>
+<th>Jenis</th>
+<th>Untuk memahami</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://openstax.org/books/precalculus-2e/pages/5-4-right-triangle-trigonometry">Precalculus 2e §5.4 Right Triangle Trigonometry</a>, OpenStax</td>
+<td>Buku teks terbuka</td>
+<td>SohCahToa, sudut istimewa</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/algebra-and-trigonometry/pages/7-3-unit-circle">Algebra and Trigonometry §7.3 Unit Circle</a>, OpenStax</td>
+<td>Buku teks terbuka</td>
+<td>Lingkaran satuan</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/precalculus/pages/8-1-non-right-triangles-law-of-sines">Precalculus §8.1 Law of Sines</a>, OpenStax</td>
+<td>Buku teks terbuka</td>
+<td>Hukum sinus dan kasus ambigu</td>
+</tr>
+<tr>
+<td><a href="https://numpy.org/doc/1.16/reference/generated/numpy.arctan2.html">numpy.arctan2</a>, NumPy</td>
+<td>Dokumentasi</td>
+<td>atan2 dan kuadran</td>
+</tr>
+</tbody>
+</table></div>
+<p>Semua tautan dibuka untuk menyusun bab ini.</p></section>
+<section id="b6-konsep"><h3>Konsep</h3><h4>Derajat</h4>
+<p>Derajat adalah satuan sudut; satu putaran penuh 360° dan sudut lurus 180° [Bab 5]. Falak memakai derajat untuk lintang, bujur, azimut, dan tinggi.</p>
+<h4>Radian</h4>
+<p>Satu radian adalah sudut pusat yang memotong busur sepanjang jari-jari; 2π rad = 360° [Bab 5]. Fungsi trigonometri pada bahasa pemrograman umumnya bekerja dalam radian.</p>
+<h4>Konversi</h4>
+<p>rad = derajat × π/180 dan derajat = rad × 180/π. Contoh: 3 rad ≈ 171,89°, dan 1 rad = 57,2958° (hitungan saya).</p>
+<h4>Sinus</h4>
+<p>Sinus sudut lancip adalah sisi depan dibagi sisi miring <a class="cite" href="#b6-ref-1">[1]</a>; pada lingkaran satuan sinus adalah koordinat-y <a class="cite" href="#b6-ref-3">[3]</a>.</p>
+<h4>Kosinus</h4>
+<p>Kosinus adalah sisi samping dibagi sisi miring <a class="cite" href="#b6-ref-1">[1]</a>; pada lingkaran satuan adalah koordinat-x <a class="cite" href="#b6-ref-3">[3]</a>.</p>
+<h4>Tangen</h4>
+<p>Tangen adalah sisi depan dibagi sisi samping <a class="cite" href="#b6-ref-1">[1]</a>, atau sin t / cos t dengan cos t ≠ 0 <a class="cite" href="#b6-ref-2">[2]</a>.</p>
+<h4>Cotangen</h4>
+<p>Cotangen adalah kebalikan tangen: cot t = cos t / sin t, sin t ≠ 0 <a class="cite" href="#b6-ref-2">[2]</a>.</p>
+<h4>Secan</h4>
+<p>Secan adalah kebalikan kosinus: sec t = 1/cos t <a class="cite" href="#b6-ref-2">[2]</a>.</p>
+<h4>Cosecan</h4>
+<p>Cosecan adalah kebalikan sinus: csc t = 1/sin t <a class="cite" href="#b6-ref-2">[2]</a>.</p>
+<h4>Identitas</h4>
+<p>Identitas dasar: cos²t + sin²t = 1 <a class="cite" href="#b6-ref-3">[3]</a>; tan t = sin t / cos t <a class="cite" href="#b6-ref-2">[2]</a>; sin t = cos(90° − t) <a class="cite" href="#b6-ref-1">[1]</a>.</p>
+<h4>Aturan sinus</h4>
+<p>sin α/a = sin β/b = sin γ/c; dipakai pada ASA dan AAS, ambigu pada SSA <a class="cite" href="#b6-ref-4">[4]</a>.</p>
+<h4>Aturan kosinus</h4>
+<p>a² = b² + c² − 2bc cos α; dipakai pada SAS dan SSS <a class="cite" href="#b6-ref-5">[5]</a>. Bila α = 90° suku terakhir hilang dan rumusnya menjadi Pythagoras.</p>
+<h4>Kuadran</h4>
+<p>Empat bagian bidang koordinat; tanda fungsi: I semua positif, II sin, III tan, IV cos <a class="cite" href="#b6-ref-2">[2]</a>.</p>
+<h4>Lingkaran satuan</h4>
+<p>Lingkaran berpusat di (0,0), jari-jari 1, persamaan x² + y² = 1 <a class="cite" href="#b6-ref-3">[3]</a>.</p>
+<h4>Grafik trigonometri</h4>
+<p>Grafik sin dan cos berosilasi antara −1 dan 1 dan berulang tiap 360° (penjelasan penulis, belum dirujuk).</p>
+<h4>Invers trigonometri</h4>
+<p>Fungsi balik arcsin, arccos, arctan dengan jangkauan utama terbatas; sin⁻¹ bukan 1/sin <a class="cite" href="#b6-ref-6">[6]</a>.</p>
+<h4>Arctan</h4>
+<p>arctan memiliki domain semua bilangan real dan jangkauan (−90°, 90°) <a class="cite" href="#b6-ref-6">[6]</a>; karena itu tidak membedakan kuadran II dari IV.</p>
+<h4>Atan2</h4>
+<p>atan2(y, x) memberi sudut bertanda dalam [−π, π] pada kuadran yang benar; argumen pertama y, kedua x <a class="cite" href="#b6-ref-7">[7]</a>.</p>
+<h4>Penerapan sudut</h4>
+<p>Penerapan sudut di falak: tinggi Matahari dari bayangan, azimut kiblat, dan konversi koordinat; hasil atan2 negatif diubah ke 0°–360° dengan menambah 360° (penjelasan penulis).</p></section>
+<section id="b6-topik-terkait"><h3>Topik terkait</h3><p>Bab dan topik yang paling dekat dengan pembahasan ini. Yang bertaut dapat dibuka langsung; yang tanpa tautan belum ditulis atau belum punya bab tersendiri.</p>
+<ul>
+<li><strong>Sebaiknya dibaca lebih dulu:</strong> <a href="#bab-5">Bab 5: Geometri</a></li>
+<li><strong>Metode yang dipakai:</strong> <a href="#bab-7">Bab 7: Trigonometri Bola</a></li>
+<li><strong>Topik yang berkaitan:</strong> <a href="#bab-4">Bab 4: Matematika Dasar</a></li>
+<li><strong>Dipakai untuk:</strong> Arah Kiblat; Tinggi Matahari</li>
+</ul></section>
+<section id="b6-referensi"><h3>Referensi</h3><ol class="pustaka"><li id="b6-ref-1"><span class="no">[1]</span> OpenStax. <em>Precalculus 2e, 5.4 Right Triangle Trigonometry</em>. <a href="https://openstax.org/books/precalculus-2e/pages/5-4-right-triangle-trigonometry" rel="noopener">https://openstax.org/books/precalculus-2e/pages/5-4-right-triangle-trigonometry</a></li><li id="b6-ref-2"><span class="no">[2]</span> OpenStax. <em>Precalculus, 5.3 The Other Trigonometric Functions</em>. <a href="https://openstax.org/books/precalculus/pages/5-3-the-other-trigonometric-functions" rel="noopener">https://openstax.org/books/precalculus/pages/5-3-the-other-trigonometric-functions</a></li><li id="b6-ref-3"><span class="no">[3]</span> OpenStax. <em>Algebra and Trigonometry, 7.3 Unit Circle</em>. <a href="https://openstax.org/books/algebra-and-trigonometry/pages/7-3-unit-circle" rel="noopener">https://openstax.org/books/algebra-and-trigonometry/pages/7-3-unit-circle</a></li><li id="b6-ref-4"><span class="no">[4]</span> OpenStax. <em>Precalculus, 8.1 Non-right Triangles: Law of Sines</em>. <a href="https://openstax.org/books/precalculus/pages/8-1-non-right-triangles-law-of-sines" rel="noopener">https://openstax.org/books/precalculus/pages/8-1-non-right-triangles-law-of-sines</a></li><li id="b6-ref-5"><span class="no">[5]</span> OpenStax. <em>Precalculus, 8.2 Non-right Triangles: Law of Cosines</em>. <a href="https://openstax.org/books/precalculus/pages/8-2-non-right-triangles-law-of-cosines" rel="noopener">https://openstax.org/books/precalculus/pages/8-2-non-right-triangles-law-of-cosines</a></li><li id="b6-ref-6"><span class="no">[6]</span> OpenStax. <em>Precalculus, 6.3 Inverse Trigonometric Functions</em>. <a href="https://openstax.org/books/precalculus/pages/6-3-inverse-trigonometric-functions" rel="noopener">https://openstax.org/books/precalculus/pages/6-3-inverse-trigonometric-functions</a></li><li id="b6-ref-7"><span class="no">[7]</span> NumPy Developers. <em>numpy.arctan2 (NumPy v1.16 Manual)</em>. <a href="https://numpy.org/doc/1.16/reference/generated/numpy.arctan2.html" rel="noopener">https://numpy.org/doc/1.16/reference/generated/numpy.arctan2.html</a></li></ol></section>
+</section>
+<section class="bab" id="bab-7"><header class="bab-h"><p class="eyebrow">Volume 2 · Bab 7</p><h2>Trigonometri Bola</h2><p class="meta"><span>Status: draft</span><span>Tingkat: menengah</span><span>Diperbarui 2026-11-25</span></p></header>
+<div class="kutipan catatan"><p><strong>Jenis bab:</strong> Matematika/fisika · <strong>Volume 2:</strong> Matematika dan Fisika Falak</p><p><strong>Disarankan sudah dibaca:</strong> [Bab 6](#bab-6) (Trigonometri)</p><p>Angka dalam kurung siku, misalnya <a class="cite" href="#b7-ref-1">[1]</a>, merujuk ke <strong>Daftar Pustaka</strong> di akhir bab.</p><p><strong>Catatan penting:</strong> rumus yang bersitasi dibuka langsung dari halaman rujukan. Sumber <a class="cite" href="#b7-ref-4">[4]</a> adalah proyek mahasiswa, bukan buku teks; rumusnya saya cek ulang secara numerik. Butir berlabel <em>penjelasan penulis</em> belum dirujuk. Semua hasil hitung ditandai <em>hitungan saya</em>. Deklinasi Matahari −20° pada contoh adalah <strong>nilai ilustrasi</strong>, bukan data efemeris.</p></div>
+<section id="b7-ringkasan"><h3>Ringkasan</h3><p>Bumi dan bola langit dapat dimodelkan sebagai bola. Pada bola, "garis lurus" adalah busur lingkaran besar, dan segitiga yang sisi-sisinya busur lingkaran besar disebut <strong>segitiga bola</strong> <a class="cite" href="#b7-ref-2">[2]</a>. Ada perbedaan penting dari segitiga datar: sisi diukur sebagai <strong>sudut pusat</strong> <a class="cite" href="#b7-ref-1">[1]</a>, dan jumlah tiga sudutnya lebih dari 180° (pada segitiga kiblat bab ini 240,095°; hitungan saya).</p>
+<p>Dua rumus utama adalah <strong>hukum kosinus bola</strong>, cos a = cos b cos c + sin b sin c cos A <a class="cite" href="#b7-ref-1">[1]</a><a class="cite" href="#b7-ref-2">[2]</a>, dan <strong>hukum sinus bola</strong>, sin A / sin a = sin B / sin b = sin C / sin c <a class="cite" href="#b7-ref-1">[1]</a><a class="cite" href="#b7-ref-2">[2]</a>. Dengan keduanya kita menghitung tiga hal pokok falak: <strong>arah kiblat</strong> (segitiga Kutub–pengamat–Ka'bah), <strong>tinggi dan azimut Matahari</strong> (segitiga astronomi PZX <a class="cite" href="#b7-ref-3">[3]</a>), serta <strong>waktu salat</strong> (menyelesaikan jam sudut H untuk ketinggian Matahari tertentu).</p>
+<figure><img loading="lazy" alt="Peta isi bab: bola, segitiga bola, rumus, segitiga astronomi, penerapan kiblat dan waktu salat." src="../assets/img/bab07/01-peta-bab.svg" /><figcaption>Gambar 7.1. Susunan bab: dari bola ke segitiga bola, rumus, segitiga astronomi, lalu kiblat dan waktu salat.</figcaption></figure></section>
+<section id="b7-fondasi"><h3>Fondasi</h3><ul>
+<li><strong>Bab <a href="#bab-6">6</a>:</strong> sin, cos, tan, hukum sinus dan kosinus datar, arcsin, arccos, dan atan2 (untuk memilih kuadran).</li>
+<li><strong>Bab <a href="#bab-5">5</a>:</strong> lingkaran, busur s = rθ, sudut pusat, dan jarak lintas permukaan Bumi.</li>
+<li><strong>Bab <a href="#bab-4">4</a>:</strong> ketelitian angka; hasil sudut ditulis sesuai data masukan.</li>
+<li><strong>Istilah langit:</strong> bola langit memiliki ekuator langit dan kutub langit; deklinasi diukur dari ekuator langit ke utara (positif) atau selatan (negatif) <a class="cite" href="#b7-ref-6">[6]</a>. Horizon adalah lingkaran besar yang membelah bola langit; zenit adalah titik tepat di atas pengamat; azimut diukur sepanjang horizon dari utara ke timur; tinggi (altitude) adalah sudut dari horizon sepanjang lingkaran besar melalui zenit <a class="cite" href="#b7-ref-5">[5]</a>.</li>
+</ul></section>
+<section id="b7-komponen"><h3>Komponen</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Isi</th>
+<th>Dipakai di falak untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bola</td>
+<td>pusat, jari-jari, lingkaran besar dan kecil</td>
+<td>model Bumi dan bola langit</td>
+</tr>
+<tr>
+<td>Segitiga bola</td>
+<td>tiga titik, tiga busur lingkaran besar, sisi = sudut pusat</td>
+<td>semua hitungan arah dan jarak</td>
+</tr>
+<tr>
+<td>Rumus</td>
+<td>hukum kosinus, hukum sinus, kosinus sudut, analogi Napier</td>
+<td>menyelesaikan segitiga</td>
+</tr>
+<tr>
+<td>Segitiga astronomi</td>
+<td>Kutub P, zenit Z, benda X</td>
+<td>tinggi, azimut, jam sudut</td>
+</tr>
+<tr>
+<td>Penerapan</td>
+<td>kiblat, waktu salat, posisi benda langit</td>
+<td>hisab</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b7-rumus"><h3>Rumus</h3><h4>1. Bola, lingkaran besar, lingkaran kecil, busur</h4>
+<p><strong>Lingkaran besar</strong> adalah perpotongan bola dengan bidang yang melalui pusatnya; <strong>lingkaran kecil</strong> adalah perpotongan dengan bidang yang tidak melalui pusat (penjelasan penulis). Horizon dan ekuator langit adalah contoh lingkaran besar; horizon disebut lingkaran besar yang membagi bola langit menjadi dua bagian <a class="cite" href="#b7-ref-5">[5]</a>. Jarak terpendek antara dua titik di bola adalah busur lingkaran besar di antara keduanya <a class="cite" href="#b7-ref-7">[7]</a>. Paralel lintang (selain ekuator) adalah lingkaran kecil, sehingga <strong>bukan</strong> jalur terpendek.</p>
+<p>Panjang busur s = Rθ (θ dalam radian) (Bab <a href="#bab-5">5</a>). Pada segitiga bola, sisi-sisi a, b, c adalah sudut pusat ∠BOC, ∠COA, ∠AOB (dalam radian) dan panjang busur sebenarnya adalah R·a, R·b, R·c <a class="cite" href="#b7-ref-1">[1]</a>.</p>
+<figure><img loading="lazy" alt="Bola dengan lingkaran besar dan lingkaran kecil." src="../assets/img/bab07/02-lingkaran-besar-kecil.svg" /><figcaption>Gambar 7.2. Lingkaran besar (melalui pusat) dan lingkaran kecil. Skema orisinal SamawatLab; definisi lingkaran besar/kecil adalah penjelasan penulis <a class="cite" href="#b7-ref-5">[5]</a><a class="cite" href="#b7-ref-7">[7]</a>.</figcaption></figure>
+<h4>2. Segitiga bola dan rumusnya</h4>
+<p>Segitiga bola memiliki titik sudut A, B, C; sisi di hadapan sudut itu a, b, c, diukur sebagai sudut pusat <a class="cite" href="#b7-ref-1">[1]</a>. Dengan R = 1 <a class="cite" href="#b7-ref-1">[1]</a>:</p>
+<pre><code>cos a = cos b cos c + sin b sin c cos A          (kosinus sisi)
+sin A / sin a = sin B / sin b = sin C / sin c    (sinus)
+cos A = −cos B cos C + sin B sin C cos a         (kosinus sudut)
+</code></pre>
+<p>Dua rumus pertama juga tertulis di <a class="cite" href="#b7-ref-2">[2]</a>; rumus ketiga di <a class="cite" href="#b7-ref-1">[1]</a><a class="cite" href="#b7-ref-2">[2]</a>. Dua bentuk lain dari hukum kosinus diperoleh dengan menukar huruf <a class="cite" href="#b7-ref-1">[1]</a>.</p>
+<p><strong>Analogi Napier</strong> <a class="cite" href="#b7-ref-1">[1]</a>:</p>
+<pre><code>sin[(A−B)/2] / sin[(A+B)/2] = tan[(a−b)/2] / tan(c/2)
+cos[(A−B)/2] / cos[(A+B)/2] = tan[(a+b)/2] / tan(c/2)
+</code></pre>
+<p>Dipakai bila dua sisi dan satu sudut apit (atau dua sudut dan satu sisi) diketahui. Hitungan saya pada segitiga kiblat (Contoh hitung): ruas kiri = ruas kanan = −0,3310 (cocok).</p>
+<figure><img loading="lazy" alt="Segitiga bola dengan sisi sebagai sudut pusat dan tiga rumus utama." src="../assets/img/bab07/03-segitiga-bola.svg" /><figcaption>Gambar 7.3. Segitiga bola dan tiga rumus utama <a class="cite" href="#b7-ref-1">[1]</a><a class="cite" href="#b7-ref-2">[2]</a>. Skema orisinal SamawatLab.</figcaption></figure>
+<h4>3. Segitiga astronomi PZX</h4>
+<p>Segitiga yang dibentuk kutub langit utara P, zenit Z, dan benda langit X disebut segitiga PZX <a class="cite" href="#b7-ref-3">[3]</a>. Sisinya <a class="cite" href="#b7-ref-3">[3]</a>: PZ = 90° − φ (φ lintang pengamat), PX = 90° − δ (kodeklinasi), ZX = z (jarak zenit, z = 90° − h dengan h tinggi). Sudutnya: pada P adalah jam sudut H, pada Z adalah azimut A <a class="cite" href="#b7-ref-3">[3]</a>; di sumber <a class="cite" href="#b7-ref-3">[3]</a> azimut A diukur dari utara ke barat, sedangkan <a class="cite" href="#b7-ref-5">[5]</a> mengukur dari utara ke timur, sehingga konvensi harus dicek sebelum dipakai.</p>
+<p>Hukum kosinus bola pada sisi ZX memberikan (turunan penulis; bentuk setara tertulis di <a class="cite" href="#b7-ref-4">[4]</a>):</p>
+<pre><code>cos z = sin φ sin δ + cos φ cos δ cos H
+sin h = sin φ sin δ + cos φ cos δ cos H
+</code></pre>
+<p><a class="cite" href="#b7-ref-4">[4]</a> menulisnya dalam bentuk sin h = sin f sin d + cos f cos d cos(l − GHA), dengan f lintang. Tinggi Matahari di meridian (H = 0): h = 90° − |φ − δ| (diperiksa ulang: φ = −6,9666° dan δ = −20° memberi h = 76,967°).</p>
+<p>Untuk <strong>terbit/terbenam</strong> (h = 0 dan geometris), cos H = −tan δ · tan φ; rumus ini tertera sebagai soal pembuktian di <a class="cite" href="#b7-ref-3">[3]</a>.</p>
+<figure><img loading="lazy" alt="Segitiga astronomi PZX dengan sisi 90°−φ, 90°−δ, 90°−h dan sudut H di P dan A di Z." src="../assets/img/bab07/05-pzx.svg" /><figcaption>Gambar 7.4. Segitiga astronomi PZX <a class="cite" href="#b7-ref-3">[3]</a>. Skema orisinal SamawatLab.</figcaption></figure>
+<h4>4. Mencari H untuk ketinggian tertentu</h4>
+<p>Mengurai rumus h di atas untuk H (turunan penulis):</p>
+<pre><code>cos H = (sin h − sin φ sin δ) / (cos φ cos δ)
+</code></pre>
+<p>Dengan h diganti ketinggian yang diminta kriteria salat (lihat Bab <a href="vol-1.html#bab-3">3</a>), kita memperoleh jam sudut, lalu waktu = H/15° jam setelah (atau sebelum) tengah hari matahari (Bab <a href="#bab-4">4</a>: 15° per jam).</p></section>
+<section id="b7-contoh-hitung"><h3>Contoh hitung</h3><p><strong>Masalah 1: azimut dan jarak kiblat Semarang dengan trigonometri bola.</strong></p>
+<p><strong>Masukan.</strong> Segitiga N–S–K: N kutub utara, S Semarang (φ = −6,9666°, λ = 110,4203° BT), K Ka'bah (φ = 21,4225° LU, λ = 39,8262° BT). Sisi NS = 90° − (−6,9666°) = 96,9666°, sisi NK = 90° − 21,4225° = 68,5775°, sudut di N = 110,4203° − 39,8262° = 70,5941°.</p>
+<p><strong>Metode.</strong> (1) Hukum kosinus bola untuk sisi SK; (2) hukum kosinus (atau sinus) untuk sudut di S.</p>
+<p><strong>Hasil (hitungan saya).</strong> cos SK = cos NS cos NK + sin NS sin NK cos N → <strong>SK = 74,7685°</strong>, sehingga jarak busur = 74,7685° × π/180 × 6371 km ≈ <strong>8314 km</strong> (R = 6371 km: anggapan belum dirujuk; sama dengan Bab <a href="#bab-5">5</a>). Sudut di S = <strong>65,5042°</strong>; azimut kiblat dihitung dari utara ke arah barat-laut: 360° − 65,5042° = <strong>294,4958°</strong>, sama dengan hasil atan2 (Bab <a href="#bab-6">6</a>). Sudut di K = 103,9967°; jumlah sudut = 70,5941° + 65,5042° + 103,9967° = <strong>240,095°</strong>, lebih dari 180°.</p>
+<p><strong>Catatan arcsin.</strong> Hukum sinus memberi sin S = 0,9100 → arcsin = 65,5042° atau 114,4958° (sudut tumpul bersinus sama); pilihan yang benar ditentukan hukum kosinus (cos S &gt; 0) atau atan2, serupa kasus ambigu di Bab <a href="#bab-6">6</a>.</p>
+<figure><img loading="lazy" alt="Segitiga bola Kutub Utara, Semarang, Ka'bah dengan sisi dan sudut." src="../assets/img/bab07/04-segitiga-kiblat.svg" /><figcaption>Gambar 7.5. Segitiga kiblat N–S–K. Semua angka hitungan saya; koordinat Ka'bah dan Semarang sama seperti Bab 3.</figcaption></figure>
+<p><strong>Masalah 2: setengah panjang siang di Semarang (ilustrasi).</strong> Misal δ = −20° (nilai ilustrasi) dan φ = −6,9666°. cos H = −tan(−20°) · tan(−6,9666°) = −0,04446 → <strong>H = 92,549°</strong> = 370,2 menit = 6 jam 10,2 menit. Jadi dari tengah hari matahari sampai terbenam (secara geometris, tanpa refraksi dan tanpa jari-jari piringan Matahari) sekitar 6 jam 10 menit (hitungan saya). Angka nyata sedikit lebih besar karena refraksi atmosfer dan ukuran Matahari; dua koreksi itu tidak dihitung di bab ini.</p>
+<p><strong>Masalah 3: jam sudut untuk ketinggian −18° (ilustrasi).</strong> Dengan δ = −20°, φ = −6,9666°: cos H = (sin(−18°) − sin φ sin δ)/(cos φ cos δ) → H = 112,072°. Selisih dengan terbenam geometris: 112,072° − 92,549° = 19,523° = 78,1 menit (hitungan saya). Angka −18° adalah contoh ketinggian, bukan penetapan kriteria; kriteria resmi dibahas di Bab <a href="vol-1.html#bab-3">3</a> dan bab waktu salat.</p></section>
+<section id="b7-perhitungan-langkah-demi-langkah"><h3>Perhitungan langkah demi langkah</h3><p>Menyelesaikan <strong>segitiga bola Kutub Utara–Semarang–Ka'bah</strong> (N–S–K) dengan hukum kosinus bola, lalu memeriksanya dengan hukum sinus.</p>
+<h4>Langkah 0. Sisi dan sudut yang diketahui</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NS</td>
+<td>90° − φ_S</td>
+<td>90 − (−6,9666)</td>
+<td>NS = 96,9666°</td>
+</tr>
+<tr>
+<td>NK</td>
+<td>90° − φ_K</td>
+<td>90 − 21,4225</td>
+<td>NK = 68,5775°</td>
+</tr>
+<tr>
+<td>∠N</td>
+<td>λ_S − λ_K</td>
+<td>110,4203 − 39,8262</td>
+<td>N = 70,5941°</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 1. Sisi SK (jarak sudut)</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>cos SK = cos NS cos NK + sin NS sin NK cos N</td>
+<td>−0,121291 × 0,365242 + 0,992617 × 0,930912 × 0,332258</td>
+<td>cos SK = 0,262719</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>SK = arccos</td>
+<td>arccos(0,262719)</td>
+<td>SK = 74,7685°</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>jarak = SK × π/180 × R</td>
+<td>74,7685 × π/180 × 6371</td>
+<td><strong>8313,9 km</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 2. Sudut di Semarang (azimut)</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C4</td>
+<td>cos S = (cos NK − cos NS cos SK) / (sin NS sin SK)</td>
+<td>(0,365242 − −0,121291 × 0,262719) / (0,992617 × 0,964872)</td>
+<td>cos S = 0,414626</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>S = arccos</td>
+<td>arccos(0,414626)</td>
+<td>S = 65,5042°</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>azimut dari utara ke barat-laut = 360° − S</td>
+<td>360 − 65,5042</td>
+<td><strong>294,4958°</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 3. Sudut di Ka'bah dan pemeriksaan</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C7</td>
+<td>cos K = (cos NS − cos NK cos SK) / (sin NK sin SK)</td>
+<td>(−0,121291 − 0,365242 × 0,262719) / (0,930912 × 0,964872)</td>
+<td>K = 103,9967°</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>jumlah sudut N + S + K (&gt; 180° pada bola)</td>
+<td>70,5941 + 65,5042 + 103,9967</td>
+<td>240,0950° (ekses bola 60,0950°)</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>hukum sinus: sin S = sin NK · sin N / sin SK</td>
+<td>0,930912 × 0,943188 / 0,964872</td>
+<td>sin S = 0,909992 → arcsin = 65,5042° atau 114,4958°</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hukum sinus memberi dua kandidat; yang benar S = 65,5042° ditentukan tanda cos S &gt; 0 dari hukum kosinus (Langkah 2).</p>
+<ul>
+<li>Dibanding atan2 (Bab <a href="#bab-6">6</a>): 294,4958° → selisih 0,00000000°.</li>
+<li>Dibanding jarak Bab <a href="#bab-5">5</a>: 8313,9 km (sama).</li>
+</ul>
+<h4>Langkah 4. Pemakaian kedua: setengah panjang siang (ilustrasi δ = −20°)</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>cos H = −tan δ · tan φ</td>
+<td>−tan(−20°) · tan(−6,9666°) = 0,363970 × −0,122193</td>
+<td>cos H = −0,04447</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>H = arccos</td>
+<td>arccos(−0,04447)</td>
+<td>H = 92,549°</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>waktu = H/15</td>
+<td>92,549 ÷ 15</td>
+<td>6,1699 jam = 6 j 10,2 m</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hasil bab:</strong> jarak kiblat 74,7685° (8314 km), azimut kiblat Semarang <strong>294,4958°</strong>, sudut di Ka'bah 103,9967°, dan setengah siang (δ = −20°, ilustrasi) 92,549°.</p></section>
+<section id="b7-kegunaan-rumus-di-bab-lain"><h3>Kegunaan rumus di bab lain</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Rumus / hasil</th>
+<th>Berasal dari (sebelum)</th>
+<th>Dipakai di (sesudah)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hukum kosinus bola (sisi dan sudut)</td>
+<td>Bab <a href="#bab-5">5</a> (sudut pusat), Bab <a href="#bab-6">6</a> (trigonometri bidang)</td>
+<td>Bab <a href="vol-3.html#bab-13">13</a> (konversi koordinat horizontal), Bab <a href="vol-4.html#bab-18">18</a> dan <a href="vol-4.html#bab-20">20</a> (azimut dan jarak kiblat)</td>
+</tr>
+<tr>
+<td>cos H = (sin h − sin φ sin δ)/(cos φ cos δ)</td>
+<td>Bab 7 (rumus kosinus bola pada segitiga kutub–zenit–Matahari)</td>
+<td>Bab <a href="vol-5.html#bab-28">28</a> (konsep waktu salat), Bab <a href="vol-5.html#bab-29">29</a> dan <a href="vol-5.html#bab-30">30</a> (H untuk tinggi tertentu), Bab <a href="vol-5.html#bab-32">32</a>–<a href="vol-5.html#bab-36">36</a> (Asar, Magrib, Isya, Subuh, terbit), Bab <a href="vol-5.html#bab-37">37</a> (algoritma)</td>
+</tr>
+<tr>
+<td>Azimut kiblat 294,4958° dan jarak 8314 km</td>
+<td>Bab <a href="vol-1.html#bab-3">3</a> (dasar syariat dan koordinat), Bab <a href="#bab-5">5</a> dan <a href="#bab-6">6</a></td>
+<td>Bab <a href="vol-4.html#bab-17">17</a> (pengantar), 19 dan 20 (arah dan trigonometri bola untuk kiblat), 26 (rashdul kiblat)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b7-masalah-dan-keterbatasan"><h3>Masalah dan keterbatasan</h3><ul>
+<li><strong>Bumi bukan bola sempurna.</strong> Semua jarak memakai bola 6371 km; arah kiblat pada elipsoid sedikit berbeda (penjelasan penulis, belum dirujuk).</li>
+<li><strong>Konvensi azimut.</strong> Utara→timur <a class="cite" href="#b7-ref-5">[5]</a> vs utara→barat <a class="cite" href="#b7-ref-3">[3]</a>; hasil salah 180° bila tertukar.</li>
+<li><strong>Pembulatan.</strong> Untuk sudut kecil cos mendekati 1 dan pembulatan merusak hasil; pada jarak sangat pendek rumus kosinus kurang stabil dibanding haversine <a class="cite" href="#b7-ref-7">[7]</a>.</li>
+<li><strong>Ambiguitas arcsin.</strong> Gunakan hukum kosinus atau atan2 untuk menentukan sudut tumpul (Bab <a href="#bab-6">6</a>).</li>
+<li><strong>Refraksi dan jari-jari Matahari</strong> diabaikan pada contoh terbit/terbenam.</li>
+<li><strong>Deklinasi bukan konstan.</strong> Nilai −20° hanya ilustrasi; deklinasi Matahari berubah tiap hari (dari efemeris).</li>
+</ul></section>
+<section id="b7-penerapan"><h3>Penerapan</h3><ul>
+<li><strong>Kiblat:</strong> menghitung sudut di S pada segitiga N–S–K.</li>
+<li><strong>Waktu salat:</strong> mencari H untuk ketinggian Matahari yang ditentukan kriteria, lalu mengubahnya menjadi jam.</li>
+<li><strong>Terbit dan terbenam:</strong> cos H = −tan δ tan φ <a class="cite" href="#b7-ref-3">[3]</a>.</li>
+<li><strong>Konversi koordinat:</strong> dari ekuator langit ke horizon (H, δ → h, A).</li>
+<li><strong>Jarak antarkota</strong> sebagai busur lingkaran besar <a class="cite" href="#b7-ref-7">[7]</a>.</li>
+</ul></section>
+<section id="b7-topik-lanjutan"><h3>Topik lanjutan</h3><ul>
+<li><strong>Rumus Napier untuk segitiga bola siku-siku</strong> (tidak disajikan di sini karena sumber teksnya belum dibuka).</li>
+<li><strong>Haversine dan stabilitas numerik</strong> pada jarak pendek <a class="cite" href="#b7-ref-7">[7]</a>.</li>
+<li><strong>Geodesi:</strong> elipsoid referensi dan azimut geodetik.</li>
+<li><strong>Koordinat ekliptika dan ekuator</strong> (Bab <a href="vol-3.html#bab-10">10</a> dan seterusnya).</li>
+</ul></section>
+<section id="b7-cek-pemahaman"><h3>Cek pemahaman</h3><p><strong>Soal</strong></p>
+<ol>
+<li>Mengapa jumlah sudut segitiga bola lebih dari 180°? Berapa jumlahnya pada segitiga kiblat Semarang?</li>
+<li>Ulangi hitung sisi SK untuk Jakarta (φ = −6,2088°, λ = 106,8456° BT) dengan hukum kosinus bola.</li>
+<li>Pada segitiga PZX, berapa sisi PZ dan PX untuk φ = −6,9666° dan δ = −20°?</li>
+<li>Hitung tinggi Matahari pada H = 45° untuk φ = −6,9666°, δ = −20°.</li>
+<li>Hitung H terbenam untuk φ = −6,9666° dan δ = 0°.</li>
+<li>Mengapa paralel lintang bukan jalur terpendek antara dua kota di lintang sama?</li>
+</ol>
+<p><strong>Kunci jawaban</strong></p>
+<ol>
+<li>Karena sisi-sisinya melengkung (busur lingkaran besar); pada segitiga kiblat Semarang jumlahnya 240,095° (hitungan saya). Penjelasan umum mengapa ini terjadi adalah penjelasan penulis.</li>
+<li>NS = 96,2088°, NK = 68,5775°, N = 106,8456 − 39,8262 = 67,0194°. cos SK = cos 96,2088° · cos 68,5775° + sin 96,2088° · sin 68,5775° · cos 67,0194° → <strong>SK = 71,227°</strong>, jarak busur ≈ 7920 km (hitungan saya; R = 6371 km). Sudut di Jakarta memberi azimut 295,152°, sama dengan Bab <a href="vol-1.html#bab-3">3</a>.</li>
+<li>PZ = 90° − (−6,9666°) = 96,9666°; PX = 90° − (−20°) = 110° <a class="cite" href="#b7-ref-3">[3]</a>.</li>
+<li>sin h = sin φ sin δ + cos φ cos δ cos 45° → h ≈ <strong>44,51°</strong> (hitungan saya) <a class="cite" href="#b7-ref-4">[4]</a>.</li>
+<li>cos H = −tan 0° · tan φ = 0 → H = <strong>90°</strong> (6 jam) <a class="cite" href="#b7-ref-3">[3]</a>.</li>
+<li>Jalur terpendek adalah busur lingkaran besar <a class="cite" href="#b7-ref-7">[7]</a>; paralel (selain ekuator) adalah lingkaran kecil, melengkung lebih jauh dari lintasan lingkaran besar (penjelasan penulis).</li>
+</ol>
+<p>Saran topik berikutnya: Bab <a href="#bab-8">8</a> Fisika Astronomi.</p></section>
+<section id="b7-media-belajar"><h3>Media belajar</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Media</th>
+<th>Jenis</th>
+<th>Untuk memahami</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://mathworld.wolfram.com/SphericalTrigonometry.html">Spherical Trigonometry</a>, Wolfram MathWorld</td>
+<td>Ensiklopedia</td>
+<td>Rumus segitiga bola, analogi Napier</td>
+</tr>
+<tr>
+<td><a href="https://www.sites.hps.cam.ac.uk/starry/sphertrig.html">Spherical Trigonometry</a>, Starry Messenger (Univ. Cambridge)</td>
+<td>Halaman penjelasan</td>
+<td>Segitiga bola dan hukum kosinus/sinus</td>
+</tr>
+<tr>
+<td><a href="https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Celestial_Mechanics_(Tatum)/06%3A_The_Celestial_Sphere/6.04%3A_Conversion_Between_Equatorial_and_Altazimuth_Coordinates">Conversion Between Equatorial and Altazimuth Coordinates</a>, J. Tatum</td>
+<td>Buku teks terbuka</td>
+<td>Segitiga PZX</td>
+</tr>
+<tr>
+<td><a href="https://www.physics.unlv.edu/~jeffery/astro/celestial_sphere/horizontal_coordinates.html">The horizontal coordinate system</a>, UNLV</td>
+<td>Halaman penjelasan</td>
+<td>Tinggi dan azimut</td>
+</tr>
+</tbody>
+</table></div>
+<p>Semua tautan dibuka untuk menyusun bab ini.</p></section>
+<section id="b7-konsep"><h3>Konsep</h3><h4>Bola</h4>
+<p>Bola adalah himpunan titik yang berjarak sama (jari-jari R) dari pusat; Bumi dan bola langit dimodelkan sebagai bola (penjelasan penulis). Bab ini memakai R = 6371 km untuk Bumi (anggapan belum dirujuk).</p>
+<h4>Lingkaran besar</h4>
+<p>Lingkaran besar dibentuk oleh bidang melalui pusat bola; busurnya adalah jarak terpendek antara dua titik <a class="cite" href="#b7-ref-7">[7]</a>. Horizon adalah lingkaran besar <a class="cite" href="#b7-ref-5">[5]</a>.</p>
+<h4>Lingkaran kecil</h4>
+<p>Lingkaran kecil dibentuk oleh bidang yang tidak melalui pusat bola (penjelasan penulis); paralel lintang selain ekuator adalah contohnya.</p>
+<h4>Busur</h4>
+<p>Busur pada bola diukur sebagai sudut pusat (rad); panjangnya R·θ <a class="cite" href="#b7-ref-1">[1]</a> (Bab <a href="#bab-5">5</a>).</p>
+<h4>Segitiga bola</h4>
+<p>Segitiga bola dibatasi tiga busur lingkaran besar yang menghubungkan tiga titik pada bola <a class="cite" href="#b7-ref-2">[2]</a>.</p>
+<h4>Sisi dan sudut</h4>
+<p>Sisi diukur sebagai sudut pusat ∠BOC, dll. <a class="cite" href="#b7-ref-1">[1]</a>; sudut adalah sudut antara dua busur di titik sudut. Karena sisi juga sudut, keduanya dalam derajat atau radian.</p>
+<h4>Hukum sinus bola</h4>
+<p>sin A/sin a = sin B/sin b = sin C/sin c <a class="cite" href="#b7-ref-1">[1]</a><a class="cite" href="#b7-ref-2">[2]</a>.</p>
+<h4>Hukum kosinus bola</h4>
+<p>cos a = cos b cos c + sin b sin c cos A <a class="cite" href="#b7-ref-1">[1]</a><a class="cite" href="#b7-ref-2">[2]</a>. Untuk bola kecil dan sisi pendek, rumus mendekati hukum kosinus datar (penjelasan penulis).</p>
+<h4>Hukum kosinus sudut</h4>
+<p>cos A = −cos B cos C + sin B sin C cos a <a class="cite" href="#b7-ref-1">[1]</a><a class="cite" href="#b7-ref-2">[2]</a>.</p>
+<h4>Rumus Napier</h4>
+<p>Analogi Napier menghubungkan selisih dan jumlah sudut dengan selisih dan jumlah sisi <a class="cite" href="#b7-ref-1">[1]</a>. Rumus Napier untuk segitiga siku-siku belum dibuka sumbernya.</p>
+<h4>Segitiga astronomi</h4>
+<p>Segitiga yang menghubungkan kutub langit, zenit, dan benda langit <a class="cite" href="#b7-ref-3">[3]</a>; menyelesaikannya menghubungkan koordinat ekuator dan horizon.</p>
+<h4>Segitiga horizon</h4>
+<p>Segitiga dengan salah satu sisi sepanjang horizon (penjelasan penulis, istilah umum falak); dipakai untuk menghitung terbit/terbenam dan azimutnya.</p>
+<h4>Segitiga ekuator</h4>
+<p>Segitiga dengan sisi sepanjang ekuator langit (penjelasan penulis); dipakai untuk menghubungkan jam sudut dan asensio rekta.</p>
+<h4>Segitiga PZX</h4>
+<p>Segitiga kutub–zenit–benda: PZ = 90° − φ, PX = 90° − δ, ZX = z, sudut H di P dan A di Z <a class="cite" href="#b7-ref-3">[3]</a>.</p>
+<h4>Penyelesaian segitiga bola</h4>
+<p>Dari tiga unsur yang diketahui, unsur lain dicari dengan hukum kosinus atau sinus; hati-hati pada kasus ambigu arcsin (Bab <a href="#bab-6">6</a>).</p>
+<h4>Penerapan kiblat</h4>
+<p>Segitiga N–S–K: SK = 74,7685°, azimut kiblat Semarang = 294,4958° (hitungan saya).</p>
+<h4>Penerapan waktu salat</h4>
+<p>Waktu salat dihitung dengan mencari jam sudut H untuk ketinggian Matahari yang ditentukan; H/15 menghasilkan jam (Bab <a href="#bab-4">4</a>).</p>
+<h4>Posisi benda langit</h4>
+<p>Posisi benda ditulis sebagai (α, δ) atau (A, h); konversi antar-keduanya memakai segitiga PZX <a class="cite" href="#b7-ref-3">[3]</a>.</p></section>
+<section id="b7-topik-terkait"><h3>Topik terkait</h3><p>Bab dan topik yang paling dekat dengan pembahasan ini. Yang bertaut dapat dibuka langsung; yang tanpa tautan belum ditulis atau belum punya bab tersendiri.</p>
+<ul>
+<li><strong>Sebaiknya dibaca lebih dulu:</strong> <a href="#bab-6">Bab 6: Trigonometri</a></li>
+<li><strong>Metode yang dipakai:</strong> Segitiga Astronomi</li>
+<li><strong>Topik yang berkaitan:</strong> <a href="#bab-5">Bab 5: Geometri</a></li>
+<li><strong>Dipakai untuk:</strong> Arah Kiblat; Waktu Salat</li>
+</ul></section>
+<section id="b7-referensi"><h3>Referensi</h3><ol class="pustaka"><li id="b7-ref-1"><span class="no">[1]</span> Wolfram MathWorld. <em>Spherical Trigonometry</em>. <a href="https://mathworld.wolfram.com/SphericalTrigonometry.html" rel="noopener">https://mathworld.wolfram.com/SphericalTrigonometry.html</a></li><li id="b7-ref-2"><span class="no">[2]</span> Eagleton, K. / Department of History and Philosophy of Science, University of Cambridge. <em>Spherical Trigonometry</em> (Starry Messenger, 1999). <a href="https://www.sites.hps.cam.ac.uk/starry/sphertrig.html" rel="noopener">https://www.sites.hps.cam.ac.uk/starry/sphertrig.html</a></li><li id="b7-ref-3"><span class="no">[3]</span> Tatum, J. <em>Celestial Mechanics, 6.4 Conversion Between Equatorial and Altazimuth Coordinates</em>. <a href="https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Celestial_Mechanics_(Tatum" rel="noopener">https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Celestial_Mechanics_(Tatum</a>)/06%3A_The_Celestial_Sphere/6.04%3A_Conversion_Between_Equatorial_and_Altazimuth_Coordinates</li><li id="b7-ref-4"><span class="no">[4]</span> Jackson, P. <em>Astronomical Triangle</em> (proyek Math 308, University of British Columbia). <a href="https://personal.math.ubc.ca/~cass/courses/m308-02b/projects/jackson/Page2.html" rel="noopener">https://personal.math.ubc.ca/~cass/courses/m308-02b/projects/jackson/Page2.html</a></li><li id="b7-ref-5"><span class="no">[5]</span> Jeffery, D. <em>The horizontal coordinate system</em>. University of Nevada, Las Vegas. <a href="https://www.physics.unlv.edu/~jeffery/astro/celestial_sphere/horizontal_coordinates.html" rel="noopener">https://www.physics.unlv.edu/~jeffery/astro/celestial_sphere/horizontal_coordinates.html</a></li><li id="b7-ref-6"><span class="no">[6]</span> OpenStax. <em>Astronomy, 4.1 Earth and Sky</em>. <a href="https://openstax.org/books/astronomy/pages/4-1-earth-and-sky" rel="noopener">https://openstax.org/books/astronomy/pages/4-1-earth-and-sky</a></li><li id="b7-ref-7"><span class="no">[7]</span> Wikipedia. <em>Great-circle distance</em>. <a href="https://en.wikipedia.org/wiki/Great-circle_distance" rel="noopener">https://en.wikipedia.org/wiki/Great-circle_distance</a></li></ol></section>
+</section>
+<section class="bab" id="bab-8"><header class="bab-h"><p class="eyebrow">Volume 2 · Bab 8</p><h2>Fisika Astronomi</h2><p class="meta"><span>Status: draft</span><span>Tingkat: pemula</span><span>Diperbarui 2026-11-25</span></p></header>
+<div class="kutipan catatan"><p><strong>Jenis bab:</strong> Matematika/fisika · <strong>Volume 2:</strong> Matematika dan Fisika Falak</p><p><strong>Disarankan sudah dibaca:</strong> [Bab 7](#bab-7) (Trigonometri Bola)</p><p>Angka dalam kurung siku, misalnya <a class="cite" href="#b8-ref-1">[1]</a>, merujuk ke <strong>Daftar Pustaka</strong> di akhir bab.</p><p><strong>Catatan penting:</strong> definisi, rumus, dan angka bersitasi dibuka langsung dari halaman rujukan. Butir berlabel <em>penjelasan penulis</em> belum dirujuk. Hasil hitung ditandai <em>hitungan saya</em> dan dicek ulang. Jari-jari Bumi 6371 km dan lama rotasi 24 jam dipakai sebagai anggapan sederhana, belum dirujuk.</p></div>
+<section id="b8-ringkasan"><h3>Ringkasan</h3><p>Hukum falak tidak berdiri sendiri: gerak Matahari, Bulan, dan Bumi tunduk pada hukum fisika. Bab ini mengumpulkan bekal fisikanya: <strong>gerak</strong> (posisi, kecepatan, percepatan, gerak melingkar), <strong>gaya dan gravitasi</strong> (hukum Newton dan Kepler), <strong>besaran kekal</strong> (momentum dan energi), serta <strong>cahaya</strong> (gelombang elektromagnetik, spektrum, refraksi, dan optik teleskop).</p>
+<p>Empat pesan utama. <strong>Pertama</strong>, kecepatan adalah besaran vektor: perpindahan dibagi waktu, dan berbeda dari jarak tempuh <a class="cite" href="#b8-ref-1">[1]</a>. <strong>Kedua</strong>, benda yang bergerak melingkar beraturan mengalami percepatan sentripetal a = v²/r <a class="cite" href="#b8-ref-2">[2]</a>; rotasi Bumi memberi 15° per jam yang kita pakai sejak Bab <a href="#bab-4">4</a>. <strong>Ketiga</strong>, Kepler menyatakan P² = a³ (P tahun, a dalam au) <a class="cite" href="#b8-ref-7">[7]</a>, dan Newton menjelaskan sebabnya lewat gravitasi F = G m₁m₂/r² <a class="cite" href="#b8-ref-4">[4]</a><a class="cite" href="#b8-ref-8">[8]</a>. <strong>Keempat</strong>, atmosfer membiaskan cahaya sehingga Matahari terlihat lebih tinggi dari posisi sebenarnya (sekitar 34′ di horizon) <a class="cite" href="#b8-ref-13">[13]</a>, dan itu memengaruhi saat terbit dan terbenam.</p>
+<figure><img loading="lazy" alt="Peta isi bab: gerak, gaya dan gravitasi, momentum dan energi, cahaya dan optik." src="../assets/img/bab08/01-peta-bab.svg" /><figcaption>Gambar 8.1. Susunan bab: gerak, gaya dan gravitasi, besaran kekal, lalu cahaya dan optik.</figcaption></figure></section>
+<section id="b8-fondasi"><h3>Fondasi</h3><ul>
+<li><strong>Bab <a href="#bab-4">4</a>:</strong> pangkat, notasi ilmiah, satuan, dan ketelitian angka.</li>
+<li><strong>Bab <a href="#bab-5">5</a>–<a href="#bab-6">6</a>:</strong> radian, busur s = rθ, dan trigonometri.</li>
+<li><strong>Bab <a href="#bab-7">7</a>:</strong> segitiga PZX dan perhitungan jam sudut (dipakai pada contoh refraksi).</li>
+<li><strong>Konstanta:</strong> c = 299 792 458 m/s dan 1 au = 149 597 870 700 m, keduanya tepat menurut definisi (Bab <a href="#bab-4">4</a>) <a class="cite" href="#b8-ref-14">[14]</a><a class="cite" href="#b8-ref-15">[15]</a>.</li>
+</ul></section>
+<section id="b8-komponen"><h3>Komponen</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Isi</th>
+<th>Dipakai di falak untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kinematika</td>
+<td>posisi, kecepatan, percepatan</td>
+<td>gerak benda langit</td>
+</tr>
+<tr>
+<td>Gerak melingkar</td>
+<td>ω, v, percepatan sentripetal, periode</td>
+<td>rotasi Bumi, revolusi</td>
+</tr>
+<tr>
+<td>Gravitasi</td>
+<td>Newton, Kepler</td>
+<td>orbit Bumi dan Bulan</td>
+</tr>
+<tr>
+<td>Momentum dan energi</td>
+<td>p = mv, K = ½mv²</td>
+<td>dinamika orbit (konsep)</td>
+</tr>
+<tr>
+<td>Cahaya</td>
+<td>c = λf, spektrum</td>
+<td>pengamatan hilal, instrumen</td>
+</tr>
+<tr>
+<td>Refraksi dan optik</td>
+<td>indeks bias, Snell, teleskop</td>
+<td>koreksi terbit/terbenam, alat</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b8-rumus"><h3>Rumus</h3><h4>1. Gerak: posisi, perpindahan, kecepatan, percepatan</h4>
+<p>Posisi x adalah di mana benda berada pada suatu waktu; <strong>perpindahan</strong> Δx = x_f − x₀ adalah perubahan posisi; <strong>kecepatan rata-rata</strong> v̄ = Δx/Δt <a class="cite" href="#b8-ref-1">[1]</a>. Kecepatan adalah vektor yang bisa bernilai negatif, dan <strong>jarak tempuh</strong> berbeda dari besar perpindahan <a class="cite" href="#b8-ref-1">[1]</a>. Contoh sumber: Jill berjalan 0,5 km timur, 0,5 km barat, 1,0 km timur, 1,75 km barat dalam 58 menit: Δx = −0,75 km, v̄ ≈ −0,013 km/menit, jarak tempuh 3,75 km <a class="cite" href="#b8-ref-1">[1]</a>. Percepatan adalah perubahan kecepatan per satuan waktu (penjelasan penulis, halaman percepatan belum dibuka).</p>
+<h4>2. Gerak melingkar, rotasi, dan revolusi</h4>
+<p>Gerak melingkar beraturan adalah gerak di lingkaran dengan laju tetap; percepatannya menuju pusat dengan besar a_c = v²/r <a class="cite" href="#b8-ref-2">[2]</a>. Periode T adalah waktu satu putaran; frekuensi sudut ω dalam rad/s, ω = 2π/T, dan v = rω <a class="cite" href="#b8-ref-2">[2]</a> (contoh sumber: proton v = 5,0×10⁶ m/s, r = 0,175 m, T = 2,20×10⁻⁷ s, a_c = 1,43×10¹⁴ m/s²).</p>
+<p><strong>Rotasi</strong> adalah perputaran benda pada sumbunya; <strong>revolusi</strong> adalah perjalanan mengelilingi benda lain (penjelasan penulis). Contoh falak (hitungan saya): Bumi berotasi dengan T = 24 jam (anggapan): ω = 2π/86 400 = 7,272×10⁻⁵ rad/s = 15°/jam. Di Semarang (φ = −6,9666°) dengan R = 6371 km (anggapan): v = ωR cos φ = <strong>459,9 m/s</strong>; di khatulistiwa 463,3 m/s. Revolusi Bumi: v = 2π·(1 au)/(365,25 × 86 400 s) = <strong>29,79 km/s</strong> (hitungan saya, tahun Julian 365,25 hari; belum dirujuk).</p>
+<figure><img loading="lazy" alt="Rotasi Bumi: sumbu, ω = 15°/jam, dan kecepatan garis di khatulistiwa dan di Semarang." src="../assets/img/bab08/03-rotasi.svg" /><figcaption>Gambar 8.2. Rotasi Bumi (T = 24 jam sebagai anggapan). Semua angka hitungan saya.</figcaption></figure>
+<h4>3. Hukum Newton dan gravitasi</h4>
+<p>Menurut <a class="cite" href="#b8-ref-8">[8]</a>, benda diam tetap diam dan benda bergerak tetap bergerak lurus beraturan bila tidak ada gaya; gaya menyebabkan percepatan. Hukum kedua: <strong>F_net = m·a</strong>, 1 N = 1 kg·m/s² <a class="cite" href="#b8-ref-3">[3]</a>. Contoh sumber: mesin pemotong rumput 24 kg dengan gaya 51 N → a ≈ 2,1 m/s² <a class="cite" href="#b8-ref-3">[3]</a>. Hukum ketiga tidak tertulis di halaman yang dibuka; versi umumnya (aksi–reaksi) adalah penjelasan penulis.</p>
+<p><strong>Gravitasi universal:</strong> besar gaya sebanding dengan hasil kali dua massa dan berbanding terbalik dengan kuadrat jaraknya <a class="cite" href="#b8-ref-4">[4]</a>:</p>
+<pre><code>F = G · m₁ · m₂ / r²          G = 6,67 × 10⁻¹¹ N·m²/kg² <a class="cite" href="#b8-ref-4">[4]</a>
+</code></pre>
+<p>Contoh sumber: dua muatan 9000 kg pada 10,0 m → F ≈ 5,4×10⁻⁵ N <a class="cite" href="#b8-ref-4">[4]</a>. Bulan berjarak 60 jari-jari Bumi, maka percepatannya sekitar 1/3600 kali 9,8 m/s², yaitu ≈ 0,00272 m/s² <a class="cite" href="#b8-ref-8">[8]</a>.</p>
+<h4>4. Hukum Kepler</h4>
+<ol>
+<li>Planet mengorbit Matahari pada <strong>elips</strong> dengan Matahari di satu fokus.</li>
+<li>Garis planet–Matahari menyapu <strong>luas yang sama</strong> dalam selang waktu yang sama.</li>
+<li><strong>Kuadrat periode</strong> sebanding dengan <strong>kubik sumbu semimayor</strong>; dengan P dalam tahun dan a dalam au, <strong>P² = a³</strong> <a class="cite" href="#b8-ref-7">[7]</a>.</li>
+</ol>
+<p>Eksentrisitas adalah rasio jarak antarfokus terhadap panjang sumbu mayor; 0 berarti lingkaran <a class="cite" href="#b8-ref-7">[7]</a>. Contoh sumber: Mars dengan P ≈ 1,88 tahun → P² ≈ 3,53 dan a ≈ 1,52 au; objek a = 50 au → P ≈ 353,6 tahun; asteroid a = 3 au → P ≈ 5,2 tahun <a class="cite" href="#b8-ref-7">[7]</a>. Dicek ulang (hitungan saya): 1,524³ = 3,540; √125 000 = 353,55; 3^1,5 = 5,196.</p>
+<p>Bentuk Newton: <strong>a³ = (M₁ + M₂)P²</strong>, dengan massa dalam satuan Matahari <a class="cite" href="#b8-ref-8">[8]</a>. Contoh sumber: planet pada 1 au dengan P = 0,71 tahun → M ≈ 2 massa Matahari <a class="cite" href="#b8-ref-8">[8]</a> (1/0,71² = 1,98; hitungan saya).</p>
+<figure><img loading="lazy" alt="Orbit elips dengan fokus, sumbu semimayor, dan sapuan luas sama." src="../assets/img/bab08/02-kepler.svg" /><figcaption>Gambar 8.3. Tiga hukum Kepler <a class="cite" href="#b8-ref-7">[7]</a>. Skema orisinal SamawatLab; eksentrisitas digambar berlebihan.</figcaption></figure>
+<h4>5. Momentum dan energi</h4>
+<p><strong>Momentum</strong> p = m·v, satuan kg·m/s <a class="cite" href="#b8-ref-5">[5]</a>; contoh sumber: mobil 1400 kg, 15 m/s → 21 000 kg·m/s <a class="cite" href="#b8-ref-5">[5]</a>. <strong>Energi kinetik</strong> K = ½mv², satuan joule <a class="cite" href="#b8-ref-6">[6]</a>; contoh sumber: 80 kg pada 10 m/s → 4000 J <a class="cite" href="#b8-ref-6">[6]</a>. Hitungan saya: mobil tadi memiliki K = ½ × 1400 × 15² = 157 500 J.</p>
+<h4>6. Cahaya dan gelombang elektromagnetik</h4>
+<p>Untuk gelombang elektromagnetik, c = λ f (c kecepatan cahaya, λ panjang gelombang, f frekuensi) <a class="cite" href="#b8-ref-9">[9]</a>. Contoh sumber: f = 5,66×10¹⁴ Hz → λ = 5,30×10⁻⁷ m ≈ 530 nm, kuning-hijau <a class="cite" href="#b8-ref-9">[9]</a>; dicek: 529,7 nm. Nilai c = 299 792 458 m/s tepat <a class="cite" href="#b8-ref-14">[14]</a>; cahaya Matahari memerlukan 1 au / c = 499,0 detik ≈ 8,32 menit untuk sampai ke Bumi (hitungan saya, Bab <a href="#bab-4">4</a>).</p>
+<p>Intensitas cahaya dari sumber titik berkurang dengan kuadrat jarak: lampu 120 W memberi 2,4 W/m² pada 2 m dan 0,6 W/m² pada 4 m <a class="cite" href="#b8-ref-9">[9]</a>.</p>
+<h4>7. Spektrum elektromagnetik</h4>
+<p>Urutan dari panjang gelombang terpanjang ke terpendek <a class="cite" href="#b8-ref-10">[10]</a>: radio (&gt; 10⁹ nm), mikrogelombang (≈ 1 mm–1 m), inframerah (≈ 10³–10⁶ nm), cahaya tampak (≈ 400–700 nm), ultraviolet (≈ 20–400 nm), sinar-X (≈ 0,01–20 nm; sumber memberi batas atas 10 nm di teks dan 20 nm di tabel), sinar gamma (&lt; 0,01 nm). Atmosfer meneruskan cahaya tampak (kecuali ada awan), menyerap sebagian besar inframerah, ultraviolet, sinar-X, dan gamma <a class="cite" href="#b8-ref-10">[10]</a>.</p>
+<figure><img loading="lazy" alt="Spektrum elektromagnetik dari radio hingga gamma dengan rentang panjang gelombang." src="../assets/img/bab08/04-spektrum.svg" /><figcaption>Gambar 8.4. Spektrum elektromagnetik <a class="cite" href="#b8-ref-10">[10]</a>. Skema orisinal SamawatLab dengan rentang dari sumber.</figcaption></figure>
+<h4>8. Pembiasan dan refraksi atmosfer</h4>
+<p><strong>Indeks bias</strong> n = c/v, dengan v kecepatan cahaya dalam bahan; n ≥ 1 <a class="cite" href="#b8-ref-12">[12]</a>. <strong>Hukum Snell:</strong> n₁ sin θ₁ = n₂ sin θ₂ <a class="cite" href="#b8-ref-12">[12]</a> (sudut diukur dari garis tegak lurus permukaan). Nilai n: udara 1,000293 dan air tawar 1,333 <a class="cite" href="#b8-ref-12">[12]</a>. Contoh sumber: dari udara (30,0°) ke bahan dengan θ₂ = 22,0° → n₂ = 0,500/0,375 ≈ 1,33 <a class="cite" href="#b8-ref-12">[12]</a>; dicek 1,335.</p>
+<p><strong>Refraksi atmosfer</strong> membengkokkan cahaya benda langit sehingga posisinya tampak lebih tinggi. Nilai nominal di horizon sekitar 34′ (≈ 0,57°); tabel pada halaman yang sama memberi 35,4′ pada 10 °C dan 1013,25 hPa <a class="cite" href="#b8-ref-13">[13]</a>. Rumus Bennett dan Sæmundsson ada pada sumber aslinya tetapi tidak dikutip di sini <a class="cite" href="#b8-ref-13">[13]</a>. Aturan kasar: refraksi naik ≈ 1% setiap penurunan temperatur 3 °C atau kenaikan tekanan 0,9 kPa <a class="cite" href="#b8-ref-13">[13]</a>.</p>
+<figure><img loading="lazy" alt="Refraksi atmosfer: Matahari tampak lebih tinggi dari posisi sebenarnya; 34′ di horizon." src="../assets/img/bab08/05-refraksi.svg" /><figcaption>Gambar 8.5. Refraksi atmosfer (sudut digambar berlebihan) <a class="cite" href="#b8-ref-13">[13]</a>. Skema orisinal SamawatLab.</figcaption></figure>
+<h4>9. Optik astronomi</h4>
+<p>Teleskop mengumpulkan cahaya redup dan memfokuskannya; jumlah cahaya naik dengan ukuran aperture <a class="cite" href="#b8-ref-11">[11]</a>. Luas aperture A = πd²/4, jadi pengumpulan cahaya sebanding d² <a class="cite" href="#b8-ref-11">[11]</a>. Contoh sumber: cermin 4 m berluas ≈ 12,6 m² dan cermin 1 m ≈ 0,79 m², sehingga 16 kali lebih banyak cahaya <a class="cite" href="#b8-ref-11">[11]</a>. <strong>Refraktor</strong> memakai lensa; <strong>reflektor</strong> memakai cermin cekung utama <a class="cite" href="#b8-ref-11">[11]</a>.</p>
+<figure><img loading="lazy" alt="Refraktor dan reflektor serta perbandingan luas aperture 4 m dan 1 m." src="../assets/img/bab08/06-teleskop.svg" /><figcaption>Gambar 8.6. Dua jenis teleskop dan aturan aperture <a class="cite" href="#b8-ref-11">[11]</a>. Skema orisinal SamawatLab.</figcaption></figure></section>
+<section id="b8-contoh-hitung"><h3>Contoh hitung</h3><p><strong>Masalah: berapa lama terbenamnya Matahari tertunda oleh refraksi di Semarang?</strong></p>
+<p><strong>Masukan.</strong> φ = −6,9666°, δ = −20° (nilai ilustrasi, Bab <a href="#bab-7">7</a>). Refraksi di horizon 34′ = 0,5667° <a class="cite" href="#b8-ref-13">[13]</a>, Matahari dianggap titik (jari-jari piringan diabaikan).</p>
+<p><strong>Metode.</strong> Dari Bab <a href="#bab-7">7</a>: cos H = (sin h − sin φ sin δ)/(cos φ cos δ). Tanpa refraksi benda terbenam saat h = 0; dengan refraksi Matahari yang tampak di horizon sebenarnya sudah berada 34′ di bawahnya, jadi h = −0,5667°. Selisih H dikonversi ke menit dengan 4 menit per derajat (Bab <a href="#bab-4">4</a>).</p>
+<p><strong>Hasil (hitungan saya).</strong> H(h = 0) = 92,549°; H(h = −0,5667°) = 93,157°. Selisih 0,608° × 4 = <strong>2,43 menit</strong>. Jadi refraksi menunda terbenam sekitar 2,4 menit (pada kondisi nominal 10 °C dan 1013,25 hPa).</p>
+<p><strong>Interpretasi.</strong> Refraksi horizon yang "hanya" 0,57° memindahkan waktu sekitar 2,4 menit karena Bumi berputar 15° per jam (0,25° per menit). Faktor tambahan yang tidak dihitung: jari-jari piringan Matahari dan variasi cuaca (±1% per 3 °C, <a class="cite" href="#b8-ref-13">[13]</a>).</p>
+<p><strong>Validasi.</strong> Perkiraan kasar 0,5667° × 4 menit/° = 2,27 menit, mendekati 2,43 menit; selisihnya wajar karena Matahari terbenam miring terhadap horizon pada lintang ini (penjelasan penulis).</p></section>
+<section id="b8-perhitungan-langkah-demi-langkah"><h3>Perhitungan langkah demi langkah</h3><p>Menghitung <strong>berapa menit refraksi menunda terbenam Matahari</strong> di Semarang (δ = −20° sebagai nilai ilustrasi).</p>
+<h4>Langkah 0. Masukan</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>φ</td>
+<td>−6,9666°</td>
+</tr>
+<tr>
+<td>δ (ilustrasi)</td>
+<td>−20°</td>
+</tr>
+<tr>
+<td>refraksi di horizon</td>
+<td>34′ = 34/60 = 0,566667° (kondisi nominal 10 °C, 1013,25 hPa)</td>
+</tr>
+<tr>
+<td>Matahari</td>
+<td>dianggap titik (jari-jari piringan diabaikan)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 1. Sudut jam tanpa refraksi (h = 0°)</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>sin φ · sin δ</td>
+<td>sin(−6,9666°) × sin(−20°) = −0,121291 × −0,342020</td>
+<td>0,041484</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>cos φ · cos δ</td>
+<td>0,992617 × 0,939693</td>
+<td>0,932755</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>cos H = (sin h − R1)/R2 dengan h = 0</td>
+<td>(0 − 0,041484) / 0,932755</td>
+<td>cos H = −0,044475</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>H = arccos</td>
+<td>arccos(−0,044475)</td>
+<td>H₀ = 92,5490°</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 2. Sudut jam dengan refraksi (h = −34′)</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R5</td>
+<td>cos H = (sin h − R1)/R2 dengan h = −0,566667°</td>
+<td>(−0,009890 − (0,041484)) / 0,932755</td>
+<td>cos H = −0,055078</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>H = arccos</td>
+<td>arccos(−0,055078)</td>
+<td>H₁ = 93,1573°</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 3. Selisih dalam derajat dan menit</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R7</td>
+<td>ΔH = H₁ − H₀</td>
+<td>93,1573 − 92,5490</td>
+<td>ΔH = 0,6083°</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Δt = ΔH × 4 menit/° (Bab <a href="#bab-4">4</a>)</td>
+<td>0,6083 × 4</td>
+<td><strong>Δt = 2,43 menit</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 4. Pemeriksaan hasil</h4>
+<ul>
+<li>Perkiraan kasar: 0,566667° × 4 = 2,27 menit, mendekati hasil (selisih karena Matahari terbenam miring terhadap horizon).</li>
+<li>Turunan: ΔH ≈ Δh / (cos φ cos δ sin H) = 0,566667 / (0,93275 × 0,99901) = 0,6081°, hampir sama dengan ΔH eksak 0,6083°.</li>
+<li>Bab <a href="vol-5.html#bab-33">33</a> memakai h₀ = −50′ (refraksi 34′ + jari-jari piringan 16′), sehingga penundaan total terhadap terbenam geometris lebih besar daripada 2,43 menit ini.</li>
+</ul>
+<p><strong>Hasil bab:</strong> refraksi horizon 34′ menunda terbenam <strong>2,43 menit</strong> (H berubah dari 92,549° ke 93,157°).</p></section>
+<section id="b8-kegunaan-rumus-di-bab-lain"><h3>Kegunaan rumus di bab lain</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Rumus / hasil</th>
+<th>Berasal dari (sebelum)</th>
+<th>Dipakai di (sesudah)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Refraksi di horizon 34′ (dan jari-jari 16′)</td>
+<td>Bab 8 (fisika cahaya dan atmosfer)</td>
+<td>Bab <a href="vol-5.html#bab-29">29</a>–<a href="vol-5.html#bab-30">30</a> (h₀ = −0°50′ sebagai parameter), Bab <a href="vol-5.html#bab-33">33</a> dan <a href="vol-5.html#bab-36">36</a> (Magrib dan terbit), Bab <a href="vol-5.html#bab-39">39</a> (kondisi atmosfer menyimpang dari nominal)</td>
+</tr>
+<tr>
+<td>cos H = (sin h − sin φ sin δ)/(cos φ cos δ)</td>
+<td>Bab <a href="#bab-7">7</a> (kosinus bola)</td>
+<td>Bab 8 (di sini untuk refraksi), Bab <a href="vol-5.html#bab-32">32</a>–<a href="vol-5.html#bab-36">36</a> (semua waktu salat berbasis tinggi Matahari)</td>
+</tr>
+<tr>
+<td>4 menit per derajat sudut jam</td>
+<td>Bab <a href="#bab-4">4</a> dan <a href="#bab-9">9</a> (waktu)</td>
+<td>Bab 8, <a href="vol-5.html#bab-33">33</a>, <a href="vol-5.html#bab-34">34</a>, <a href="vol-5.html#bab-35">35</a> (konversi selisih sudut ke menit)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b8-masalah-dan-keterbatasan"><h3>Masalah dan keterbatasan</h3><ul>
+<li><strong>Refraksi tidak seragam.</strong> Nilai 34′ nominal; sumber yang dibuka menyebut 35,4′ untuk kondisi lain dan menyebut ketergantungan pada temperatur dan tekanan <a class="cite" href="#b8-ref-13">[13]</a>. Rumus lengkapnya tidak dikutip di sini.</li>
+<li><strong>Anggapan Bumi bola dan T = 24 jam.</strong> Rotasi sideris sedikit lebih pendek dari 24 jam dan Bumi tidak bulat sempurna; kedua koreksi tidak dihitung (penjelasan penulis).</li>
+<li><strong>Hukum Newton ketiga</strong> dan definisi rotasi/revolusi belum dirujuk.</li>
+<li><strong>Batas spektrum tidak tegas.</strong> Sumber sendiri memberi dua nilai untuk batas sinar-X <a class="cite" href="#b8-ref-10">[10]</a>.</li>
+<li><strong>Hanya konsep.</strong> Momentum dan energi dibahas sebagai pengantar, tanpa penerapan orbit lengkap.</li>
+<li><strong>Hasil hisab ≠ pengamatan.</strong> Atmosfer nyata menggeser sudut; kriteria visibilitas hilal menimbang faktor lain (bab selanjutnya).</li>
+</ul></section>
+<section id="b8-penerapan"><h3>Penerapan</h3><ul>
+<li><strong>Terbit dan terbenam:</strong> koreksi refraksi 34′ menggeser waktu sekitar 2 menit (Contoh hitung).</li>
+<li><strong>Waktu dan sudut:</strong> rotasi 15°/jam mengubah sudut ke waktu (Bab <a href="#bab-4">4</a>, <a href="#bab-7">7</a>).</li>
+<li><strong>Orbit:</strong> Kepler dan Newton dipakai untuk periode Bumi dan Bulan (bab-bab efemeris).</li>
+<li><strong>Cahaya dan pengamatan:</strong> spektrum dan teleskop dipakai mengamati hilal dan benda langit <a class="cite" href="#b8-ref-10">[10]</a><a class="cite" href="#b8-ref-11">[11]</a>.</li>
+<li><strong>Instrumen:</strong> pemilihan aperture mempengaruhi cahaya yang dikumpulkan <a class="cite" href="#b8-ref-11">[11]</a>.</li>
+</ul></section>
+<section id="b8-topik-lanjutan"><h3>Topik lanjutan</h3><ul>
+<li><strong>Rumus refraksi Bennett dan Sæmundsson</strong> (rumus di Bennett 1982 dan Sæmundsson 1986, belum dibuka).</li>
+<li><strong>Mekanika orbit:</strong> energi total dan kecepatan lepas.</li>
+<li><strong>Resolusi sudut dan difraksi:</strong> halaman teleskop yang dibuka tidak mendefinisikannya.</li>
+<li><strong>Efek relativistik</strong> pada waktu dan cahaya (di luar lingkup).</li>
+</ul></section>
+<section id="b8-cek-pemahaman"><h3>Cek pemahaman</h3><p><strong>Soal</strong></p>
+<ol>
+<li>Seorang berjalan 2 km ke timur lalu 3 km ke barat dalam 50 menit. Hitung perpindahan, jarak tempuh, dan kecepatan rata-rata.</li>
+<li>Sebuah benda bergerak melingkar r = 2 m dengan v = 4 m/s. Hitung a_c, T, dan ω.</li>
+<li>Hitung gaya gravitasi antara dua benda 1000 kg pada jarak 2,0 m (G = 6,67×10⁻¹¹).</li>
+<li>Planet dengan a = 4 au mengelilingi bintang bermassa 1 Matahari. Hitung periodenya.</li>
+<li>Cahaya λ = 600 nm memiliki frekuensi berapa? (c = 3,00×10⁸ m/s)</li>
+<li>Cahaya dari udara (n = 1,00) datang pada 40° ke air (n = 1,333). Hitung sudut bias.</li>
+<li>Teleskop 2 m vs 0,5 m: berapa kali lebih banyak cahaya yang dikumpulkan?</li>
+<li>Mengapa refraksi membuat Matahari terbenam sedikit lebih lambat dari perhitungan geometris?</li>
+</ol>
+<p><strong>Kunci jawaban</strong></p>
+<ol>
+<li>Δx = 2 − 3 = <strong>−1 km</strong> (1 km ke barat); jarak tempuh <strong>5 km</strong>; v̄ = −1/50 = <strong>−0,02 km/menit</strong> <a class="cite" href="#b8-ref-1">[1]</a>.</li>
+<li>a_c = 4²/2 = <strong>8 m/s²</strong>; T = 2πr/v = <strong>3,14 s</strong>; ω = v/r = <strong>2 rad/s</strong> <a class="cite" href="#b8-ref-2">[2]</a> (hitungan saya).</li>
+<li>F = 6,67×10⁻¹¹ × 1000 × 1000 / 2² = <strong>1,67×10⁻⁵ N</strong> <a class="cite" href="#b8-ref-4">[4]</a> (hitungan saya).</li>
+<li>P² = 4³ = 64 → <strong>P = 8 tahun</strong> <a class="cite" href="#b8-ref-7">[7]</a>.</li>
+<li>f = c/λ = 3,00×10⁸ / 6,00×10⁻⁷ = <strong>5,0×10¹⁴ Hz</strong> <a class="cite" href="#b8-ref-9">[9]</a>.</li>
+<li>sin θ₂ = sin 40°/1,333 = 0,4822 → <strong>θ₂ ≈ 28,8°</strong> <a class="cite" href="#b8-ref-12">[12]</a> (hitungan saya).</li>
+<li>Rasio luas = (2/0,5)² = <strong>16 kali</strong> <a class="cite" href="#b8-ref-11">[11]</a>.</li>
+<li>Atmosfer membengkokkan cahaya sehingga Matahari yang tampak di horizon sebenarnya sudah ±34′ di bawahnya; Matahari "bertahan" sekitar 2 menit lebih lama (Contoh hitung) <a class="cite" href="#b8-ref-13">[13]</a>.</li>
+</ol>
+<p>Saran topik berikutnya: Bab <a href="#bab-9">9</a> Waktu dan Pengukuran.</p></section>
+<section id="b8-media-belajar"><h3>Media belajar</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Media</th>
+<th>Jenis</th>
+<th>Untuk memahami</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion">The Laws of Planetary Motion</a>, OpenStax Astronomy</td>
+<td>Buku teks terbuka</td>
+<td>Hukum Kepler</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/astronomy-2e/pages/5-2-the-electromagnetic-spectrum">The Electromagnetic Spectrum</a>, OpenStax Astronomy 2e</td>
+<td>Buku teks terbuka</td>
+<td>Spektrum</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Atmospheric_refraction">Atmospheric refraction</a>, Wikipedia</td>
+<td>Ensiklopedia</td>
+<td>Refraksi atmosfer</td>
+</tr>
+<tr>
+<td><a href="https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction">The Law of Refraction</a>, OpenStax College Physics 2e</td>
+<td>Buku teks terbuka</td>
+<td>Snell</td>
+</tr>
+</tbody>
+</table></div>
+<p>Semua tautan dibuka untuk menyusun bab ini.</p></section>
+<section id="b8-konsep"><h3>Konsep</h3><h4>Gerak</h4>
+<p>Gerak adalah perubahan posisi terhadap waktu; kinematika menggambarkannya lewat posisi, kecepatan, dan percepatan <a class="cite" href="#b8-ref-1">[1]</a>.</p>
+<h4>Posisi</h4>
+<p>Posisi adalah di mana benda berada pada waktu tertentu relatif terhadap kerangka acuan <a class="cite" href="#b8-ref-1">[1]</a>.</p>
+<h4>Kecepatan</h4>
+<p>Kecepatan rata-rata v̄ = Δx/Δt adalah vektor; jarak tempuh berbeda dari besar perpindahan <a class="cite" href="#b8-ref-1">[1]</a>.</p>
+<h4>Percepatan</h4>
+<p>Percepatan adalah laju perubahan kecepatan (penjelasan penulis). Gaya neto menyebabkan percepatan: F = ma <a class="cite" href="#b8-ref-3">[3]</a>.</p>
+<h4>Gerak melingkar</h4>
+<p>Gerak melingkar beraturan memiliki laju tetap dan percepatan sentripetal a = v²/r menuju pusat <a class="cite" href="#b8-ref-2">[2]</a>.</p>
+<h4>Rotasi</h4>
+<p>Rotasi adalah perputaran benda pada sumbunya (penjelasan penulis). Bumi berotasi 15° per jam (T = 24 jam sebagai anggapan).</p>
+<h4>Revolusi</h4>
+<p>Revolusi adalah gerak mengelilingi benda lain (penjelasan penulis); Bumi mengelilingi Matahari dengan v ≈ 29,79 km/s (hitungan saya).</p>
+<h4>Gravitasi</h4>
+<p>Gaya tarik antarmassa F = G m₁m₂/r², G = 6,67×10⁻¹¹ N·m²/kg² <a class="cite" href="#b8-ref-4">[4]</a>.</p>
+<h4>Hukum Newton</h4>
+<p>Hukum pertama dan kedua: tanpa gaya benda tetap diam atau bergerak lurus beraturan; F_net = ma <a class="cite" href="#b8-ref-3">[3]</a><a class="cite" href="#b8-ref-8">[8]</a>. Hukum ketiga (aksi–reaksi) adalah penjelasan penulis.</p>
+<h4>Hukum Kepler</h4>
+<p>Orbit elips, sapuan luas sama, P² = a³ (tahun, au) <a class="cite" href="#b8-ref-7">[7]</a>; bentuk Newton a³ = (M₁+M₂)P² <a class="cite" href="#b8-ref-8">[8]</a>.</p>
+<h4>Momentum</h4>
+<p>p = m·v, kg·m/s <a class="cite" href="#b8-ref-5">[5]</a>.</p>
+<h4>Energi</h4>
+<p>Energi kinetik K = ½mv², joule <a class="cite" href="#b8-ref-6">[6]</a>.</p>
+<h4>Gelombang elektromagnetik</h4>
+<p>Gelombang dengan c = λf <a class="cite" href="#b8-ref-9">[9]</a>; kecepatan di ruang hampa c = 299 792 458 m/s <a class="cite" href="#b8-ref-14">[14]</a>.</p>
+<h4>Cahaya</h4>
+<p>Cahaya adalah bagian tampak (≈ 400–700 nm) dari spektrum elektromagnetik <a class="cite" href="#b8-ref-10">[10]</a>; intensitasnya berkurang dengan kuadrat jarak <a class="cite" href="#b8-ref-9">[9]</a>.</p>
+<h4>Refraksi atmosfer</h4>
+<p>Pembengkokan cahaya oleh atmosfer; nominal ≈ 34′ di horizon dan menunda terbenam sekitar 2,4 menit pada contoh Semarang (hitungan saya) <a class="cite" href="#b8-ref-13">[13]</a>.</p>
+<h4>Spektrum</h4>
+<p>Urutan radiasi dari radio ke gamma menurut panjang gelombang <a class="cite" href="#b8-ref-10">[10]</a>.</p>
+<h4>Optik astronomi</h4>
+<p>Teleskop (refraktor atau reflektor) mengumpulkan cahaya sebanding luas aperture A = πd²/4 <a class="cite" href="#b8-ref-11">[11]</a>.</p></section>
+<section id="b8-topik-terkait"><h3>Topik terkait</h3><p>Bab dan topik yang paling dekat dengan pembahasan ini. Yang bertaut dapat dibuka langsung; yang tanpa tautan belum ditulis atau belum punya bab tersendiri.</p>
+<ul>
+<li><strong>Sebaiknya dibaca lebih dulu:</strong> <a href="#bab-7">Bab 7: Trigonometri Bola</a></li>
+<li><strong>Metode yang dipakai:</strong> Hukum Kepler</li>
+<li><strong>Topik yang berkaitan:</strong> <a href="#bab-4">Bab 4: Matematika Dasar</a></li>
+<li><strong>Dipakai untuk:</strong> Terbit dan Terbenam; Refraksi Atmosfer</li>
+</ul></section>
+<section id="b8-referensi"><h3>Referensi</h3><ol class="pustaka"><li id="b8-ref-1"><span class="no">[1]</span> OpenStax. <em>University Physics Volume 1, 3.1 Position, Displacement, and Average Velocity</em>. <a href="https://openstax.org/books/university-physics-volume-1/pages/3-1-position-displacement-and-average-velocity" rel="noopener">https://openstax.org/books/university-physics-volume-1/pages/3-1-position-displacement-and-average-velocity</a></li><li id="b8-ref-2"><span class="no">[2]</span> OpenStax. <em>University Physics Volume 1, 4.4 Uniform and Nonuniform Circular Motion</em>. <a href="https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion" rel="noopener">https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion</a></li><li id="b8-ref-3"><span class="no">[3]</span> OpenStax. <em>University Physics Volume 1, 5.3 Newton&#x27;s Second Law</em>. <a href="https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law" rel="noopener">https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law</a></li><li id="b8-ref-4"><span class="no">[4]</span> OpenStax. <em>University Physics Volume 1, 13.1 Newton&#x27;s Law of Universal Gravitation</em>. <a href="https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation" rel="noopener">https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation</a></li><li id="b8-ref-5"><span class="no">[5]</span> OpenStax. <em>University Physics Volume 1, 9.1 Linear Momentum</em>. <a href="https://openstax.org/books/university-physics-volume-1/pages/9-1-linear-momentum" rel="noopener">https://openstax.org/books/university-physics-volume-1/pages/9-1-linear-momentum</a></li><li id="b8-ref-6"><span class="no">[6]</span> OpenStax. <em>University Physics Volume 1, 7.2 Kinetic Energy</em>. <a href="https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy" rel="noopener">https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy</a></li><li id="b8-ref-7"><span class="no">[7]</span> OpenStax. <em>Astronomy, 3.1 The Laws of Planetary Motion</em>. <a href="https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion" rel="noopener">https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion</a></li><li id="b8-ref-8"><span class="no">[8]</span> OpenStax. <em>Astronomy, 3.3 Newton&#x27;s Universal Law of Gravitation</em>. <a href="https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation" rel="noopener">https://openstax.org/books/astronomy/pages/3-3-newtons-universal-law-of-gravitation</a></li><li id="b8-ref-9"><span class="no">[9]</span> OpenStax. <em>Astronomy, 5.1 The Behavior of Light</em>. <a href="https://openstax.org/books/astronomy/pages/5-1-the-behavior-of-light" rel="noopener">https://openstax.org/books/astronomy/pages/5-1-the-behavior-of-light</a></li><li id="b8-ref-10"><span class="no">[10]</span> OpenStax. <em>Astronomy 2e, 5.2 The Electromagnetic Spectrum</em>. <a href="https://openstax.org/books/astronomy-2e/pages/5-2-the-electromagnetic-spectrum" rel="noopener">https://openstax.org/books/astronomy-2e/pages/5-2-the-electromagnetic-spectrum</a></li><li id="b8-ref-11"><span class="no">[11]</span> OpenStax. <em>Astronomy 2e, 6.1 Telescopes</em>. <a href="https://openstax.org/books/astronomy-2e/pages/6-1-telescopes" rel="noopener">https://openstax.org/books/astronomy-2e/pages/6-1-telescopes</a></li><li id="b8-ref-12"><span class="no">[12]</span> OpenStax. <em>College Physics 2e, 25.3 The Law of Refraction</em>. <a href="https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction" rel="noopener">https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction</a></li><li id="b8-ref-13"><span class="no">[13]</span> Wikipedia. <em>Atmospheric refraction</em>. <a href="https://en.wikipedia.org/wiki/Atmospheric_refraction" rel="noopener">https://en.wikipedia.org/wiki/Atmospheric_refraction</a></li><li id="b8-ref-14"><span class="no">[14]</span> NIST. <em>Fundamental Physical Constants: speed of light in vacuum</em> (CODATA 2022). <a href="https://physics.nist.gov/cuu/Constants/Value/c.html" rel="noopener">https://physics.nist.gov/cuu/Constants/Value/c.html</a></li><li id="b8-ref-15"><span class="no">[15]</span> IAU. <em>Resolution B2 on the re-definition of the astronomical unit of length</em> (2012). <a href="https://syrte.obspm.fr/IAU_resolutions/IAUResol_2012_0.html" rel="noopener">https://syrte.obspm.fr/IAU_resolutions/IAUResol_2012_0.html</a></li></ol></section>
+</section>
+<section class="bab" id="bab-9"><header class="bab-h"><p class="eyebrow">Volume 2 · Bab 9</p><h2>Waktu dan Pengukuran</h2><p class="meta"><span>Status: draft</span><span>Tingkat: pemula</span><span>Diperbarui 2026-11-25</span></p></header>
+<div class="kutipan catatan"><p><strong>Jenis bab:</strong> Matematika/fisika · <strong>Volume 2:</strong> Matematika dan Fisika Falak</p><p><strong>Disarankan sudah dibaca:</strong> [Bab 8](#bab-8) (Fisika Astronomi)</p><p>Angka dalam kurung siku, misalnya <a class="cite" href="#b9-ref-1">[1]</a>, merujuk ke <strong>Daftar Pustaka</strong> di akhir bab.</p><p><strong>Catatan penting:</strong> definisi dan rumus bersitasi dibuka langsung dari halaman rujukan. Butir <em>penjelasan penulis</em> belum dirujuk. Hasil hitung ditandai <em>hitungan saya</em> dan sudah dicek ulang (termasuk rumus Julian Date yang saya cocokkan dengan contoh sumber). Konversi Hijriah di bab ini adalah <strong>hitungan tabular</strong>, bukan penetapan resmi.</p></div>
+<section id="b9-ringkasan"><h3>Ringkasan</h3><p>Falak adalah ilmu tentang waktu. Bab ini merapikan istilah yang sering tertukar: waktu matahari sejati (yang ditunjukkan jam matahari) dan waktu matahari rata-rata (yang ditunjukkan jam biasa) <a class="cite" href="#b9-ref-1">[1]</a>; waktu standar dan zona waktu; UTC, UT1, dan GMT <a class="cite" href="#b9-ref-5">[5]</a><a class="cite" href="#b9-ref-9">[9]</a><a class="cite" href="#b9-ref-10">[10]</a>; hitungan hari berurutan (Julian Date dan Modified Julian Date) <a class="cite" href="#b9-ref-2">[2]</a><a class="cite" href="#b9-ref-3">[3]</a>; serta tiga kalender: Gregorian, Julian, dan Hijriah <a class="cite" href="#b9-ref-4">[4]</a><a class="cite" href="#b9-ref-7">[7]</a><a class="cite" href="#b9-ref-8">[8]</a>.</p>
+<p>Empat pesan utama. <strong>Pertama</strong>, selisih waktu matahari sejati dan rata-rata disebut <em>persamaan waktu</em> dan dapat mencapai 16 menit <a class="cite" href="#b9-ref-1">[1]</a>. <strong>Kedua</strong>, Indonesia memiliki tiga zona waktu (UTC+7, +8, +9) sejak 1 Januari 1988 berdasarkan Keppres 41/1987 <a class="cite" href="#b9-ref-6">[6]</a>; Semarang berada 5,42° di timur meridian standar WIB sehingga waktu lokalnya 21,7 menit lebih awal (hitungan saya). <strong>Ketiga</strong>, Julian Date adalah hitungan hari berkelanjutan dari 1 Januari 4713 SM <a class="cite" href="#b9-ref-2">[2]</a>, cocok untuk menghitung selisih tanggal. <strong>Keempat</strong>, tahun Hijriah 354 atau 355 hari <a class="cite" href="#b9-ref-7">[7]</a>, sehingga tidak sinkron dengan tahun Gregorian 365,2425 hari <a class="cite" href="#b9-ref-4">[4]</a>.</p>
+<figure><img loading="lazy" alt="Peta isi bab: waktu matahari, zona waktu dan skala waktu, hitungan hari, dan kalender." src="../assets/img/bab09/01-peta-bab.svg" /><figcaption>Gambar 9.1. Susunan bab: waktu matahari, zona dan skala waktu, hitungan hari, kalender.</figcaption></figure></section>
+<section id="b9-fondasi"><h3>Fondasi</h3><ul>
+<li><strong>Bab <a href="#bab-4">4</a>:</strong> proporsi 15° per jam dan 4 menit per derajat; ketelitian angka.</li>
+<li><strong>Bab <a href="#bab-5">5</a>–<a href="#bab-6">6</a>:</strong> sudut dan satuannya.</li>
+<li><strong>Bab <a href="#bab-8">8</a>:</strong> rotasi Bumi dan revolusinya; refraksi (untuk waktu terbit/terbenam).</li>
+<li><strong>Bab <a href="vol-1.html#bab-3">3</a>:</strong> kriteria hilal dan kewenangan penetapan kalender, yang tidak dibahas ulang di sini.</li>
+</ul></section>
+<section id="b9-komponen"><h3>Komponen</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Isi</th>
+<th>Dipakai di falak untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waktu matahari</td>
+<td>sejati, rata-rata, persamaan waktu</td>
+<td>Zuhur, tengah hari</td>
+</tr>
+<tr>
+<td>Waktu sipil</td>
+<td>standar, zona, UTC, GMT</td>
+<td>jadwal salat dan efemeris</td>
+</tr>
+<tr>
+<td>Hitungan hari</td>
+<td>Julian Date, MJD, day number, epoch</td>
+<td>selisih tanggal, efemeris</td>
+</tr>
+<tr>
+<td>Kalender</td>
+<td>Gregorian, Julian, Hijriah</td>
+<td>penanggalan ibadah dan sipil</td>
+</tr>
+<tr>
+<td>Konversi</td>
+<td>tanggal dan waktu antarsistem</td>
+<td>hisab</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b9-rumus"><h3>Rumus</h3><h4>1. Waktu matahari sejati dan rata-rata</h4>
+<p><strong>Waktu matahari sejati</strong> (apparent solar time) adalah yang akan ditunjukkan jam matahari yang dibuat dan dikalibrasi sempurna di suatu tempat; <strong>waktu matahari rata-rata</strong> berdasarkan "Matahari fiktif" yang bergerak dengan laju tetap di langit <a class="cite" href="#b9-ref-1">[1]</a>. Selisihnya adalah <strong>persamaan waktu</strong>; akumulasinya dapat mencapai 16 menit <a class="cite" href="#b9-ref-1">[1]</a>. Dua penyebabnya sama pentingnya: <strong>kemiringan sumbu</strong> Bumi 23,4° (efek nol pada ekuinoks dan solstis, hingga ±10 menit di waktu lain) dan <strong>eksentrisitas</strong> orbit Bumi (Bumi lebih cepat dekat Matahari, sekitar awal Januari, dan lebih lambat sekitar awal Juli; efek terbesar −7,5 menit awal April dan +7,5 menit awal Oktober) <a class="cite" href="#b9-ref-1">[1]</a>.</p>
+<p>Dalam hitungan: waktu sejati = waktu rata-rata + persamaan waktu (E); tanda dan konvensi harus dicek pada tabel yang dipakai (penjelasan penulis).</p>
+<figure><img loading="lazy" alt="Waktu matahari sejati, waktu rata-rata, dan dua penyebab persamaan waktu." src="../assets/img/bab09/02-persamaan-waktu.svg" /><figcaption>Gambar 9.2. Persamaan waktu dan penyebabnya <a class="cite" href="#b9-ref-1">[1]</a>. Skema orisinal SamawatLab; bukan kurva data.</figcaption></figure>
+<h4>2. Waktu standar, zona waktu, dan waktu lokal</h4>
+<p>Bumi berputar 15° per jam (Bab <a href="#bab-4">4</a>), sehingga selisih bujur λ dari meridian acuan memberi selisih waktu 4 menit per derajat. Indonesia dibagi tiga zona sejak 1 Januari 1988 berdasarkan Keppres No. 41 Tahun 1987 <a class="cite" href="#b9-ref-6">[6]</a>:</p>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Selisih UTC</th>
+<th>Wilayah menurut <a class="cite" href="#b9-ref-6">[6]</a></th>
+<th>Meridian acuan (hitungan saya, offset × 15°)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WIB</td>
+<td>UTC+7</td>
+<td>Sumatra, Jawa dan Madura, Kalimantan Barat dan Tengah</td>
+<td>105° BT</td>
+</tr>
+<tr>
+<td>WITA</td>
+<td>UTC+8</td>
+<td>Kalimantan Timur dan Selatan, Sulawesi, Bali, Nusa Tenggara</td>
+<td>120° BT</td>
+</tr>
+<tr>
+<td>WIT</td>
+<td>UTC+9</td>
+<td>Maluku dan Papua</td>
+<td>135° BT</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Singkatan WIB/WITA/WIT bukan dari halaman <a class="cite" href="#b9-ref-6">[6]</a>.) Waktu lokal rata-rata sebuah tempat:</p>
+<pre><code>LMT = UTC + λ / 15°   (jam)      selisih terhadap waktu zona = 4 menit/° × (λ − λzona)
+</code></pre>
+<p>Contoh Semarang (λ = 110,4203°, hitungan saya): λ/15 = 7 jam 21 menit 40,9 detik, jadi LMT = UTC + 7:21:40,9, lebih awal <strong>21,68 menit</strong> dari WIB (UTC+7); sama dengan hasil Bab <a href="#bab-4">4</a>.</p>
+<p><strong>Zuhur (ilustrasi).</strong> Tengah hari matahari sejati di Semarang jatuh pada WIB: 12:00 − 21,68 menit − E, dengan E persamaan waktu. Untuk E = +12 menit (nilai ilustrasi, bukan efemeris) hasilnya 11:26,3 WIB (hitungan saya).</p>
+<figure><img loading="lazy" alt="Tiga zona waktu Indonesia dengan meridian acuan 105°, 120°, 135° dan Semarang di 110,42°." src="../assets/img/bab09/03-zona-waktu.svg" /><figcaption>Gambar 9.3. Zona waktu Indonesia <a class="cite" href="#b9-ref-6">[6]</a> dan posisi Semarang. Meridian acuan hitungan saya.</figcaption></figure>
+<h4>3. UTC, UT1, dan GMT</h4>
+<p>UTC adalah skala waktu atom yang didasarkan jam atom; UT1 (waktu astronomis, mean solar time) didasarkan rotasi Bumi yang tidak teratur <a class="cite" href="#b9-ref-5">[5]</a>. Agar tetap berdekatan, selisih |UT1 − UTC| dijaga kurang dari 0,9 detik dengan <strong>detik kabisat</strong> <a class="cite" href="#b9-ref-5">[5]</a><a class="cite" href="#b9-ref-9">[9]</a>. UTC diperoleh dari TAI dengan menambah atau mengurangi detik kabisat bila perlu; detik kabisat dicatat sebagai 23:59:60 <a class="cite" href="#b9-ref-10">[10]</a>. UTC dihitung oleh BIPM <a class="cite" href="#b9-ref-10">[10]</a>. <strong>GMT</strong> dipakai longgar untuk waktu di meridian Greenwich, tetapi istilah historis dan tidak dianjurkan dalam konteks teknis <a class="cite" href="#b9-ref-9">[9]</a>. Penjelasan penulis: untuk jadwal ibadah, selisih 0,9 detik dapat diabaikan, tetapi untuk efemeris presisi bedanya diperhitungkan.</p>
+<figure><img loading="lazy" alt="Hubungan TAI, UTC, UT1, dan GMT." src="../assets/img/bab09/04-skala-waktu.svg" /><figcaption>Gambar 9.4. Skala waktu <a class="cite" href="#b9-ref-5">[5]</a><a class="cite" href="#b9-ref-9">[9]</a><a class="cite" href="#b9-ref-10">[10]</a>. Skema orisinal SamawatLab.</figcaption></figure>
+<h4>4. Julian Date, Modified Julian Date, day number, dan epoch</h4>
+<p><strong>Julian Date (JD)</strong> adalah hitungan hari berkelanjutan sejak 1 Januari 4713 SM <a class="cite" href="#b9-ref-2">[2]</a>; <strong>Julian Day Number</strong> adalah penghitung bilangan bulat hari yang dimulai pada tengah hari (noon) 1 Januari 4713 SM, yaitu JDN 0 <a class="cite" href="#b9-ref-3">[3]</a>. <strong>Modified Julian Date</strong>: MJD = JD − 2 400 000,5, dimulai tengah malam <a class="cite" href="#b9-ref-3">[3]</a>.</p>
+<p>Konversi tanggal Gregorian (tahun I, bulan J, tanggal K) ke JDN dengan pembagian bilangan bulat (dipotong ke nol) <a class="cite" href="#b9-ref-2">[2]</a>:</p>
+<pre><code>JDN = K − 32075 + 1461·(I + 4800 + (J−14)/12)/4 + 367·(J − 2 − (J−14)/12·12)/12
+          − 3·((I + 4900 + (J−14)/12)/100)/4
+</code></pre>
+<p>Contoh sumber: 1 Januari 1970 → 2 440 588 <a class="cite" href="#b9-ref-2">[2]</a>; 11 Agustus 1877 pukul 07:30 UT1 → JD 2 406 842,8125 <a class="cite" href="#b9-ref-2">[2]</a>. <strong>Hitungan saya</strong> (dicek cocok dengan kedua contoh sumber): 1 Jan 2000 → JDN 2 451 545 (cocok dengan J2000.0 = JD 2 451 545,0 <a class="cite" href="#b9-ref-11">[11]</a>); 25 November 2026 → JDN <strong>2 461 370</strong>; tengah malam UT 25 Nov 2026 → JD 2 461 369,5 dan MJD 61 369,0.</p>
+<p><strong>Epoch</strong> adalah titik waktu acuan untuk besaran astronomi yang berubah; standar J2000.0 ditetapkan setara 1 Januari 2000 pukul 12:00 TT, JD 2 451 545,0 TT <a class="cite" href="#b9-ref-11">[11]</a>. <strong>Day number</strong> di bab ini berarti nomor hari dalam tahun (penjelasan penulis); 25 November 2026 adalah hari ke-329 (31+28+31+30+31+30+31+31+30+31 = 304, ditambah 25; hitungan saya).</p>
+<p>Selisih dua tanggal = selisih JDN. Contoh (hitungan saya): 25 Nov 2026 − 1 Jan 2000 = 9 825 hari.</p>
+<figure><img loading="lazy" alt="Garis waktu Julian Date: JD 0, J2000.0, dan 25 November 2026 dengan MJD." src="../assets/img/bab09/05-julian-date.svg" /><figcaption>Gambar 9.5. Julian Date, J2000.0, dan 25 November 2026. Nilai dari sumber atau hitungan saya.</figcaption></figure>
+<h4>5. Kalender Gregorian dan Julian</h4>
+<p>Tahun kabisat Gregorian: tahun yang habis dibagi 4, kecuali tahun abad yang tidak habis dibagi 400; 1900 bukan kabisat, 2000 kabisat <a class="cite" href="#b9-ref-4">[4]</a>. Panjang rata-rata tahun 365,2425 hari (97 hari kabisat per 400 tahun) <a class="cite" href="#b9-ref-4">[4]</a>; hitungan saya: (400 × 365 + 97)/400 = 365,2425. Kalender Julian menambah hari kabisat setiap empat tahun sehingga rata-rata 365,25 hari, melebihi tahun tropis sekitar 0,0078 hari, ±3/4 hari per abad <a class="cite" href="#b9-ref-4">[4]</a>.</p>
+<p>Paus Gregorius XIII memproklamasikan kalender Gregorian pada 1582; kalender dimajukan 10 hari setelah 4 Oktober 1582, sehingga hari berikutnya adalah 15 Oktober <a class="cite" href="#b9-ref-8">[8]</a>. Penyimpangan Julian saat itu sekitar 14 hari dari musim, dan reformasi mengembalikan ekuinoks musim semi ke 21 Maret <a class="cite" href="#b9-ref-8">[8]</a>.</p>
+<h4>6. Kalender Hijriah</h4>
+<p>Kalender Islam adalah kalender lunar 12 bulan dengan tahun 354 atau 355 hari; bulan bergantian 30 dan 29 hari, kecuali Zulhijah yang 29 atau 30 hari menurut siklus 30 tahun (30 hari pada 11 tahun, 29 hari pada 19 tahun) <a class="cite" href="#b9-ref-7">[7]</a>. Setiap bulan dimulai kira-kira saat bulan baru <a class="cite" href="#b9-ref-7">[7]</a>. Era Hijrah dihitung sejak 622 M, diperkenalkan Khalifah Umar I pada 639 M, dengan 1 Muharram tahun pertama bertepatan dengan 16 Juli 622 kalender Julian <a class="cite" href="#b9-ref-7">[7]</a>.</p>
+<p>Hitungan saya dari aturan siklus 30 tahun <a class="cite" href="#b9-ref-7">[7]</a>: 30 × 354 + 11 = 10 631 hari per siklus, maka rata-rata tahun 354,367 hari dan rata-rata bulan 29,531 hari. Tahun Hijriah rata-rata lebih pendek dari tahun Gregorian sekitar 365,2425 − 354,3667 = 10,876 hari per tahun.</p>
+<p><strong>Konversi tabular (ilustrasi, bukan penetapan).</strong> Dengan epoch JDN 1 948 440 (16 Juli 622 Julian; hitungan saya) dan memilih tahun kabisat 2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29 dalam siklus 30 tahun (pilihan varian yang belum dirujuk), 25 November 2026 jatuh pada <strong>14 Jumadilakhir 1448</strong> dan 1 Muharram 1448 pada 17 Juni 2026 (hitungan saya). Penetapan resmi memakai hisab dan rukyat dengan kriteria yang dibahas di Bab <a href="vol-1.html#bab-3">3</a>, sehingga dapat berbeda satu atau dua hari.</p>
+<figure><img loading="lazy" alt="Perbandingan panjang tahun Gregorian dan Hijriah serta pergeseran 10,9 hari per tahun." src="../assets/img/bab09/06-kalender.svg" /><figcaption>Gambar 9.6. Kalender Gregorian dan Hijriah <a class="cite" href="#b9-ref-4">[4]</a><a class="cite" href="#b9-ref-7">[7]</a>. Angka rata-rata hitungan saya.</figcaption></figure></section>
+<section id="b9-contoh-hitung"><h3>Contoh hitung</h3><p><strong>Masalah.</strong> Pada 25 November 2026, berapa JD, MJD, nomor hari, tanggal Hijriah tabular, dan perbedaan waktu lokal Semarang dengan WIB?</p>
+<p><strong>Masukan.</strong> Tanggal 25-11-2026; Semarang λ = 110,4203° BT; zona WIB (UTC+7) <a class="cite" href="#b9-ref-6">[6]</a>.</p>
+<p><strong>Metode.</strong> (1) Rumus JDN USNO <a class="cite" href="#b9-ref-2">[2]</a>; (2) MJD = JD − 2 400 000,5 <a class="cite" href="#b9-ref-3">[3]</a>; (3) hari-ke-n dengan menjumlahkan hari bulan; (4) konversi tabular (Rumus 6); (5) 4 menit per derajat × (λ − 105°).</p>
+<p><strong>Hasil (hitungan saya).</strong> JDN = 2 461 370; JD pukul 00:00 UT = 2 461 369,5; MJD = 61 369,0; nomor hari = 329; selisih dengan J2000.0 = 9 825 hari; tanggal Hijriah tabular = 14 Jumadilakhir 1448; LMT Semarang = UTC + 7:21:40,9, jadi 21,68 menit lebih awal dari WIB.</p>
+<p><strong>Interpretasi.</strong> Satu angka JD memuat semua informasi tanggal; selisih tanggal tinggal dikurangkan. Tanggal Hijriah di sini perkiraan; untuk ibadah, ikuti penetapan resmi.</p>
+<p><strong>Validasi.</strong> Rumus yang sama memberi 2 440 588 untuk 1 Januari 1970 dan 2 451 545 untuk 1 Januari 2000, cocok dengan sumber <a class="cite" href="#b9-ref-2">[2]</a><a class="cite" href="#b9-ref-11">[11]</a>. Hari-ke-329 diperiksa dengan pustaka tanggal Python.</p></section>
+<section id="b9-perhitungan-langkah-demi-langkah"><h3>Perhitungan langkah demi langkah</h3><p>Mengubah <strong>25 November 2026</strong> menjadi JD, MJD, nomor hari, tanggal Hijriah tabular (ilustrasi), dan waktu lokal Semarang.</p>
+<h4>Langkah 0. Masukan</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Besaran</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tanggal</td>
+<td>25-11-2026 (I = 2026, J = 11, K = 25)</td>
+</tr>
+<tr>
+<td>Semarang</td>
+<td>λ = 110,4203° BT, zona WIB (UTC+7)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 1. Julian Day Number (rumus USNO, pembagian bulat dipotong ke nol)</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>(J − 14)/12</td>
+<td>(11 − 14)/12 = −3/12</td>
+<td>0 (bulat, dipotong)</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>1461 · (I + 4800 + D1) / 4</td>
+<td>1461 × (2026 + 4800 + 0) / 4 = 1461 × 6826 / 4</td>
+<td>2493196</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>367 · (J − 2 − D1·12) / 12</td>
+<td>367 × (11 − 2 − 0×12) / 12 = 367 × 9 / 12</td>
+<td>275</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>3 · ((I + 4900 + D1)/100) / 4</td>
+<td>3 × ((2026 + 4900 + 0)/100) / 4 = 3 × 69 / 4</td>
+<td>51</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>JDN = K − 32075 + D2 + D3 − D4</td>
+<td>25 − 32075 + 2493196 + 275 − 51</td>
+<td><strong>JDN = 2461370</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 2. JD, MJD, hari ke-n</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>JD pukul 00:00 UT = JDN − 0,5</td>
+<td>2461370 − 0,5</td>
+<td>JD = 2461369,5</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>MJD = JD − 2 400 000,5</td>
+<td>2461369,5 − 2400000,5</td>
+<td>MJD = 61369,0</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>selisih dengan J2000.0 (JDN 2 451 545)</td>
+<td>2461370 − 2451545</td>
+<td>9825 hari</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>nomor hari dalam tahun = jumlah hari bulan sebelumnya + tanggal</td>
+<td>31 + 28 + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 25</td>
+<td><strong>hari ke-329</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 3. Tanggal Hijriah tabular (siklus 30 tahun; ilustrasi, bukan penetapan)</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>hari sejak epoch = JDN − 1 948 440</td>
+<td>2461370 − 1948440</td>
+<td>512930 hari</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>siklus = ⌊hari/10631⌋; sisa</td>
+<td>512930 / 10631</td>
+<td>siklus 48, sisa 2642 hari</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>kurangi panjang tahun (354 atau 355 bila tahun kabisat 2,5,7,10,13,16,18,21,24,26,29) sampai tak cukup</td>
+<td>sisa 2642 → tahun ke-8 dalam siklus</td>
+<td>tahun Hijriah = 48×30 + 8 = 1448</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>bulan: 30, 29, 30, 29 … (Zulhijah 30 hari bila kabisat)</td>
+<td>sisa 161 hari</td>
+<td>bulan ke-6 = Jumadilakhir</td>
+</tr>
+<tr>
+<td>H5</td>
+<td>tanggal = sisa + 1</td>
+<td>13 + 1</td>
+<td><strong>14 Jumadilakhir 1448</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 4. Waktu lokal Semarang</h4>
+<div class="tabel"><table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Rumus</th>
+<th>Substitusi angka</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>Δt = 4 menit/° × (λ − 105°)</td>
+<td>4 × (110,4203 − 105)</td>
+<td>21,6812 menit</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>LMT = UTC + λ/15 jam</td>
+<td>110,4203/15 = 7,361353 jam</td>
+<td>UTC + 07:21:40,9 = WIB + 21,68 menit</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Langkah 5. Pemeriksaan hasil</h4>
+<ul>
+<li>Rumus yang sama memberi JDN 1 Jan 1970 = 2 440 588 dan 1 Jan 2000 = 2 451 545 (nilai acuan sumber): 2440588 dan 2451546.</li>
+<li>Rumus Meeus (Bab <a href="vol-3.html#bab-15">15</a>): JD 25 Nov 2026 00:00 UT = 2461369,5 (sama dengan E1).</li>
+<li>Pustaka tanggal: hari ke-329 = <code>datetime.date(2026,11,25).timetuple().tm_yday</code> = 329.</li>
+</ul>
+<p><strong>Hasil bab:</strong> JDN 2461370; JD 2461369,5; MJD 61369,0; hari ke-329; Hijriah tabular <strong>14 Jumadilakhir 1448</strong>; LMT Semarang = WIB + 21,68 menit.</p></section>
+<section id="b9-kegunaan-rumus-di-bab-lain"><h3>Kegunaan rumus di bab lain</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Rumus / hasil</th>
+<th>Berasal dari (sebelum)</th>
+<th>Dipakai di (sesudah)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JD dan T = (JD − 2451545)/36525</td>
+<td>Bab 9 (hitungan hari berkelanjutan)</td>
+<td>Bab <a href="vol-3.html#bab-14">14</a>–<a href="vol-3.html#bab-16">16</a> (posisi benda langit), Bab <a href="vol-5.html#bab-29">29</a> (D pada model Matahari), Bab <a href="vol-5.html#bab-31">31</a> (jd pada iterasi transit), Bab <a href="vol-5.html#bab-37">37</a> dan 41 (semua perhitungan efemeris)</td>
+</tr>
+<tr>
+<td>Hijriah tabular (ilustrasi)</td>
+<td>Bab 9</td>
+<td>Bab <a href="vol-6.html#bab-43">43</a>–<a href="vol-6.html#bab-49">49</a> (rencana): awal bulan Qamariyah, kalender Hijriah; pembeda tabular dan hisab</td>
+</tr>
+<tr>
+<td>LMT = UTC + λ/15 dan Δt = 4(λ − 105°)</td>
+<td>Bab <a href="#bab-4">4</a> (fungsi linear), Bab 9</td>
+<td>Bab <a href="vol-3.html#bab-12">12</a> (bujur), Bab <a href="vol-5.html#bab-31">31</a> (koreksi bujur Zuhur), Bab <a href="vol-5.html#bab-39">39</a> (zona waktu)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="b9-masalah-dan-keterbatasan"><h3>Masalah dan keterbatasan</h3><ul>
+<li><strong>JD dimulai tengah hari.</strong> Tengah malam bertepatan dengan JD berakhiran ,5; MJD dimulai tengah malam <a class="cite" href="#b9-ref-3">[3]</a>. Salah paham ini sering menggeser hasil setengah hari.</li>
+<li><strong>Pembagian bilangan bulat.</strong> Rumus JDN USNO memakai pembagian yang dipotong ke nol <a class="cite" href="#b9-ref-2">[2]</a>; bahasa pemrograman yang membulatkan ke bawah (mis. Python) memberi hasil salah pada bulan Januari–Februari jika tidak disesuaikan (saya mengalaminya saat memeriksa bab ini).</li>
+<li><strong>Tabel persamaan waktu.</strong> Konvensi tanda berbeda antarsumber; cek definisi tabel <a class="cite" href="#b9-ref-1">[1]</a>.</li>
+<li><strong>UTC bukan skala kontinu.</strong> Detik kabisat menyisipkan 23:59:60 <a class="cite" href="#b9-ref-10">[10]</a>; perhitungan selang waktu yang sangat teliti perlu memperhitungkannya.</li>
+<li><strong>GMT dan UTC.</strong> Dipakai bergantian secara longgar, tetapi tidak identik <a class="cite" href="#b9-ref-9">[9]</a>.</li>
+<li><strong>Konversi Hijriah tabular.</strong> Bukan penetapan resmi; varian tabular berbeda memberi hasil berbeda satu hari.</li>
+<li><strong>Zona waktu dapat berubah.</strong> Pembagian zona tertulis berlaku hingga sekarang menurut <a class="cite" href="#b9-ref-6">[6]</a>, tetapi pembaca sebaiknya memeriksa ketentuan terbaru.</li>
+</ul></section>
+<section id="b9-penerapan"><h3>Penerapan</h3><ul>
+<li><strong>Jadwal salat:</strong> waktu standar (WIB, WITA, WIT) dan koreksi bujur 4 menit per derajat.</li>
+<li><strong>Zuhur:</strong> tengah hari sejati = 12:00 waktu zona − koreksi bujur − E.</li>
+<li><strong>Efemeris dan hisab:</strong> JD sebagai penghitung waktu tunggal.</li>
+<li><strong>Kalender ibadah:</strong> Hijriah (pergeseran ±10,9 hari per tahun terhadap Gregorian).</li>
+<li><strong>Pengarsipan data:</strong> MJD atau epoch J2000.0 sebagai acuan.</li>
+</ul></section>
+<section id="b9-topik-lanjutan"><h3>Topik lanjutan</h3><ul>
+<li><strong>Skala waktu TT, TDB, TAI</strong> dan koreksi ΔT (UT1 − TT).</li>
+<li><strong>Algoritma kalender Hijriah lain</strong> (Umm al-Qura dan varian tabular).</li>
+<li><strong>Rumus JD untuk kalender Julian</strong> dan tanggal sebelum 1582.</li>
+<li><strong>Persamaan waktu secara hitung</strong> (deret dan efemeris).</li>
+</ul></section>
+<section id="b9-cek-pemahaman"><h3>Cek pemahaman</h3><p><strong>Soal</strong></p>
+<ol>
+<li>Apa selisih antara waktu matahari sejati dan rata-rata disebut, dan berapa nilai maksimumnya menurut sumber?</li>
+<li>Hitung waktu lokal rata-rata Jakarta (λ = 106,8456° BT) terhadap WIB.</li>
+<li>Hitung JDN untuk 1 Januari 2026 memakai selisih dari 25 November 2026 (JDN 2 461 370) dan nomor harinya.</li>
+<li>Berapa MJD pada pukul 12:00 UT tanggal 25 November 2026?</li>
+<li>Apakah tahun 2100 kabisat menurut kalender Gregorian? Mengapa?</li>
+<li>Berapa hari beda panjang rata-rata tahun Hijriah dan Gregorian (angka hitungan saya)?</li>
+<li>Mengapa JD 2 461 369,5 berarti tengah malam, bukan tengah hari?</li>
+<li>Mengapa konversi Hijriah tabular tidak boleh dipakai sebagai penetapan awal Ramadan?</li>
+</ol>
+<p><strong>Kunci jawaban</strong></p>
+<ol>
+<li><strong>Persamaan waktu</strong>; dapat mencapai 16 menit <a class="cite" href="#b9-ref-1">[1]</a>.</li>
+<li>Selisih bujur dari meridian WIB: 106,8456° − 105° = 1,8456°; × 4 menit/° = <strong>7,38 menit</strong> lebih awal dari WIB (hitungan saya).</li>
+<li>25 Nov adalah hari ke-329; 1 Januari hari ke-1, selisih 328 hari, jadi JDN = 2 461 370 − 328 = <strong>2 461 042</strong> (hitungan saya).</li>
+<li>JD pukul 12:00 UT = 2 461 370,0; MJD = 2 461 370,0 − 2 400 000,5 = <strong>61 369,5</strong>.</li>
+<li><strong>Bukan kabisat</strong>: tahun abad yang tidak habis dibagi 400 <a class="cite" href="#b9-ref-4">[4]</a>.</li>
+<li>365,2425 − 354,3667 ≈ <strong>10,88 hari</strong> (hitungan saya) <a class="cite" href="#b9-ref-4">[4]</a><a class="cite" href="#b9-ref-7">[7]</a>.</li>
+<li>JD dimulai tengah hari; tengah malam jatuh pada pecahan ,5 <a class="cite" href="#b9-ref-3">[3]</a> (2 461 369,5 = pukul 00:00 UT tanggal 25 Nov 2026, hitungan saya).</li>
+<li>Karena tabular hanya aturan rata-rata; penetapan resmi memakai hisab dan rukyat dengan kriteria (Bab <a href="vol-1.html#bab-3">3</a>) <a class="cite" href="#b9-ref-7">[7]</a>.</li>
+</ol>
+<p>Saran topik berikutnya: Bab <a href="vol-3.html#bab-10">10</a> (volume berikutnya sesuai indeks).</p></section>
+<section id="b9-media-belajar"><h3>Media belajar</h3><div class="tabel"><table>
+<thead>
+<tr>
+<th>Media</th>
+<th>Jenis</th>
+<th>Untuk memahami</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://aa.usno.navy.mil/faq/eqtime">The Equation of Time</a>, U.S. Naval Observatory</td>
+<td>FAQ</td>
+<td>Waktu sejati dan rata-rata</td>
+</tr>
+<tr>
+<td><a href="https://aa.usno.navy.mil/faq/JD_formula">Converting Between Julian Dates and Gregorian Calendar Dates</a>, USNO</td>
+<td>FAQ</td>
+<td>Rumus JD dan contoh</td>
+</tr>
+<tr>
+<td><a href="https://www.nist.gov/pml/time-and-frequency-division/leap-seconds-faqs">Leap Seconds FAQs</a>, NIST</td>
+<td>FAQ</td>
+<td>UTC dan detik kabisat</td>
+</tr>
+<tr>
+<td><a href="https://www.bmkg.go.id/tanda-waktu">Tanda Waktu</a>, BMKG</td>
+<td>Halaman institusi</td>
+<td>Zona waktu Indonesia</td>
+</tr>
+<tr>
+<td><a href="https://www.britannica.com/topic/Muslim-calendar">Islamic calendar</a>, Britannica</td>
+<td>Ensiklopedia</td>
+<td>Kalender Hijriah</td>
+</tr>
+</tbody>
+</table></div>
+<p>Semua tautan dibuka untuk menyusun bab ini.</p></section>
+<section id="b9-konsep"><h3>Konsep</h3><h4>Waktu astronomis</h4>
+<p>Waktu astronomis (UT1, mean solar time) didasarkan pada rotasi Bumi yang tidak teratur <a class="cite" href="#b9-ref-5">[5]</a>.</p>
+<h4>Waktu matahari sejati</h4>
+<p>Waktu yang ditunjukkan jam matahari sempurna di suatu tempat <a class="cite" href="#b9-ref-1">[1]</a>.</p>
+<h4>Waktu matahari rata-rata</h4>
+<p>Waktu berdasarkan Matahari fiktif yang bergerak seragam di langit <a class="cite" href="#b9-ref-1">[1]</a>.</p>
+<h4>Waktu sipil</h4>
+<p>Waktu yang dipakai dalam kehidupan sehari-hari (penjelasan penulis); di Indonesia berupa WIB, WITA, atau WIT <a class="cite" href="#b9-ref-6">[6]</a>.</p>
+<h4>Waktu standar</h4>
+<p>Waktu resmi suatu zona yang mengacu pada satu meridian; WIB mengacu UTC+7 <a class="cite" href="#b9-ref-6">[6]</a>.</p>
+<h4>Zona waktu</h4>
+<p>Wilayah dengan selisih tetap terhadap UTC; Indonesia memiliki tiga zona sejak 1 Januari 1988 (Keppres 41/1987) <a class="cite" href="#b9-ref-6">[6]</a>.</p>
+<h4>UTC</h4>
+<p>Skala waktu atom dunia yang dihitung BIPM; diperoleh dari TAI dengan detik kabisat <a class="cite" href="#b9-ref-5">[5]</a><a class="cite" href="#b9-ref-10">[10]</a>.</p>
+<h4>GMT</h4>
+<p>Waktu di meridian Greenwich; istilah historis yang tidak dianjurkan dalam konteks teknis <a class="cite" href="#b9-ref-9">[9]</a>.</p>
+<h4>Julian Date</h4>
+<p>Hitungan hari berkelanjutan sejak 1 Januari 4713 SM <a class="cite" href="#b9-ref-2">[2]</a>; 25 Nov 2026 00:00 UT = 2 461 369,5 (hitungan saya).</p>
+<h4>Modified Julian Date</h4>
+<p>MJD = JD − 2 400 000,5, dimulai tengah malam <a class="cite" href="#b9-ref-3">[3]</a>.</p>
+<h4>Day Number</h4>
+<p>Nomor hari dalam tahun (penjelasan penulis); 25 Nov 2026 hari ke-329 (hitungan saya).</p>
+<h4>Epoch</h4>
+<p>Titik waktu acuan untuk besaran astronomi <a class="cite" href="#b9-ref-11">[11]</a>; J2000.0 = 1 Jan 2000 12:00 TT, JD 2 451 545,0 <a class="cite" href="#b9-ref-11">[11]</a>.</p>
+<h4>Kalender Gregorian</h4>
+<p>Kalender surya hasil reformasi 1582 dengan rata-rata tahun 365,2425 hari <a class="cite" href="#b9-ref-4">[4]</a><a class="cite" href="#b9-ref-8">[8]</a>.</p>
+<h4>Kalender Julian</h4>
+<p>Kalender surya dengan kabisat tiap empat tahun, rata-rata 365,25 hari <a class="cite" href="#b9-ref-4">[4]</a>.</p>
+<h4>Kalender Hijriah</h4>
+<p>Kalender lunar 12 bulan, tahun 354/355 hari, era sejak 622 M <a class="cite" href="#b9-ref-7">[7]</a>.</p>
+<h4>Konversi tanggal</h4>
+<p>Konversi antarkalender lewat Julian Day Number sebagai perantara (penjelasan penulis); rumus Gregorian <a class="cite" href="#b9-ref-2">[2]</a>.</p>
+<h4>Konversi waktu</h4>
+<p>Konversi antarzona memakai selisih UTC; koreksi bujur 4 menit per derajat (Bab <a href="#bab-4">4</a>, hitungan saya).</p></section>
+<section id="b9-topik-terkait"><h3>Topik terkait</h3><p>Bab dan topik yang paling dekat dengan pembahasan ini. Yang bertaut dapat dibuka langsung; yang tanpa tautan belum ditulis atau belum punya bab tersendiri.</p>
+<ul>
+<li><strong>Sebaiknya dibaca lebih dulu:</strong> <a href="#bab-8">Bab 8: Fisika Astronomi</a></li>
+<li><strong>Metode yang dipakai:</strong> Julian Date</li>
+<li><strong>Topik yang berkaitan:</strong> <a href="vol-1.html#bab-3">Bab 3: Dasar Syariat dan Astronomi</a></li>
+<li><strong>Dipakai untuk:</strong> Waktu Salat; <a href="vol-6.html#bab-47">Bab 47: Kalender Hijriah</a></li>
+</ul></section>
+<section id="b9-referensi"><h3>Referensi</h3><ol class="pustaka"><li id="b9-ref-1"><span class="no">[1]</span> U.S. Naval Observatory. <em>The Equation of Time</em>. <a href="https://aa.usno.navy.mil/faq/eqtime" rel="noopener">https://aa.usno.navy.mil/faq/eqtime</a></li><li id="b9-ref-2"><span class="no">[2]</span> U.S. Naval Observatory. <em>Converting Between Julian Dates and Gregorian Calendar Dates</em>. <a href="https://aa.usno.navy.mil/faq/JD_formula" rel="noopener">https://aa.usno.navy.mil/faq/JD_formula</a></li><li id="b9-ref-3"><span class="no">[3]</span> NASA GSFC. <em>Modified Julian Dates</em>. <a href="https://core2.gsfc.nasa.gov/time/" rel="noopener">https://core2.gsfc.nasa.gov/time/</a></li><li id="b9-ref-4"><span class="no">[4]</span> U.S. Naval Observatory. <em>Leap Years</em>. <a href="https://aa.usno.navy.mil/faq/leap_years" rel="noopener">https://aa.usno.navy.mil/faq/leap_years</a></li><li id="b9-ref-5"><span class="no">[5]</span> NIST. <em>Leap Seconds FAQs</em>. <a href="https://www.nist.gov/pml/time-and-frequency-division/leap-seconds-faqs" rel="noopener">https://www.nist.gov/pml/time-and-frequency-division/leap-seconds-faqs</a></li><li id="b9-ref-6"><span class="no">[6]</span> BMKG. <em>Tanda Waktu Nasional</em>. <a href="https://www.bmkg.go.id/tanda-waktu" rel="noopener">https://www.bmkg.go.id/tanda-waktu</a></li><li id="b9-ref-7"><span class="no">[7]</span> Encyclopaedia Britannica. <em>Islamic calendar</em>. <a href="https://www.britannica.com/topic/Muslim-calendar" rel="noopener">https://www.britannica.com/topic/Muslim-calendar</a></li><li id="b9-ref-8"><span class="no">[8]</span> Encyclopaedia Britannica. <em>Gregorian calendar</em>. <a href="https://www.britannica.com/topic/Gregorian-calendar" rel="noopener">https://www.britannica.com/topic/Gregorian-calendar</a></li><li id="b9-ref-9"><span class="no">[9]</span> U.S. Naval Observatory. <em>Universal Time</em>. <a href="https://aa.usno.navy.mil/faq/UT" rel="noopener">https://aa.usno.navy.mil/faq/UT</a></li><li id="b9-ref-10"><span class="no">[10]</span> ITU. <em>Coordinated Universal Time: An overview</em>. <a href="https://www.itu.int/hub/2023/07/coordinated-universal-time-an-overview/" rel="noopener">https://www.itu.int/hub/2023/07/coordinated-universal-time-an-overview/</a></li><li id="b9-ref-11"><span class="no">[11]</span> Wikipedia. <em>Epoch (astronomy)</em>. <a href="https://en.wikipedia.org/wiki/Epoch_(astronomy" rel="noopener">https://en.wikipedia.org/wiki/Epoch_(astronomy</a>)</li></ol></section>
+</section>
+</article>
+</div>

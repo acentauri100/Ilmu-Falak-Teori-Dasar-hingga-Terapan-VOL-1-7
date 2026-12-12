@@ -1,0 +1,91 @@
+<title>SamawatLab — Buku</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Plus+Jakarta+Sans:wght@500;700;800&family=Amiri:wght@400;700&display=swap">
+<style>
+/* Tata letak: satu kolom baca ±40rem, daftar isi di sisi kiri pada layar lebar.
+   Teks utama rata kiri-kanan; ayat Arab rata kanan (RTL). Dipakai ulang untuk semua bab. */
+:root{
+  --bg:#f7f7fb; --paper:#ffffff; --fg:#1d1b2e; --muted:#5d5a73; --line:#dcdaea;
+  --head:#2b2478; --accent:#b3263e; --link:#3a4bb8; --soft:#eeedf8; --quote:#f1effc; --fig:#ffffff;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --arab:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f0e1a; --paper:#17162a; --fg:#e8e6f6; --muted:#a6a3c0; --line:#322f52;
+  --head:#b9b2ff; --accent:#ff7a8e; --link:#9fb0ff; --soft:#1f1d38; --quote:#1c1a36; --fig:#ffffff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f0e1a; --paper:#17162a; --fg:#e8e6f6; --muted:#a6a3c0; --line:#322f52;
+  --head:#b9b2ff; --accent:#ff7a8e; --link:#9fb0ff; --soft:#1f1d38; --quote:#1c1a36; --fig:#ffffff; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:1.0625rem;line-height:1.75;margin:0;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:62rem;margin:0 auto;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:2.5rem;padding-block:2rem 4rem}
+header.judul{grid-column:1/-1;padding:1.5rem 0 1.25rem;border-bottom:1px solid var(--line)}
+.eyebrow{font:700 .75rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .5rem}
+h1{font:800 clamp(1.9rem,5vw,2.8rem)/1.15 var(--sans);color:var(--head);margin:0 0 .75rem;text-wrap:balance}
+.meta{font:500 .8125rem var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:0}
+nav.toc{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto;font:500 .8125rem/1.4 var(--sans)}
+nav.toc h2{font:700 .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
+nav.toc ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+nav.toc li a{display:block;padding:.3rem .8rem;color:var(--fg);text-decoration:none}
+nav.toc li.sub a{padding-left:1.6rem;color:var(--muted);font-size:.78rem}
+nav.toc a:hover{color:var(--link)}
+article{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:clamp(1.25rem,4vw,3rem);min-width:0}
+article p,article li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+article p{margin:0 0 1.1em}
+h2{font:800 1.55rem/1.25 var(--sans);color:var(--head);margin:3rem 0 1rem;padding-top:1.25rem;border-top:3px solid var(--accent);text-wrap:balance}
+section:first-of-type h2{margin-top:0;border-top:0;padding-top:0}
+h3{font:700 1.15rem/1.3 var(--sans);color:var(--head);margin:2rem 0 .6rem;text-wrap:balance}
+a{color:var(--link)} a.cite{text-decoration:none;font:600 .78em var(--sans);vertical-align:baseline;white-space:nowrap}
+ul,ol{padding-left:1.4rem;margin:0 0 1.2em} li{margin:.3em 0}
+em{font-style:italic}
+article img{max-width:100%;height:auto}
+figure{margin:1.75rem 0;text-align:center}
+figure img{width:100%;max-width:100%;height:auto;background:var(--fig);border:1px solid var(--line);border-radius:4px}
+figcaption{font:500 .8125rem/1.5 var(--sans);color:var(--muted);margin-top:.6rem;text-align:center}
+.tabel{overflow-x:auto;margin:1.4rem 0}
+table{border-collapse:collapse;width:100%;font:500 .875rem/1.5 var(--sans);min-width:30rem}
+th{background:var(--soft);color:var(--head);text-align:left}
+th,td{border:1px solid var(--line);padding:.55rem .75rem;vertical-align:top}
+td{text-align:left}
+.kutipan{background:var(--quote);border-inline-start:4px solid var(--head);padding:1rem 1.25rem;margin:1.5rem 0;border-radius:0 4px 4px 0}
+.kutipan p{margin:.4em 0;font-size:.95rem}
+.kutipan p.label{font:700 .8rem var(--sans);color:var(--head);margin:0 0 .2rem;text-align:left}
+.kutipan.catatan{border-inline-start-color:var(--accent)}
+.ayat{direction:rtl;unicode-bidi:isolate;text-align:right;font:400 1.75rem/2.3 var(--arab);color:var(--fg);margin:.2rem 0 .5rem}
+pre,code{font:.85rem/1.6 ui-monospace,Menlo,Consolas,monospace}
+pre{background:var(--soft);padding:1rem;overflow-x:auto;border-radius:4px;margin:1.2rem 0}
+ol.pustaka{list-style:none;padding:0}
+ol.pustaka li{padding-left:2.6rem;text-indent:-2.6rem;font:400 .9rem/1.6 var(--serif);text-align:left;hyphens:manual;overflow-wrap:anywhere}
+.no{font:700 .8rem var(--sans);color:var(--head);display:inline-block;width:2.2rem;text-indent:0}
+p.ket{color:var(--muted);font:500 .85rem var(--sans)}
+h2:target,h3:target,li:target{scroll-margin-top:1rem}
+li:target{background:var(--soft)}
+@media (max-width:52rem){.wrap{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  nav.toc{position:static;max-height:none}nav.toc ul{columns:1}
+  article p,article li{hyphens:auto}.ayat{font-size:1.5rem}}
+
+.cover{padding:2rem 0 1.5rem;border-bottom:1px solid var(--line);grid-column:1/-1}
+.cover p{max-width:46rem}
+section.vol{margin:3.5rem 0 1rem;padding:2rem 0 .5rem;border-top:6px solid var(--head)}
+section.vol h1{margin:0}
+section.vol:first-of-type{margin-top:0;border-top:0;padding-top:0}
+section.bab{margin-top:3rem}
+section.bab>header.bab-h{padding-bottom:.8rem;border-bottom:3px solid var(--accent);margin-bottom:1.5rem}
+section.bab>header.bab-h h2{border:0;margin:0 0 .5rem;padding:0;font-size:2rem}
+section.bab h3{font:800 1.4rem/1.25 var(--sans);color:var(--head);margin:2.4rem 0 .8rem;padding-top:1rem;border-top:1px solid var(--line)}
+section.bab h4{font:700 1.08rem/1.3 var(--sans);color:var(--head);margin:1.6rem 0 .5rem}
+nav.toc li.v a{font-weight:800;color:var(--head);margin-top:.6rem;border-top:1px solid var(--line)}
+nav.toc{max-height:calc(100vh - 2rem)}
+.topnav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem .9rem;font:600 .9rem var(--sans);padding:.2rem 0 .8rem}
+.topnav a{color:var(--accent);text-decoration:none}.topnav a.on{font-weight:800;border-bottom:2px solid var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;grid-column:1/-1;margin:1rem 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:1rem;background:#fff}
+.card h3{margin:.2rem 0 .4rem;border:0;padding:0;font-size:1.1rem}.card a{color:var(--accent)}
+.card ul{margin:.4rem 0 0 1rem;padding:0;font-size:.9rem}
+</style>
+<div class="wrap">
+<nav class="topnav" aria-label="Navigasi"><a href="index.html" class="on">Beranda</a><a href="vol-1.html">Vol 1</a><a href="vol-2.html">Vol 2</a><a href="vol-3.html">Vol 3</a><a href="vol-4.html">Vol 4</a><a href="vol-5.html">Vol 5</a><a href="vol-6.html">Vol 6</a><a href="vol-7.html">Vol 7</a><a href="../index.html">Atlas Ilmu</a></nav><header class="cover"><p class="eyebrow">SamawatLab</p><h1>Astronomi dan Ilmu Falak</h1><p>Buku gabungan Volume 1–7 (56 bab), diperbarui 2026-12-12. Semua bab berstatus <em>draft</em>: wajib ditinjau pakar falak/astronomi dan, untuk bagian hukum, pakar fikih. Penetapan hukum dan fatwa adalah wewenang ulama dan lembaga.</p></header>
+<div class="cards"><div class="card"><p class="eyebrow">Volume 1</p><h3><a href="vol-1.html">Fondasi Ilmu Falak</a></h3><ul><li><a href="vol-1.html#bab-1">Bab 1. Pengantar Astronomi Islam</a></li><li><a href="vol-1.html#bab-2">Bab 2. Sejarah Astronomi</a></li><li><a href="vol-1.html#bab-3">Bab 3. Dasar Syariat dan Astronomi</a></li></ul></div><div class="card"><p class="eyebrow">Volume 2</p><h3><a href="vol-2.html">Matematika dan Fisika Falak</a></h3><ul><li><a href="vol-2.html#bab-4">Bab 4. Matematika Dasar</a></li><li><a href="vol-2.html#bab-5">Bab 5. Geometri</a></li><li><a href="vol-2.html#bab-6">Bab 6. Trigonometri</a></li><li><a href="vol-2.html#bab-7">Bab 7. Trigonometri Bola</a></li><li><a href="vol-2.html#bab-8">Bab 8. Fisika Astronomi</a></li><li><a href="vol-2.html#bab-9">Bab 9. Waktu dan Pengukuran</a></li></ul></div><div class="card"><p class="eyebrow">Volume 3</p><h3><a href="vol-3.html">Bola Langit dan Koordinat</a></h3><ul><li><a href="vol-3.html#bab-10">Bab 10. Bola Langit</a></li><li><a href="vol-3.html#bab-11">Bab 11. Sistem Koordinat Astronomi</a></li><li><a href="vol-3.html#bab-12">Bab 12. Koordinat Geografis</a></li><li><a href="vol-3.html#bab-13">Bab 13. Koordinat Horizontal</a></li><li><a href="vol-3.html#bab-14">Bab 14. Koordinat Ekuatorial</a></li><li><a href="vol-3.html#bab-15">Bab 15. Koordinat Ekliptika</a></li><li><a href="vol-3.html#bab-16">Bab 16. Gerak Benda Langit</a></li></ul></div><div class="card"><p class="eyebrow">Volume 4</p><h3><a href="vol-4.html">Arah Kiblat</a></h3><ul><li><a href="vol-4.html#bab-17">Bab 17. Pengantar Kiblat</a></li><li><a href="vol-4.html#bab-18">Bab 18. Komponen Perhitungan Kiblat</a></li><li><a href="vol-4.html#bab-19">Bab 19. Arah dan Azimuth</a></li><li><a href="vol-4.html#bab-20">Bab 20. Trigonometri Bola untuk Kiblat</a></li><li><a href="vol-4.html#bab-21">Bab 21. Metode Pengukuran Kiblat</a></li><li><a href="vol-4.html#bab-22">Bab 22. Instrumen Kiblat</a></li><li><a href="vol-4.html#bab-23">Bab 23. Prinsip Kerja Instrumen</a></li><li><a href="vol-4.html#bab-24">Bab 24. Praktik Pengukuran</a></li><li><a href="vol-4.html#bab-25">Bab 25. Problematika Kiblat</a></li><li><a href="vol-4.html#bab-26">Bab 26. Rashdul Kiblat</a></li><li><a href="vol-4.html#bab-27">Bab 27. Penerapan Kiblat</a></li></ul></div><div class="card"><p class="eyebrow">Volume 5</p><h3><a href="vol-5.html">Waktu Salat</a></h3><ul><li><a href="vol-5.html#bab-28">Bab 28. Konsep Waktu Salat</a></li><li><a href="vol-5.html#bab-29">Bab 29. Matahari</a></li><li><a href="vol-5.html#bab-30">Bab 30. Parameter Waktu Salat</a></li><li><a href="vol-5.html#bab-31">Bab 31. Zuhur</a></li><li><a href="vol-5.html#bab-32">Bab 32. Asar</a></li><li><a href="vol-5.html#bab-33">Bab 33. Magrib</a></li><li><a href="vol-5.html#bab-34">Bab 34. Isya</a></li><li><a href="vol-5.html#bab-35">Bab 35. Subuh</a></li><li><a href="vol-5.html#bab-36">Bab 36. Terbit Matahari</a></li><li><a href="vol-5.html#bab-37">Bab 37. Algoritma Waktu Salat</a></li><li><a href="vol-5.html#bab-38">Bab 38. Instrumen Waktu Salat</a></li><li><a href="vol-5.html#bab-39">Bab 39. Problematika Waktu Salat</a></li><li><a href="vol-5.html#bab-40">Bab 40. Penerapan Waktu Salat</a></li></ul></div><div class="card"><p class="eyebrow">Volume 6</p><h3><a href="vol-6.html">Bulan dan Kalender Qamariyah</a></h3><ul><li><a href="vol-6.html#bab-41">Bab 41. Astronomi Bulan</a></li><li><a href="vol-6.html#bab-42">Bab 42. Fase Bulan</a></li><li><a href="vol-6.html#bab-43">Bab 43. Awal Bulan Qamariyah</a></li><li><a href="vol-6.html#bab-44">Bab 44. Hisab Awal Bulan</a></li><li><a href="vol-6.html#bab-45">Bab 45. Rukyat Hilal</a></li><li><a href="vol-6.html#bab-46">Bab 46. Kriteria Visibilitas Hilal</a></li><li><a href="vol-6.html#bab-47">Bab 47. Kalender Hijriah</a></li><li><a href="vol-6.html#bab-48">Bab 48. Problematika Awal Bulan</a></li><li><a href="vol-6.html#bab-49">Bab 49. Penerapan Kalender Qamariyah</a></li></ul></div><div class="card"><p class="eyebrow">Volume 7</p><h3><a href="vol-7.html">Gerhana</a></h3><ul><li><a href="vol-7.html#bab-50">Bab 50. Dasar Gerhana</a></li><li><a href="vol-7.html#bab-51">Bab 51. Gerhana Matahari</a></li><li><a href="vol-7.html#bab-52">Bab 52. Gerhana Bulan</a></li><li><a href="vol-7.html#bab-53">Bab 53. Perhitungan Gerhana</a></li><li><a href="vol-7.html#bab-54">Bab 54. Observasi Gerhana</a></li><li><a href="vol-7.html#bab-55">Bab 55. Gerhana dalam Syariat</a></li><li><a href="vol-7.html#bab-56">Bab 56. Problematika Gerhana</a></li></ul></div></div>
+<h2 style="grid-column:1/-1">Unduh</h2><div class="cards"><div class="card"><h3>Volume 1–3</h3><ul><li><a href="../dist/samawatlab-vol1-3.pdf">PDF</a></li><li><a href="../dist/samawatlab-vol1-3.docx">DOCX</a></li><li><a href="../dist/samawatlab-vol1-3.html">HTML mandiri (satu berkas)</a></li><li><a href="../dist/samawatlab-vol1-3.md">Markdown</a></li></ul></div><div class="card"><h3>Volume 4–7</h3><ul><li><a href="../dist/samawatlab-vol4-7.pdf">PDF</a></li><li><a href="../dist/samawatlab-vol4-7.docx">DOCX</a></li><li><a href="../dist/samawatlab-vol4-7.html">HTML mandiri (satu berkas)</a></li><li><a href="../dist/samawatlab-vol4-7.md">Markdown</a></li></ul></div></div></div>
